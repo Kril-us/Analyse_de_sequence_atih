@@ -3,6 +3,5 @@
 **/*.quarto_ipynb
 *libs
 /mvad_results
-*graph
 *.pdf
 *typst/
