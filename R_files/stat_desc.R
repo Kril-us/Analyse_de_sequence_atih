@@ -826,7 +826,7 @@ trend_g_type_rt <- ggplot(df_g_grp, aes(
 
 
 # Evolution par part du type de RT en France
-caca <- Hippo %>% select(finess, dep, NB_RT_Ksein, annee_incidence) %>% 
+cc <- Hippo %>% select(finess, dep, NB_RT_Ksein, annee_incidence) %>% 
   filter(NB_RT_Ksein <4 & annee_incidence == 2024) %>% 
   summarise(.by = finess, count = sum(NB_RT_Ksein))
 # finess sainte cath 840000350
@@ -892,7 +892,7 @@ ggsave("rapport_evo_schema/graph/desc/evo_type_rt_fr.png", plot = part_rt_fr, wi
 
 # zoom PACA ----
 Hippo %>% filter(region == "PACA" & annee_incidence == 2024 & NB_RT_Ksein <= 5) %>%
-  summarise(.by = c(finess,NB_RT_Ksein), nb_patiente = sum(anonyme != "caca"))
+  summarise(.by = c(finess,NB_RT_Ksein), nb_patiente = sum(anonyme != "cc"))
 
 
 ## Par type de technique de RT----

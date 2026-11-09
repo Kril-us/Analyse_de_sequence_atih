@@ -220,6 +220,25 @@ format:
 ![Jour HAM 2025-S1](graph/seq/jour/ham_25_rt_count.png){width="400"}
 
 
+## Evolution des parcours en 2018-S1, hebdomadaire ($k = 8$ clusters)
+*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
+
+![Jour HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2018-S1, hebdomadaire
+
+![Jour HAM 2018-S1](graph/seq/week/ham_18_rt_count.png){width="400"}
+
+## Evolution des parcours en 2018-S1, hebdomadaire ($k = 8$ clusters)
+
+![Jour HAM 2025-S1](graph/seq/week/ham_25_seqd.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2025-S1, hebdomadaire
+
+![Jour HAM 2025-S1](graph/seq/week/ham_25_rt_count.png){width="400"}
+
+
+
 ## Enjeux et Conclusion
 
 - **Bénéfice patiente majeur :** 

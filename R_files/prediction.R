@@ -36,7 +36,7 @@ print(paste("ICC :", round(icc, 3)))
 
 
 modele_complet <- glmer(
-  prt ~ tech_RT + type_etab + 
+  prt ~ tech_RT + type_etab + age +
         (1 | finess), 
   data = cc, 
   family = binomial(link = "logit"),

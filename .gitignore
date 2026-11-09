@@ -5,3 +5,4 @@
 /mvad_results
 *.pdf
 *typst/
+/.quarto/
