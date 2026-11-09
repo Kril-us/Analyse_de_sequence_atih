@@ -1,0 +1,254 @@
+---
+title: "Radiothérapie Adjuvante du Cancer du Sein"
+subtitle: "Évolution des schémas en France (2018–2025)"
+author: "Présentation pour Équipe Médicale"
+date: today
+format:
+  revealjs:
+    theme: night
+    css: styles.css
+    incremental: true
+    slide-number: c/t
+    transition: slide
+    background-transition: fade
+    width: 1600
+    height: 900
+---
+
+# Introduction et Contexte
+
+## Contexte Clinique et Transition Dosimétrique
+
+- **Fait :** Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (> 60 000 cas/an).
+- **Le standard historique :** Irradiation normo-fractionnée ($50\text{ Gy}$ en 25 fractions + surimpression *boost*, soit 6 à 7 semaines de traitement).
+- **La révolution biologique :** Les cellules mammaires tolèrent bien de fortes doses par fraction (faible ratio $\alpha/\beta$).
+- **Les essais clés :**
+  - **HypoG-01 (Unicancer) :** Valide l'hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions) même avec atteinte ganglionnaire.
+  - **FAST-Forward :** Valide l'ultra-hypofractionnement en 1 semaine ($26\text{ Gy}$ en 5 fractions).
+
+---
+
+## Critères d'Inclusion et Population
+
+::: {layout-align="right"}
+
+![](image/flowchart_rt_adjuvante_standard_prez.png){width="1000"}
+
+:::
+
+---
+
+## Définition opérationnelle des schémas de radiothérapie
+
+- L'attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie réparties en 6 groupes: 
+    - **Ultra-hypofractionné / Ultra-court (5 séances)**
+    - **Hypofractionné modéré sans boost (14 à 16 séances)** 
+    - **Hypofractionné modéré avec boost (17 à 24 séances)** 
+    - **Normo-fractionné conventionnel sans boost (25 à 27 séances)** 
+    - **Normo-fractionné conventionnel avec boost (28 à 34 séances)** 
+    - **Schémas atypiques** :
+        - *Traitements trop courts (0 à 4 séances)* 
+        - *Traitements intermédiaires d'exception (6 à 13 séances)*
+        - *Traitements trop longs (*$> 34$ séances) 
+
+
+
+# Évolution des Schémas de Traitement (2018–2025)
+
+## Évolution des Schémas 2018–2025
+. . .
+
+::: {layout="[ 2, 1 ]"}
+<div>
+![](graph/desc/bar_nb_rt.png){width="200%"}
+</div>
+
+<div>
+- **Distribution autour de 4 points :** 
+  - Net recul du normofractionnement (pics à 25 et 33 séances).
+  - Triomphe de l'hypofractionnement modéré (pic à 15 séances).
+  - Émergence progressive du schéma ultra-court (pic à 5 séances).
+</div>
+:::
+
+---
+
+## La Bascule Nationale (2018–2025)
+
+::: {layout="[ 1, 1 ]"}
+<div>
+![](graph/desc/trend_rt_france.png){width="120%"}
+</div>
+
+<div>
+- **Effondrement du volume global :** Chute de plus de 42 % du nombre total de séances de radiothérapie délivrées en France.
+- **Explication :** Stabilité du nombre de patientes mais division par 3 ou 5 du nombre de séances par patiente.
+- **Remplacement :** L'hypofractionnement modéré devient majoritaire dès 2020, talonné par l'essor rapide de l'ultra-court à partir de 2022.
+</div>
+:::
+
+---
+
+## Rôle du Statut et de la Volumétrie des Établissements
+
+::: {layout="[ 1 ]"}
+<div>
+![](graph/desc/part_rt_type_etab.png){width="1100"}
+</div>
+
+<div>
+- **Rôle moteur des CLCC :** Adoption pionnière et très précoce des schémas ultra-courts dès 2021–2022.
+- **Inertie des structures :** Les centres à faible volume d'activité ($< 50$ patientes/an) montrent un retard dans l'abandon des schémas longs.
+</div>
+:::
+
+---
+
+## Disparités Territoriales
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![](graph/desc/area_rt_region.png){width="150%"}
+</div>
+
+<div>
+- **Diffusion homogène mais décalée :** La transition vers le 15 fractions a touché toutes les régions, menée par l'Île-de-France et l'Auvergne-Rhône-Alpes.
+- **Ultra-court territorialisé :** L'adoption du 5 fractions se concentre principalement dans les grands bassins hospitaliers et universitaires.
+</div>
+:::
+
+
+# Analyse de Séquences & Méthodologie
+
+## Granularité temporelle et métrique de dissimilarité
+
+- **Trois granularités temporelles testées** :
+  1. *Journalière ($T=400$)* : Précision des délais post-opératoires (Distance de Hamming - HAM).
+  2. *Hebdomadaire ($T=78$)* : Synthèse des rythmes thérapeutiques.
+  3. *Par séance ($T=60$)* : Focalisation sur l'ordre des actes (Optimal Matching sensible aux transitions - OMstran).
+- **Classification Ascendante Hiérarchique (CAH)** :
+  - Regroupement des trajectoires selon le critère de Ward ($k = 7$ à $13$ clusters selon les années).
+
+## Espace d'états d'une patiente atteinte de cancer du sein
+
+- 5 états sont gardés systématiquement.  Ils ont été choisis pour leur fréquence d'apparition et l'importance dans le traitement.
+    - **Chirurgie** 
+    - **Radiothérapie**
+    - **Séance de préparation à la RT**
+    - **Chimiothérapie adjuvante**
+    - **Repos / Absence de prise en charge hospitalière** 
+    - **Autre prise en charge (Autre)**
+
+*Pendant l'intervalle temporel considéré, plusieurs séances peuvent arriver. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Chimio > Séance de préparation à la RT > Autre > repos*
+
+## Evolution des parcours en 2018-S1, séance ($k = 9$ clusters)
+
+<!-- - **Trajectoires de radiothérapie exclusive (sans chimiothérapie)** :
+  - **Cluster 1** : Patientes traitées selon le standard normo-fractionné de 25 fractions sans boost (pic à 25 séances sur l'histogramme).
+  - **Cluster 5** : regroupe le début de l'adoption de la RT hypofractionnée (15-22 séance) avec ou sans boost et sans chimiothérapie.
+  - **Cluster 6** : Le cluster le plus volumineux de la cohorte 2018-S1, regroupant les patientes recevant un schéma normo-fractionné complété d'une surimpression du lit tumoral (pic dominant à 33 fractions).
+- **Trajectoires avec chimiothérapie** :
+  - **Clusters 2, 3, 7 et 9** : Sur les graphiques de séquences individuelles (*seqiplot*), ces clusters sont marqués par une séquence initiale de 6 à 8 séances de chimiothérapie (bande rouge après la chirurgie violette), puis la séance de préparation et la première irradiationn :
+    - Le **Cluster 2** identifie les chimiothérapies suivies d'une radiothérapie normo-fractionnée à 25 fractions.
+    - Le **Cluster 3** isole les chimiothérapies qui ne débordent pas après la RT, suivies d'une radiothérapie longue avec boost (28-34 fractions).
+    - Le **Cluster 7** isole les chimiothérapie qui se passe avant pendant et après une radiothérapie normofractionnée sans boost (autour de 25 fractions)
+    - Le **Cluster 9** correspond à de la chimiothérapie prolongés ou intensifiés caractérisé par des séances de chimio avant et après une RT normo-fractionnée avec un boost (28-33 séances)
+    - Le **Cluster 8** regroupe le début de l'adoption de la RT hypofractionnée couplée à de la chimiothérapie.
+- **Trajectoires minoritaires ou atypiques** :
+  - **Cluster 4** : Regroupe les traitements interrompus, incomplets ou les prémices de l'ultra-hypofractionnement (1 à 6 séances de RT).
+
+L'histogramme de comptage RT associé démontre une classification presque parfaite des schémas de RT en prenant en compte la chimiothérapie : chaque pic de séance (15, 25, 33 séances) est composé de barres homogènes (3 couleurs maximum), séparant le profil sans chimiothérapie (Cluster 1, 5 ou 6) de son homologue avec chimiothérapie (Cluster 2, 3, 7, 8 ou 9). -->
+
+![Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
+
+## Répartition des cluster par nombre de RT - 2018-S1, séance
+
+![Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="500"}
+
+## Evolution des parcours en 2025-S1, séance ($k = 7$ clusters)
+
+<!-- Au premier semestre de 2025, les clusters montre le basculement vers les traitement avec moins de séances :
+
+- **Élimination des schémas conventionnels** : Le cluster historique de plus de 25 séances est moindre.
+  - Les **Cluster 2 et 7** correspondent respectivement aux derniers schémas de RT en normo-fractionnée sans et avec chimiothérapie.
+- **Cluster 1 (Nouveau standard d'hypofractionnement modéré)** : Il s'impose comme le groupe majeur sans chimiothérapie (environ la moitié des patientes), caractérisé sur le *seqiplot* par une séquence resserrée : chirurgie $\rightarrow$ préparation $\rightarrow$ 15 séances de radiothérapie (pic claire à 15 fractions et ses boosts).
+- **Cluster 5 et 6** identifient respectivement les traitement hypofractionnée à l'intérieur d'une chimiothérapie
+- **Cluster 3 et 4 (Émergence de l'ultra-hypofractionnement)** : insignifiant en 2018, ces clusters isolent spécifiquement les patientes recevant le protocole ultra-court FAST-Forward en 5 séances (pic net à 5 fractions). 
+  - **Cluster 3** est sans chimiothérapie
+  - **Cluster 4** prend en compte les traitement en ultra-hypofractionnement avec chimiothérapie et aussi les traitements interrompus ou incomplets (1-12 séances). -->
+
+
+
+![Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2025-S1, séance
+
+![Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
+
+## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
+*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
+<!-- 
+- **En 2018-S1 (**$k = 9$ clusters) :
+  - Les **Clusters 1, 4, 7 et 8** regroupent les patientes recevant une radiothérapie exclusive sans chimiothérapie. Cependant, la classification HAM ne sépare pas ces patientes selon le nombre de séances de RT reçues (15, 25 ou 33), mais selon le **délai d'initiation post-opératoire** :
+    - Le **Clusters 8, 7, 4** regroupe les prises en charge les plus rapides : respectivement 1 mois, 2 mois et 2 mois. On remarque que les groupes 7 et 4 n'ont quasiment aucune différence sauf sur le début de la RT en milieu de semaine (cluster 7) contre un début les premiers jour de la semaine (cluster 4); repérable aux bande orange marquant le weekend pendant la RT.
+    - Les **Cluster 1** isolent de RT plus tardives (délai d'attente d'environ 3 mois après la chirurgie).
+  - Les **Clusters 2, 3, 5, 6 et 9** capturent les patientes recevant une chimiothérapie : les cures s'étalent sur les 5 premiers mois post-opératoires, repoussant la première séance de radiothérapie au-delà du 120e ou 200e jour calendaire.
+  - Le **Cluster 2** isole des anomalies de trajectoire caractérisées par des hospitalisations intercurrentes ou des fractionnements atypiques.
+
+- **En 2025-S1 (**$k = 11$ clusters) :
+*Par soucis de lisibilité 2025 est représenté à l'aide d'un seqdplot qui retient le pourcentage de chaque état sur l'intervalle de temps choisi (ici journalier)*
+
+  - La décomposition requiert $k = 11$ clusters en raison du grand nombre de durées de traitement (bloc de 5 jours vs bloc de 3 semaines vs boost résiduel) et de délais opératoires hétérogènes.
+  - Le **Cluster 10** capture spécifiquement l'ultra-hypofractionnement : sur le *seqiplot*, le bloc bleu d'irradiation est resserré en lignes fines dispersées d'une seule semaine, correspondant au pic de 5 séances sur l'histogramme (figure 17).
+  - Les clusters sans chimiothérapie (**Clusters 1, 4, 5, 7, 8 et 10**) coupe la cohorte selon des délais réguliers de la première séance radiothérapie (6, 8, 10 ou 12 semaines post-opératoires).
+  - Les autres clusters avec chimiothérapie (**Clusters 1, 4, 5, 7, 8 et 10**) coupe la cohorte selon des délais réguliers de la première séance radiothérapie (6, 8, 10 ou 12 semaines post-opératoires).
+
+
+
+ On remarque que les clusters définissent le délai de façon moins nette qu'en 2018. Cela peut venir de la modification des dates de RT de l'année 2018 ou une diversifications des délais de RT. Cela peut s'expliquer par le fait que les clusters semblent bien se regrouper en fonction de la place du weekend dans la séquence. Il se peut donc que des séquences qui se ressemblent ne se regroupe pas si l'opération chirurgicale a eu lieu un début ou une fin de semaine. Par exemple les clusters 1 et 3 de 2025.
+**Le modèle journalier semble généralement surinterpréter les données et on préfèrera l'analyse hebdomadaire**.
+{{< pagebreak >}} -->
+
+
+
+![Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2018-S1, journalier
+
+![Jour HAM 2018-S1](graph/seq/jour/ham_18_rt_count.png){width="400"}
+
+## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
+
+![Jour HAM 2025-S1](graph/seq/jour/ham_25_seqd.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2025-S1, journalier
+
+![Jour HAM 2025-S1](graph/seq/jour/ham_25_rt_count.png){width="400"}
+
+
+## Evolution des parcours en 2018-S1, hebdomadaire ($k = 8$ clusters)
+*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
+
+![Jour HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2018-S1, hebdomadaire
+
+![Jour HAM 2018-S1](graph/seq/week/ham_18_rt_count.png){width="400"}
+
+## Evolution des parcours en 2018-S1, hebdomadaire ($k = 8$ clusters)
+
+![Jour HAM 2025-S1](graph/seq/week/ham_25_seqd.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2025-S1, hebdomadaire
+
+![Jour HAM 2025-S1](graph/seq/week/ham_25_rt_count.png){width="400"}
+
+
+## Enjeux et Conclusion
+
+- **Bénéfice patiente majeur :** 
+  - Réduction majeure de la charge logistique et de la fatigue (traitement passé de 6 semaines à 1 semaine).
+- **Optimisation des plateaux techniques :** 
+   - Libération de précieuses capacités sur les accélérateurs <!--(LINAC). -->
+- **Impact économique (T2A) :** 
+  - Le financement historique à la séance freinait le déploiment de l'innovation, la transition vers des forfaits au parcours (2026) lève enfin ce verrou.

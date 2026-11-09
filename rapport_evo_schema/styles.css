@@ -1,0 +1,28 @@
+/* Définition des couleurs de votre charte (ex: Bleu médical & Turquoise) */
+:root {
+  --r-main-font: 'Helvetica Neue', sans-serif;
+  --r-heading-font: 'Helvetica Neue', sans-serif;
+  --r-main-color: #2c3e50;
+  --r-heading-color: #1a252f;
+  --r-link-color: #007acc;
+  --r-background-color: #f8f9fa;
+}
+
+/* Personnalisation des titres pour un look plus pro */
+.reveal h1, .reveal h2, .reveal h3 {
+  font-weight: 700;
+  text-transform: none; /* Évite les majuscules automatiques si vous préférez */
+}
+
+/* Ajout d'une bordure élégante sous les titres de slides */
+.reveal h2 {
+  border-bottom: 3px solid #007acc;
+  padding-bottom: 10px;
+}
+
+/* Style des blocs de mise en avant (callouts) */
+.reveal .callout {
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+

@@ -1,0 +1,312 @@
+---
+title: "Évolution des schémas de radiothérapie adjuvante dans le cancer du sein en France (2018–2025)"
+subtitle: "Analyse en vie réelle sur données PMSI, phénotypage de trajectoires par clustering et déterminants d'adoption"
+author:
+  - name: "Cyril Houdaille"
+    affiliations:
+      - name: "Département de Biostatistiques et d'Épidémiologie, Gustave Roussy, Villejuif, France"
+date: "2026-10-06"
+format:
+  typst:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    section-numbering: "1.1.1"
+    papersize: "a4"
+    margin:
+      x: 2.2cm
+      y: 2.5cm
+    mainfont: "Times New Roman"
+    fontsize: 11pt
+    columns: 1
+---
+
+# Introduction
+
+## Contexte clinique et transition dosimétrique
+
+- Le cancer du sein représente le cancer féminin le plus fréquent en France.
+- Standard historique : irradiation normo-fractionnée conventionnelle en 25 à 34 séances (5-7 semaines).
+- Essais cliniques de non-infériorité (FAST-Forward, HypoG) démontrant l'efficacité et la moindre toxicité de l'hypofractionnement modéré (13–24 fractions) puis de l'ultra-hypofractionnement en 5 séances.
+- Évolution des recommandations nationales (INCa, SFRO) incitant au raccourcissement des protocoles d'irradiation adjuvante.
+
+Le cancer du sein demeure la néoplasie maligne la plus prévalente et la première cause de mortalité par cancer chez la femme en France, avec plus de 60 000 nouveaux cas diagnostiqués chaque année. Dans le cadre de la prise en charge des formes localisées ou localement avancées, la chirurgie d'exérèse — qu'elle soit conservatrice (tumorectomie, mastectomie partielle) ou radicale (mastectomie totale) — constitue le premier temps locorégional curatif. Lorsqu'une chirurgie conservatrice est réalisée, ou en cas de facteurs de risque d'extension pariétale ou ganglionnaire après chirurgie radicale, une radiothérapie externe adjuvante est systématiquement indiquée pour réduire significativement les taux de récidive locorégionale et la mortalité par cancer.
+
+Pendant plusieurs décennies, le standard thérapeutique international reposait sur un schéma d'irradiation normo-fractionné conventionnel, délivrant une dose totale de $50\text{ Gy}$ répartie en 25 fractions quotidiennes de $2\text{ Gy}$, à raison de cinq séances hebdomadaires sur une durée de cinq semaines. Chez les patientes présentant des facteurs de récidive locale au lit tumoral (âge jeune, marges chirurgicales étroites ou sous-types tumoraux agressifs), ce protocole était complété d'une surimpression tumorale (*boost*) de $10$ à $16\text{ Gy}$ en 5 à 8 séances supplémentaires. Le parcours de radiothérapie s'étendait alors classiquement sur une durée globale de 6 à 7 semaines (28 à 34 séances), imposant une contrainte logistique, professionnelle et psychologique considérable aux patientes, ainsi qu'une saturation structurelle des plateaux techniques d'oncologie radiothérapie.
+
+<!-- ![barplot fractions en France](image/barplot_fraction_2018_2024.png) -->
+
+Les cellules du cancer du sein possèdent une sensibilité biologique particulière (un faible ratio $\alpha/\beta$, entre 3,5 et 4 Gy), ce qui signifie qu'elles sont détruites beaucoup plus efficacement lorsqu'on augmente la dose délivrée à chaque séance. Cette propriété a ouvert la voie à une transition dosimétrique majeure : la désescalade du nombre total de fractions au profit de doses unitaires supérieures, sans compromis sur l'efficacité carcinologique ni majoration des toxicités tardives cutanées, fibreuses, cardiaques ou pulmonaires.
+
+Cette mutation des pratiques s'est opérée en deux étapes successives, adossées à de grands essais cliniques randomisés de phase III :
+
+1.  **La validation de l'hypofractionnement modéré et l'essai HypoG-01** : Initialement validé pour l'irradiation exclusive de la glande mammaire par les essais historiques nord-américains et britanniques (essais canadiens, START-A et START-B délivrant $40\text{ Gy}$ en 15 fractions sur 3 semaines), l'hypofractionnement modéré a longtemps buté en France sur l'irradiation des aires ganglionnaires régionales (axillaire, sus/sous-claviculaire, mammaire interne), par crainte d'une majoration du risque de lymphœdème du membre supérieur et de plexopathie brachiale. L'essai randomisé multicentrique français de non-infériorité **HypoG-01 (Unicancer)** est venu lever ce verrou majeur. Portant spécifiquement sur des patientes opérées d'un cancer du sein non métastatique à haut risque locorégional requérant une irradiation ganglionnaire loco-régionale (avec ou sans glande mammaire/paroi), HypoG-01 a comparé un fractionnement normo-fractionné conventionnel ($50\text{ Gy}$ en 25 fractions sur 5 semaines) à un hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions sur 3 semaines). Les résultats ont démontré l'absence de surcroît de lymphœdème et un contrôle locorégional ainsi qu'une survie globale parfaitement équivalents. Cette étude a permis d'étendre formellement l'hypofractionnement modéré aux formes avec atteinte ganglionnaire histologique ($N^+$), érigeant les schémas en 15 fractions au rang de nouveau standard généralisable à la quasi-totalité des indications adjuvantes.
+
+2.  **L'ultra-hypofractionnement en une semaine et l'essai FAST-Forward** : Le franchissement d'un second seuil de raccourcissement temporel a été scellé par l'essai britannique **FAST-Forward**. Cet essai de phase III de non-infériorité a randomisé 4 096 patientes entre le schéma modéré de référence ($40\text{ Gy}$ en 15 fractions sur 3 semaines) et deux régimes ultra-courts délivrés sur cinq jours consécutifs ($27\text{ Gy}$ et $26\text{ Gy}$ en 5 fractions de $5,2\text{ Gy}$ sur 1 semaine). Les résultats à 5 ans ont confirmé la non-infériorité carcinologique du bras $26\text{ Gy}$ en 5 fractions en termes de récidive locale, avec un profil de tolérance cutanée et sous-cutanée comparable.
+
+Les critères d'inclusion de ces essais pivotaux ont directement forgé les recommandations actuelles des sociétés savantes (SFRO, ESTRO, ASTRO, NCCN, INCa) et circonscrit les populations cibles éligibles aux différents régimes : - **Profil standard pour l'ultra-hypofractionnement (**$26\text{ Gy}$ en 5 fractions) : patientes d'âge égal ou supérieur à 50 ans (ou statut ménopausique confirmé), traitées par chirurgie conservatrice pour une lésion unifocale classée pT1-T2, pN0 (ganglion sentinelle négatif ou absence d'envahissement ganglionnaire), avec marges d'exérèse saines en tissu sain ($\ge 2\text{ mm}$), sans indication d'irradiation des aires ganglionnaires régionales ni de chimiothérapie néo-adjuvante. - **Profil standard pour l'hypofractionnement modéré (**$40\text{ Gy}$ en 15 fractions $\pm$ surimpression) : patientes ne répondant pas aux critères stricts de l'ultra-court, incluant les femmes plus jeunes ($< 50$ ans), les chirurgies par mastectomie totale, les indications avec surimpression du lit tumoral (*boost* séquentiel ou concomitant), ainsi que les atteintes ganglionnaires régionales validées par les données de l'essai HypoG-01.
+
+Malgré un consensus scientifique et médico-économique unanime en faveur de ces régimes raccourcis, la transposition de ces preuves dans les pratiques de soins courantes demeure soumise à des disparités d'appropriation technologique et institutionnelle.
+
+## Données de santé en vie réelle et inertie de diffusion
+
+- Les essais randomisés évaluent l'efficacité en conditions contrôlées mais n'informent pas sur l'adoption en routine clinique.
+- Nécessité d'auditer l'équité territoriale et institutionnelle de la diffusion des nouvelles recommandations.
+- Rôle central du Programme de Médicalisation des Systèmes d'Information (PMSI) pour une couverture exhaustive à l'échelle nationale.
+
+Si les essais cliniques randomisés démontrent l'efficacité théorique (*efficacy*) d'un schéma au sein de populations sélectionnées, leur validité externe reste intrinsèquement limitée. Ils n'éclairent ni l'efficacité pratique (*effectiveness*) en vie réelle, ni le mouvement réelle d'adoption des nouveaux standards par les équipes de soins. En pratique courante, la diffusion d'une innovation thérapeutique après la publication d'un essai de phase III est progressive et hétérogène, modulée par des habitudes d'équipe et des contraintes organisationnelles locales.
+
+En sénologie radiothérapique, l'abandon du schéma normo-fractionné conventionnel au profit de régimes hypofractionnés ou ultra-courts soulève des enjeux d'équité territoriale et structurelle majeurs. D'une part, l'appropriation des nouveaux protocoles demande une réorganisation logistique, une refonte des plannings de physique médicale et de dosimétrie, ainsi qu'une maîtrise technique plus pointue des contrôles de qualité, notamment pour la délivrance de fortes doses par fraction en conditions stéréotaxiques ou hypofractionnées.
+
+D'autre part, la transition d’un schéma de radiothérapie à un autre se heurte frontalement au modèle économique historique de valorisation hospitalière. En France, le financement de la radiothérapie dans le cadre de la Tarification à l'Activité (T2A) a longtemps reposé sur un remboursement à la séance d'irradiation. Avec cette tarification, diviser le nombre de séances par trois (passage de 15 fractions à 5) ou par cinq (passage de 25-33 fractions à 5) produit forcément une baisse conséquente des recettes budgétaires immédiates des établissements de santé, en l'absence d'une adaptation simultanée des forfaits médico-économiques. <!--forfait fait ou pas ? -->Ces disparités d'incitations financières sont susceptibles d'engendrer des fractures profondes entre structures à but non lucratif et universitaires (CLCC, CHU) et établissements à lucrativité directe ou cliniques privées, ainsi qu'entre métropoles dotées de centres d'excellence et bassins de soins périphériques.
+
+Évaluer les pratiques réelles nécessite donc des données exhaustives à l'échelle nationale, afin d'éviter les biais de sélection propres aux études menées dans un seul centre hospitalier. Pour cela, nous utiliserons les bases de données médico-administratives nationales, et tout particulièrement le Programme de Médicalisation des Systèmes d'Information (PMSI). Couvrant la totalité des séjours hospitaliers publics ou privés non lucratifs sur le territoire national, le PMSI permet de capturer la réalité de la pratique oncologique de routine dans le secteur public sur plusieurs années. L'exploitation méthodique de cet entrepôt de données offre ainsi l'opportunité unique d'auditer l'équité d'accès aux innovations dosimétriques, de documenter les décalages d'adoption entre typologies de centres, et d'analyser la trajectoire des patientes tout au long de leur parcours de soins après une chirurgie d’exérèse.
+
+## Objectifs de l'étude
+
+- **Objectif principal** : Quantifier la dynamique temporelle nationale de transition des schémas de RT adjuvante entre 2018 et 2025.
+- **Objectifs secondaires** :
+  - Reconstruire les parcours longitudinaux de soins par analyse de séquences.
+  - Phénotyper les pratiques via une classification non supervisée.
+  - Modéliser les déterminants institutionnels et territoriaux d'adoption par régression multinomiale.
+
+------------------------------------------------------------------------
+
+{{< pagebreak >}}
+
+# Matériel et Méthodes
+
+## Source de données et champ de l'étude
+
+![flowchart](image/flowchart_pmsi_longit.png)
+
+- Entrepôt national PMSI MCO accessible sous méthodologie de référence MR-005.
+- Identification de l'incidence du cancer du sein : codes CIM-10 `C50`, `D05` ou `C77` en diagnostic principal (DP) ou relié (DR).
+- Détection de la chirurgie d'exérèse carcinologique via les actes CCAM dédiés (`QEFA`, `FCFA`).
+- Critères d'inclusion : première séance de RT adjuvante (`Z5101`/`Z510`) réalisée dans les 18 mois suivant la chirurgie.
+- Critères d'exclusion : antécédent de cancer du sein, chimiothérapie néo-adjuvante, métastases synchrones (`C78`–`C80`).
+
+L'étude repose sur l'exploitation des données du Programme de Médicalisation des Systèmes d'Information en Médecine, Chirurgie, Obstétrique (PMSI MCO), géré au niveau national par l'Agence Technique de l'Information sur l'Hospitalisation (ATIH). Cet entrepôt médico-administratif réuni de façon systématique l'ensemble des résumés de sortie anonymisés pour chaque séjour hospitalier réalisé en France. Le chaînage longitudinal des trajectoires individuelles au sein du Système National des Données de Santé (SNDS) a été effectué via un identifiant patient anonyme et irréversible, dans le strict respect des dispositions de la méthodologie de référence MR-005 de la Commission Nationale de l'Informatique et des Libertés (CNIL).
+
+La population source a été constituée par le repérage de l'ensemble des patientes incidentes présentant un diagnostic de néoplasie mammaire maligne invasive ou in situ documenté entre le 1er janvier 2018 et le 30 juin 2025. L'identification reposait sur la présence d'au moins un séjour hospitalier comportant l'un des codes de la 10e révision de la Classification Internationale des Maladies (CIM-10) suivants, enregistrés en Diagnostic Principal (DP) ou en Diagnostic Relié (DR) : C50 (tumeur maligne du sein), D05 (carcinome in situ du sein) ou C77 (tumeur maligne des ganglions lymphatiques loco-régionaux). Afin d'attester de la prise en charge initiale du cancer du sein, la survenue d'une chirurgie d'exérèse carcinologique a été identifiée par la détection des actes opératoires correspondants de la Classification Commune des Actes Médicaux (CCAM) : chirurgie conservatrice (tumorectomies QEFA004, QEFA001 ; mastectomies partielles QEFA017, QEFA008), mastectomies totales (QEFA019, QEFA020, QEFA005, QEFA003) et gestes d'évaluation ganglionnaire axillaire (biopsies du ganglion sentinelle ou curages axillaires FCFA021, FCFA029, FCFA018).
+
+Pour être incluses dans la cohorte d'analyse, les patientes devaient satisfaire aux critères d'éligibilité suivants :
+
+- Avoir un premier diagnostique de cancer du sein (code CIM-10 : C50\_), ou avec un carcinome in situ du sein (D05), ou une atteinte des ganglions lymphatiques (C77) car ils sont pris en compte dans l'étude HypoG. Environs 77 000 patientes par an correspondent à ce filtre. Ce qui semble être une surestimation de l'incidence réelle de 60 000 cancers du sein incidents par an d'après l'Inca
+
+- Avoir initié une première série de radiothérapie externe adjuvante entre le 1er janvier 2018 et le 30 juin 2025, matérialisée par un premier séjour hospitalier comportant le code CIM-10 Z5101 (séance d'irradiation). On s'attend à ce que la majorité des patientes fassent de la radiothéraie mais seulement 27 000 patientes correspondent à ce filtre car le privé prend en charge la moitié de ces séances d'irradiation.
+
+- Avoir bénéficié de l'intervention chirurgicale carcinologique d'exérèse mammaire dans une fenêtre temporelle stricte de 18 mois précédant l'initiation de la première séance de radiothérapie, garantissant le rattachement de l'irradiation à la séquence adjuvante du cancer incident. Environ 60 000 patientes par an reçoivent une chirurgie d'exérèse. Comme 90% <!-- à check mais pas trouvé directement sur internet --> des patientes atteintes du cancer du sein subissent une chirurgie d'exérèse c'est un bon moyen d'approximer l'incidence.
+
+Afin de garantir l'homogénéité de la cohorte et d'isoler exclusivement les séquences adjuvantes pour tumeurs localisées ou localement avancées, plusieurs critères d'exclusion ont été appliqués :
+
+- L'existence d'antécédents de néoplasie mammaire maligne ou in situ documentés avant le 1er janvier 2018, contrôlée sur une période de purge historique de deux ans (2016–2017) au sein des bases PMSI antérieures, afin d'exclure les récidives locales et secondes tumeurs primitives.
+
+- L'administration d'une chimiothérapie néo-adjuvante, repérée par l'enregistrement d'une séance de chimiothérapie pour tumeur maligne (code CIM-10 Z511) dont la date de réalisation précédait chronologiquement la chirurgie d'exérèse mammaire, ces indications répondant à des logiques thérapeutiques et des volumes cibles distincts. <!-- pk on enlève la chimio néo-adjuvante déjà ?-->
+
+- La mise en évidence d'une maladie métastatique d'emblée ou synchrone, définie par la présence de codes diagnostics de localisations secondaires (codes CIM-10 C78 à C80) à tout moment pendant la série de radiothérapie adjuvante.
+
+## Nettoyage des bases et gestion des artefacts médico-administratifs
+
+- **Artefacts de regroupement de séances (GCS ICANS)** :
+  - Détection d'un pic artificiel de séjours à fraction unique (475 patientes codées à 1 séance entre 2019 et 2021) lié à des particularités de facturation lors de la fusion de structure.
+  - Décision méthodologique : exclusion ciblée de ces deux années pour ce centre afin de ne pas biaiser la classe ultra-courte.
+- **Décalages de facturation ambulatoire (Institut Sainte-Catherine / secteur ESPIC et privé)** :
+  - Problématique de l'absence d'horodatage journalier individuel de chaque séance (facturation globale périodique).
+  - Harmonisation des règles de calcul du nombre effectif de fractions et exclusion des analyses de séquences fines sans chronologie validée.
+- Reconstitution calendaire : filtrage des interruptions de traitement, week-ends et jours fériés.
+
+L'exploitation secondaire des bases médico-administratives à des fins d'épidémiologie évaluative expose à des biais structurels liés aux pratiques de codage et aux règles de facturation hospitalière. Une étape rigoureuse de contrôle qualité et de retraitement des données a été mise en œuvre afin de detecter les exceptions et garantir la validité des trajectoires de soins.
+
+En premier lieu, un audit de cohérence interne des volumes d'irradiation a mis en évidence une anomalie de recueil au sein du Groupement de Coopération Sanitaire (GCS) ICANS (FINESS : 670020098). Lors de la phase transitoire de constitution de ce groupement entre 2019 et 2021, 475 patientes ont été enregistrées avec une unique séance de radiothérapie (`Z5101` en DP) sur l'ensemble de leur prise en charge, sans traçabilité des fractions subséquentes dans les résumés d'unité médicale (RUM). Cette sous-déclaration massive administrative viendrait d'une exception administrative plutôt qu'une réalité clinique d'arrêt précoce systématique. L'inclusion brute de ces données aurait induit une surreprésentation artificielle des schémas interrompus ou ultra-courts au sein des Établissements de Santé Privés d'Intérêt Collectif (ESPIC).<!-- graph? --> Conformément au principe de précaution méthodologique, l'ensemble des séjours issus de cet établissement sur la période 2019–2021 a été exclu des analyses.
+
+En second lieu, la prise en charge ambulatoire dans certains établissements de statut privé ou ESPIC (exemple de l'Institut Sainte-Catherine (FINESS : 840000350)) a révélé un décalage structurel d'enregistrement. Dans ces structures, la cotation des séances n'obéit pas systématiquement à un découpage par séance, mais procède d'une facturation groupée en fin de cycle ou d'un report global dans des champs de cumul d'actes CCAM sans rapport journalier précis. Ce mode de saisi empêche la reconstitution directe de la séquence chronologique du traitement. Pour préserver la validité des modélisations, ces séjours ont été retraités : le volume total de séances a été recalculé à partir des variables quantitatives de cumul d'actes pour les analyses macroscopiques. Mais, pour que les patientes ne se retrouve pas avec 30 séance de radiothérapie le même jour, elles ont été exclues des algorithmes qui nécessite une granularité journalière.
+
+<!--Enfin, la reconstitution des séries chronologiques individuelles a nécessité l'élimination des doublons de cotation le même jour et la modélisation explicite des jours non ouvrés (week-ends et jours fériés légaux). Ces derniers ont été distingués des interruptions thérapeutiques non programmées, afin de mesurer avec exactitude l'intervalle temps réel écoulé entre la chirurgie carcinologique, l'éventuelle séance de repérage dosimétrique/scanner de simulation (`Z5100`) et la délivrance de la première fraction d'irradiation. -->
+
+## Définition opérationnelle des schémas de radiothérapie
+
+- **Ultra-hypofractionné / Ultra-court** : 5 séances (plage d'analyse : 0–4 / 5 / 0–12 fractions).
+- **Hypofractionné modéré** : 14 à 16 séances sans boost, 17 à 24 séances avec surimpression (boost).
+- **Normo-fractionné conventionnel** : 25 à 27 séances sans boost, 28 à 34 séances avec boost.
+- **Traitements atypiques / aberrants** : trop courts (arrêt précoce $\le 4$) ou anormalement longs ($> 34$).
+
+L'attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie externe validées au cours de la séquence adjuvante. Conformément aux référentiels radiobiologiques et aux données de distribution empirique des actes en vie réelle, les traitements ont été classés selon six catégories mutuellement exclusives :
+
+1.  **Ultra-hypofractionné / Ultra-court (5 séances)** : Ce protocole correspond rigoureusement au schéma validé par l'essai FAST-Forward ($26\text{ Gy}$ en 5 fractions quotidiennes sur une semaine). Dans le cadre des analyses descriptives temporelles globales, une tolérance élargie englobant 0 à 12 séances a été explorée pour appréhender les schémas courts au sens large face aux régimes conventionnels.
+
+2.  **Hypofractionné modéré sans boost (14 à 16 séances)** : Cette catégorie capture le schéma standard délivrant $40\text{ à }42,5\text{ Gy}$ en 15 fractions de $2,67\text{ Gy}$, administré sur trois semaines sans surimpression du lit tumoral, conformément aux données des essais START et HypoG-01.
+
+3.  **Hypofractionné modéré avec boost (17 à 24 séances)** : Ce schéma associe une irradiation hypofractionnée du volume mammaire ou ganglionnaire (15 fractions) à une surimpression focale du lit tumoral délivrée de manière séquentielle (typiquement 3 à 5 fractions supplémentaires de $2\text{ Gy}$, soit 18 à 20 séances cumulées) ou concomitante.
+
+4.  **Normo-fractionné conventionnel sans boost (25 à 27 séances)** : Ce protocole correspond au standard historique d'irradiation mammaire exclusive délivrant $50\text{ Gy}$ en 25 fractions de $2\text{ Gy}$ sur cinq semaines.
+
+5.  **Normo-fractionné conventionnel avec boost (28 à 34 séances)** : Ce schéma associe l'irradiation conventionnelle de 25 séances à un boost séquentiel de 5 à 8 fractions au lit tumoral (délivrant $10\text{ à }16\text{ Gy}$ additionnels), portant la durée totale du traitement de 6 à 7 semaines (pic observé à 33 fractions).
+
+6.  **Schémas atypiques** :
+
+    - *Traitements trop courts (0 à 4 séances)* : Témoins potentiel d'arrêts précoces, d'erreur administrative ou de transferts inter-établissements non capturés.
+    - *Traitements intermédiaires d'exception (6 à 13 séances)* : Protocoles non standardisés ou interruptions thérapeutiques définitives survenues en cours de traitement hypofractionné.
+    - *Traitements trop longs (*$> 34$ séances) : Cas de sur-fractionnement complexe, de reprise de traitement après interruption majeure ou de cumul d'actes d'irradiation sur de multiples volumes cibles distincts.
+
+## Analyse de séquences et choix du nombre de clusters
+
+- Formalisation des trajectoires individuelles en espaces d'états chronologiques (chirurgie, préparation, irradiation, repos).
+- Calcul de dissimilarités par algorithme d'alignement optimal (*Optimal Matching*, méthode *OMstran*) avec matrice de coûts constants et coût d'insertion-délétion (*indel* = 1).
+- **Stratégie de sélection du nombre optimal de clusters** :
+  - Partitionnement par classification ascendante hiérarchique (CAH) sur la matrice de distances.
+  - Critères statistiques : évaluation de la largeur moyenne de silhouette (*average silhouette width*) et de l'indice de Calinski-Harabasz.
+  - Critère d'interprétabilité clinique : calage du partitionnement sur la distribution multimodale empirique du nombre de séances (pics caractéristiques à 5, 15, 19, 25 et 33 séances).
+  - Retenue d'une solution finale à $k = 7$ clusters capturant à la fois la charge en fractions, le délai d'initiation post-opératoire et le profil de boost.
+
+## Modélisation statistique et régression logistique multinomiale
+
+- Standardisation indirecte des volumes par région (comparaison des effectifs observés aux effectifs théoriques attendus selon le poids démographique et l'incidence).
+- Modèle multinomial : estimation des *Relative Risk Ratios* (RRR) ajustés avec intervalles de confiance à 95 %.
+- Variables explicatives : statut de l'établissement (CLCC, ESPIC, Autre/Public/Privé), taille du centre (très petit, petit, moyen, gros centre), région et caractéristiques cliniques opératoires.
+
+------------------------------------------------------------------------
+
+{{< pagebreak >}}
+
+# Résultats
+
+## Flux d'inclusion et caractéristiques de la cohorte
+
+- Attrition de la population : 539 613ndefined patientes initialement identifiées avec un diagnostic mammaire, aboutissant à 128 492 patientes incidentes opérées et traitées par RT adjuvante (\~18 000 patien
+- Distribution globale du volume de fractions délivrées sur la période d'étude.
+
+L'organigramme de sélection de la cohorte trace l'application séquentielle des filtres d'inclusion et d'exclusion à partir de la base nationale PMSI ATIH. Entre le 1er janvier 2018 et le 30 juin 2025, un total de 580 845 patientes présentant une néoplasie mammaire maligne ou *in situ* a été répertorié au niveau national, représentant 9,3 millions de séjours hospitaliers et une incidence\* moyenne brute d'environ 77 000 patientes par an.
+
+Le ciblage sur la chirurgie carcinologique d'exérèse mammaire (codes CCAM `QEFA`) a permis de retenir 446 721 patientes (environ 60 000 opérées par an). Parmi celles-ci, l'identification d'une prise en charge par radiothérapie (codes CIM-10 `Z5101` en DP, et `C77`,`D05` ou `C50` en DR) initiée dans un délai maximal de 18 mois après la chirurgie a isolé 207 919 patientes (\~27 000 patientes par an).
+
+L'application des critères d'exclusion oncologiques a ensuite écarté :
+
+- 1\. Les patientes présentant des métastases synchrones documentées au cours de la séquence thérapeutique ($n = 6\,858$ patientes, soit environ 1 000 patientes par an écartées pour codes `C78` à `C80` en DR pendant une séance de radiothérapie).
+
+- 2\. Les patientes ayant reçu une chimiothérapie néo-adjuvante ($n = 33\,629$ patientes, soit environ 4 400 patientes par an caractérisées par un code `Z511` antérieur à la chirurgie d'exérèse).
+
+La cohorte finale analysée comprend ainsi **137 954 patientes incidentes** traitées par chirurgie d'exérèse suivie de radiothérapie adjuvante, totalisant 3,7 millions de séjours hospitaliers, soit un flux moyen pérenne d'environ 18 000 patientes traitées par an dans les établissement publics ou privés à but non lucratif.
+
+La distribution empirique globale du nombre total de séances de radiothérapie reçues par patiente sur l'ensemble de la période 2018–2025 met en évidence une distribution fortement plurimodale. Trois pics discrets dominent nettement la série :
+
+- Un premier pic centré sur **15 séances**, correspondant au standard d'hypofractionnement modéré sans boost (représentant plus de 34 000 patientes).
+
+- Deux pics secondaires à **25 séances** et **33 séances**, matérialisant respectivement le schéma normo-fractionné historique sans surimpression (plus de 21 000 patientes) et avec surimpression séquentielle du lit tumoral (près de 20 000 patientes).
+
+- Un pic intermédiaire à **20 séances**, correspondant aux schémas hypofractionnés modérés assortis d'un boost (environ 9 000 patientes).
+
+- L'émergence d'un pic à **5 séances**, reflétant l'adoption des protocoles ultra-hypofractionnés (environ 7 000 patientes cumulées sur la fin de la période).
+
+- Les volumes de séances atypiques (inférieurs à 5 ou supérieurs à 34 fractions) demeurent marginaux ($< 1\,\%$ de la population totale), attestant de l'excellente complétude thérapeutique de la cohorte après nettoyage.
+
+## Evolution nationale de bascule des schémas (2018–2025)
+
+- Chute drastique du volume global de séances délivrées en France (de plus de 250 000 séances/semestre en 2018 à moins de 150 000 en 2025).
+- Remplacement massif du normofractionné conventionnel au profit de l'hypofractionnement modéré à partir de 2020.
+- Essor exponentiel de l'ultra-hypofractionnement (5 séances) à compter de 2022–2023.
+
+L'analyse longitudinale semestrielle révèle une transformation nette de l'activité de radiothérapie en France entre le premier semestre 2018 (2018-S1) et le premier semestre 2025 (2025-S1).
+
+En premier lieu, le volume semestriel absolu d'actes de radiothérapie délivrés pour cancer du sein s'effondre de manière continue. Alors que le premier semestre 2018 enregistrait plus de 250 000 séances délivrées sur le territoire national, cette charge d'activité chute à moins de 145 000 séances au premier semestre 2025, soit une baisse globale d'activité de plus de 42 %. Cette déflation majeure du nombre de fractions contraste avec la stabilité, voire la légère hausse du nombre de patientes incidentes prises en charge semestriellement (\~9 000 patientes par semestre), attestant que la baisse d'activité machine résulte exclusivement de la désescalade du nombre moyen de séances prescrites par patiente.
+
+En second lieu, la répartition relative des schémas de fractionnement met en évidence une bascule en deux phases successives :
+
+- 1\. **La transition du normofractionné vers l'hypofractionnement modéré (2018–2021)** : En 2018-S1, les schémas normo-fractionnés longs (25–27 séances et 28–34 séances avec boost) constituaient la pratique hégémonique, représentant plus de 71 % des patientes traitées (dont 47 % pour le seul schéma long avec boost). Dès le second semestre 2020, une inversion de tendance majeure s'opère : l'hypofractionnement modéré (14–16 et 17–24 séances) franchit la barre des 50 % de parts relatives. Au premier semestre 2022, l'hypofractionnement modéré sans boost devient le premier schéma national (plus de 45 % des patientes).
+
+- 2\. **L'essor de l'ultra-hypofractionnement (2022–2025)** : Quasi inexistant avant 2021 ($< 1\,\%$), le protocole ultra-court en 5 fractions enregistre une diffusion exponentielle à partir du second semestre 2022. Dès 2024, le schéma en 5 fractions représente plus de 10 % de la file active nationale, pour atteindre environ 18 % au premier semestre 2025. Concomitamment, la part des protocoles conventionnels normo-fractionnés (28–34 séances) est résiduelle en 2025-S1 ($< 5\,\%$), signant l'obsolescence quasi complète des schémas longs en France.
+
+## Impact du statut et du volume d'activité des établissements
+
+- Typologie par statut : rôle moteur des Centres de Lutte Contre le Cancer (CLCC) dans l'adoption précoce des schémas ultra-courts dès 2021.
+- Typologie par volume de patientes : inertie relative des structures à faible flux (\< 50 patientes/semestre) comparativement aux centres à fort volume ($\ge 240$ patientes/semestre).
+
+La vitesse de pénétration des schémas hypofractionnés et ultra-courts s'avère profondément hétérogène selon le statut juridique et la volumétrie des établissements de santé.
+
+L'analyse stratifiée selon la nature de l'établissement (Centres de Lutte Contre le Cancer \[CLCC\], Établissements de Santé Privés d'Intérêt Collectif \[ESPIC\] et Autres établissements \[centres hospitaliers universitaires, centres hospitaliers généraux et cliniques privées\]) démontre le rôle précurseur des structures spécialisées :
+
+- Dans les **CLCC**, le basculement vers l'hypofractionnement modéré a été le plus précoce, ce schéma devenant majoritaire dès 2019-S2. Dès le second semestre 2022, les CLCC engagent une adoption massive du schéma ultra-hypofractionné en 5 séances, qui dépasse 20 % des prescriptions dès 2024 et atteint plus de 25 % en 2025-S1.
+
+- Dans la catégorie **Autre** (secteur public non spécialisé et secteur privé), la substitution du normofractionné a accusé un décalage d'au moins 18 mois, l'hypofractionnement modéré n'y devenant dominant qu'au cours de l'année 2021. La diffusion de l'ultra-court y est également plus tardive et contenue (\~10 % en 2025-S1).
+
+- Chez les **ESPIC**, l'analyse brute mettait en évidence une perturbation majeure entre 2019 et 2021 avec un pic artificiel de séjours dits « trop courts » (0–4 séances). L'audit ciblé de cet artefact a identifié le regroupement d'activité au sein du GCS ICANS (Strasbourg) où 475 patientes avaient été codées à fraction unique. Une fois cet artefact écarté, la cinétique des ESPIC s'aligne étroitement sur celle des CLCC, avec une transition accélérée vers l'ultra-court à partir de 2023.
+
+L'analyse selon le volume d'activité semestriel des centres (répartis en très petits centres $< 50$ patientes, petits centres 50–150, centres moyens 150–240, et gros centres $\ge 240$ patientes/semestre) souligne un gradient direct d'adoption :
+
+- Les **gros centres** ($\ge 240$ patientes/semestre, incluant les sites de référence tels que l'Institut Curie, le CLCC René Huguenin, l'Institut Paoli-Calmettes ou l'Oncopole Claudius Regaud) abandonnent le normofractionné de manière abrupte dès 2020 et affichent l'adoption de l'ultra-hypofractionnement la plus rapide, franchissant le seuil des 20 % de prescriptions dès 2024.
+
+- À l'inverse, les **très petits centres** ($< 50$ patientes/semestre) présentent une persistance prolongée des schémas conventionnels de 25 à 34 séances jusqu'en 2022-S1, ainsi qu'une diffusion nettement ralentie des protocoles ultra-courts, n'atteignant qu'un plateau inférieur à 12 % au premier semestre 2025.
+
+## Disparités géographiques et évolutions techniques
+
+L'analyse des pratiques à l'échelle régionale met en évidence une transition dosimétrique globale sur l'ensemble du territoire métropolitain et ultra-marin, tout en révélant des disparités chronologiques et structurelles marquées entre les régions.
+
+### La bascule générale du normofractionné vers l'hypofractionnement modéré
+
+L'examen conjoint des parts relatives et des effectifs absolus de patientes démontre que la substitution du schéma normofractionné conventionnel (25–34 séances, courbe bleue) par l'hypofractionnement modéré (13–24 séances, courbe verte) a touché l'intégralité des territoires, mais selon un calendrier fortement contrasté :
+
+* **Les régions précoces et motrices** : En Île-de-France, en Auvergne-Rhône-Alpes et dans le Grand Est, le croisement des courbes d'effectifs intervient dès l'année 2020. En Île-de-France, le normofractionné, qui représentait plus de 1 000 patientes par semestre en 2018-S1, s'effondre pour atteindre un niveau résiduel en 2025-S1, tandis que l'hypofractionné modéré culmine au-delà de 1 200 patientes par semestre. Une transformation similaire s'observe en Auvergne-Rhône-Alpes où l'hypofractionnement modéré dépasse le schéma conventionnel dès 2020-S2 et se stabilise à plus de 900 patientes par semestre, ainsi qu'en Nouvelle-Aquitaine et dans les Pays de la Loire où l'inversion des volumes se fait nettement entre 2020 et 2021.
+* **Les régions à transition intermédiaire** : Des régions comme les Hauts-de-France, la Normandie, la Bretagne ou la région PACA connaissent une transition légèrement décalée, avec un croisement intervenant au cours de l'année 2021. En PACA, après un fléchissement marqué de l'activité capturée au premier semestre 2020 (première vague épidémique de COVID-19), le volume d'hypofractionnement s'envole dès 2021 pour dépasser 500 patientes par semestre, alors que le normofractionné s'éteint progressivement.
+* **Les territoires à persistance du schéma long** : La Corse et le Centre-Val de Loire illustrent des transformations atypiques. En Corse, où les effectifs semestriels sont restreints (< 50 patientes), le normofractionné est resté dominant jusqu'en 2022-S2 avant de voir l'hypofractionné modéré prendre l'ascendant. En Centre-Val de Loire, le recul initial du normofractionné a été brutal dès 2018-2019 mais s'est ensuite stabilisé sur un plateau où les deux régimes sont demeurés à des niveaux proches jusqu'en 2023, avant que l'hypofractionné ne finisse par s'imposer. Dans les DROM-COM, le croisement s'opère dès 2019-S2, traduisant une adhésion rapide des centres ultra-marins aux schémas en 3 semaines.
+
+### L'émergence et la diffusion de l'ultra-hypofractionnement (5 séances)
+
+L'apparition du régime ultra-court (0–12 séances, dominé par le schéma en 5 fractions, courbe rouge et bande ocre sur les aires empilées) marque la seconde rupture de la période 2018–2025 :
+
+* **Concentration dans les grands bassins hospitaliers** : L'essor de l'ultra-court est particulièrement visible à partir de 2022-S2 en Île-de-France (dépassant 500 patientes par semestre en 2025-S1), en Auvergne-Rhône-Alpes (atteignant près de 300 patientes semestrielles) et dans le Grand Est (près de 400 patientes en 2025-S1). Dans ces régions, les graphiques montre une hausse substantielle entre 20 % et 30 % au premier semestre 2025.
+* **Diffusion contenue ou retardée ailleurs** : Dans des régions telles que la Bretagne, la Nouvelle-Aquitaine, l'Occitanie, la Normandie ou les Pays de la Loire, la progression de l'ultra-court est mesurée et plus tardive (ne décollant réellement qu'en 2023-2024 pour se situer entre 50 et 100 patientes par semestre). En Corse, l'ultra-court demeure anecdotique ($< 5$ patientes par semestre), tandis que dans les Hauts-de-France ou en Centre-Val de Loire, il progresse de façon modéré sans franchir le cap des 10 % de parts de traitement en 2025.
+
+### Profil de délivrance du boost : intégré ou séquentiel
+
+La décomposition fine de l'hypofractionnement modéré permet de distinguer la part sans surimpression  de la part avec surimpression :
+
+* Dans toutes les régions, le schéma en 15 fractions sans boost constitue le pilier central de la pratique hospitalière à partir de 2021.
+* Cependant, la part du surcroît de dose par boost associé à l'hypofractionné (17–24 séances) reste substantielle dans plusieurs territoires (Île-de-France, Grand Est, Auvergne-Rhône-Alpes, PACA), où elle représente de 20 % à 30 % des prescriptions en 2024–2025.
+
+
+### Evolution technique
+
+Conjointement à la bascule des fractionnements, l'analyse des techniques de délivrance met en lumière une transition technologique entre la radiothérapie conformationnelle tridimensionnelle conventionnelle (RT 3D) et la radiothérapie conformationnelle avec modulation d'intensité (RCMI / IMRT) :
+
+- En 2018, la RT 3D constituait la modalité prédominante dans l'ensemble des régions françaises, représentant souvent plus de 75 % des actes enregistrés (ex. Hauts-de-France, Bourgogne-Franche-Comté, Normandie).
+
+-  Entre 2018 et 2025, le recours à l'IMRT progresse de façon continue pour devenir la technique majoritaire dans la quasi-totalité des régions métropolitaines, dépassant 75 % des traitements en 2025 en Île-de-France, en Auvergne-Rhône-Alpes, dans le Grand Est et dans les Pays de la Loire.
+
+-  Seules quelques régions (Corse, Centre-Val de Loire) maintiennent un recours substantiel à la RT 3D conventionnelle au terme de la période d'étude, témoignant d'une hétérogénéité d'équipement des parcs d'accélérateurs et de déploiement des protocoles techniques complexes.
+
+## Typologie des trajectoires de soins issues du clustering
+
+- Description fine des 7 profils de prise en charge identifiés (schémas ultra-courts précoces, hypofractionnés avec boost intégré ou séquentiel, schémas différés post-chirurgie).
+- Analyse de la stabilité des clusters au sein des sous-groupes régionaux.
+
+## Déterminants multivariés du choix du schéma (Régression multinomiale)
+
+- Facteurs associés de façon indépendante à la prescription des protocoles hypofractionnés et ultra-courts par rapport au schéma conventionnel de référence.
+- Poids prépondérant du statut du centre hospitalier et de la taille d'activité après ajustement sur les facteurs confondants.
+
+------------------------------------------------------------------------
+
+{{< pagebreak >}}
+
+# Discussion
+
+## Interprétation clinique et adéquation aux recommandations
+
+- Alignement des observations médico-administratives avec la chronologie des publications scientifiques internationales.
+- Allègement du fardeau pour les patientes (réduction des déplacements quotidiens) et gain d'efficience pour les parcs d'accélérateurs.
+
+## Analyse des disparités et freins à la diffusion
+
+- Causes potentielles des inégalités territoriales observées (différences d'équipement, habitudes régionales des équipes de radiothérapie).
+- Rôle incitatif ou limitant du modèle historique de tarification à l'acte par séance face aux forfaits globaux de radiothérapie.
+
+## Forces et limites de l'approche médico-administrative
+
+- **Forces** : exhaustivité de la population couverte sans biais de sélection, puissance statistique, suivi temporel continu sur 8 ans.
+- **Limites** : absence de variables dosimétriques fines (D95%, contraintes aux organes à risque) et de données anatomopathologiques moléculaires (stade pTN précis, statut RH/HER2).
+- Nécessité confirmée d'auditer et nettoyer scrupuleusement les singularités de codage locales du PMSI avant toute modélisation avancée de trajectoires.
+
+## Implications médico-économiques et conclusions
+
+- Contribution des données de vie réelle à la refonte de la tarification de la radiothérapie en France.
+- Perspectives pour l'implémentation prospective d'outils d'évaluation automatique des pratiques en biostatistique hospitalière.

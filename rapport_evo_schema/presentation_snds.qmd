@@ -1,0 +1,230 @@
+---
+title: "Radiothérapie Adjuvante du Cancer du Sein"
+subtitle: "Évolution des schémas en France (2018–2025)"
+author: "Présentation pour Équipe Médicale"
+date: today
+format:
+  revealjs:
+    theme: night
+    css: styles.css
+    slide-number: c/t
+    transition: slide
+    background-transition: fade
+    width: 1600
+    height: 900
+---
+
+## Contexte Clinique et Transition Dosimétrique
+
+- **Fait :** Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (> 60 000 cas/an).
+- **Le standard historique :** Irradiation normo-fractionnée ($50\text{ Gy}$ en 25 fractions + surimpression *boost*, soit 6 à 7 semaines de traitement).
+- **La révolution biologique :** Les cellules mammaires tolèrent bien de fortes doses par fraction (faible ratio $\alpha/\beta$).
+- **Les essais clés :**
+  - **HypoG-01 (Unicancer) :** Valide l'hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions) même avec atteinte ganglionnaire.
+  - **FAST-Forward :** Valide l'ultra-hypofractionnement en 1 semaine ($26\text{ Gy}$ en 5 fractions).
+
+---
+
+## Critères d'Inclusion et Population
+
+::: {layout-align="right"}
+
+![flowchart](image/flowchart_rt_adjuvante_standard_prez.png){width="1000"}
+
+:::
+
+---
+
+## Codage des séances de radiothérapie : une ligne pour toutes les séances
+
+::: {layout="[ 1 ]"}
+<div>
+![](image/bdd_st_cath.png){width="1000"}
+</div>
+
+<div>
+
+- **Facturation groupée** :
+  - Saisie forfaitaire en une ligne (ex. Institut Sainte-Catherine).
+  - Calcul du nombre de séance de radiothérapie revu en prenant en compte la colonne nbSeance, mais exclusion des algorithmes à granularité journalière.
+</div>
+:::
+
+## Codage des séances de radiothérapie : même date pour toute les séances de RT
+
+::: {layout="[ 1,1]"}
+<div>
+![](image/bdd_mm_date.png){width="700"}
+</div>
+
+<div>
+
+- **Facturation groupée** :
+  - Saisie des séance de RT avec le même nombre de ligne que de RT mais avec la même date à chaque fois.
+  - Pas de problème pour le calcul du nombre de séances mais le codage ne donne pas de temporalité fine pour l'analyse de séquence.
+  - **Correction des saisies de même date** : Reconstruction chronologique en sautant les week-ends à partir de la première date de RT.
+</div>
+:::
+
+
+
+## Codage des séances de radiothérapie : sous déclaration exceptionnelle
+
+::: {layout="[1 ]"}
+<div>
+![](image/bdd_ican.png){width="1000"}
+</div>
+
+<div>
+
+- **Anomalie GCS ICANS (Grand-Est, 2019–2021)** :
+  - Sous-déclaration massive (475 patientes codées avec une unique séance `Z5101`). 
+  - Exclusion temporaire de l'établissement dans l'analyse de trajectoire pour éviter de biaiser artificiellement les schémas ultra-courts. 
+</div>
+:::
+
+
+## Définition opérationnelle des schémas de radiothérapie
+
+- L'attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie réparties en 6 groupes: 
+    - **Ultra-hypofractionné / Ultra-court (5 séances)**
+    - **Hypofractionné modéré sans boost (14 à 16 séances)** 
+    - **Hypofractionné modéré avec boost (17 à 24 séances)** 
+    - **Normo-fractionné conventionnel sans boost (25 à 27 séances)** 
+    - **Normo-fractionné conventionnel avec boost (28 à 34 séances)** 
+    - **Schémas atypiques** :
+        - *Traitements trop courts (0 à 4 séances)* 
+        - *Traitements intermédiaires d'exception (6 à 13 séances)* 
+        - *Traitements trop longs (*$> 34$ séances) 
+
+
+## Évolution des Schémas de Traitement (2018–2025)
+
+. . .
+
+::: {layout="[ 2, 1 ]"}
+<div>
+![](graph/desc/bar_nb_rt.png){width="200%"}
+</div>
+
+<div>
+- **Distribution plurimodale:** 
+  - Net recul du normofractionnement (pics à 25 et 33 séances).
+  - Triomphe de l'hypofractionnement modéré (pic à 15 séances).
+  - Émergence progressive du schéma ultra-court (pic à 5 séances).
+</div>
+:::
+
+---
+
+## La Bascule Nationale (2018–2025)
+
+::: {layout="[ 1, 1 ]"}
+<div>
+![](graph/desc/trend_rt_france.png){width="120%"}
+</div>
+
+<div>
+- **Effondrement du volume global :** Chute de plus de 42 % du nombre total de séances de radiothérapie délivrées en France.
+- **Explication :** Stabilité du nombre de patientes mais division par 3 ou 5 du nombre de séances par patiente.
+- **Remplacement :** L'hypofractionnement modéré devient majoritaire dès 2020, talonné par l'essor rapide de l'ultra-court à partir de 2022.
+</div>
+:::
+
+---
+
+## Rôle du Statut et de la Volumétrie des Établissements
+
+::: {layout="[ 1 ]"}
+<div>
+![](graph/desc/part_rt_type_etab.png){width="1100"}
+</div>
+
+<div>
+- **Rôle moteur des CLCC :** Adoption pionnière et très précoce des schémas ultra-courts dès 2021–2022.
+- **Inertie des structures :** Les centres à faible volume d'activité ($< 50$ patientes/an) montrent un retard dans l'abandon des schémas longs.
+
+</div>
+:::
+
+---
+
+## Disparités Territoriales
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![](graph/desc/area_rt_region.png){width="150%"}
+</div>
+
+<div>
+- **Diffusion homogène mais décalée :** La transition vers le 15 fractions a touché toutes les régions, menée par l'Île-de-France et l'Auvergne-Rhône-Alpes.
+- **Ultra-court territorialisé :** L'adoption du 5 fractions se concentre principalement dans les grands bassins hospitaliers et universitaires.
+</div>
+:::
+
+---
+
+## Analyse de Séquences & Méthodologie
+
+- **Trois granularités temporelles testées** :
+  1. *Journalière ($T=400$)* : Précision des délais post-opératoires (Distance de Hamming - HAM).
+  2. *Hebdomadaire ($T=78$)* : Synthèse des rythmes thérapeutiques.
+  3. *Par séance ($T=60$)* : Focalisation sur l'ordre des actes (Optimal Matching sensible aux transitions - OMstran).
+- **Classification Ascendante Hiérarchique (CAH)** :
+  - Regroupement des trajectoires selon le critère de Ward ($k = 7$ à $13$ clusters selon les années).
+
+## Espace d'états d'une patiente atteinte de cancer du sein
+
+- 5 états sont gardés systématiquement.  Ils ont été choisis pour leur fréquence d'apparition et l'importance dans le traitement.
+    - **Chirurgie** 
+    - **Radiothérapie**
+    - **Séance de préparation à la RT**
+    - **Chimiothérapie adjuvante**
+    - **Repos / Absence de prise en charge hospitalière** 
+    - **Autre prise en charge (Autre)** 
+
+*Pendant l'intervalle temporel considéré, plusieurs séances peuvent arriver. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Chimio > Séance de préparation à la RT > Autre > repos*
+
+## Evolution des parcours en 2018-S1, séance ($k = 9$ clusters)
+
+![Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
+
+## Répartition des cluster par nombre de RT - 2018-S1, séance
+
+![Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="500"}
+
+## Evolution des parcours en 2025-S1, séance ($k = 7$ clusters)
+
+
+![Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2025-S1, séance
+
+![Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
+
+## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
+*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
+
+![Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2018-S1, journalier
+
+![Jour HAM 2018-S1](graph/seq/jour/ham_18_rt_count.png){width="400"}
+
+## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
+
+![Jour HAM 2025-S1](graph/seq/jour/ham_25_seqd.png){width="1080"}
+
+## Répartition des cluster par nombre de RT - 2025-S1, journalier
+
+![Jour HAM 2025-S1](graph/seq/jour/ham_25_rt_count.png){width="400"}
+
+
+## Enjeux et Conclusion
+
+- **Bénéfice patiente majeur :** 
+  - Réduction majeure de la charge logistique et de la fatigue (traitement passé de 6 semaines à 1 semaine).
+- **Optimisation des plateaux techniques :** 
+   - Libération de précieuses capacités sur les accélérateurs <!--(LINAC). -->
+- **Impact économique (T2A) :** 
+  - Le financement historique à la séance freinait le déploiment de l'innovation, la transition vers des forfaits au parcours (2026) lève enfin ce verrou.

@@ -1,0 +1,636 @@
+---
+title: "Maîtriser l'Analyse de Séquence"
+subtitle: "Théorie, Mécanismes et Implémentation pour Biostatisticiens"
+author: "Expert en Biostatistique"
+date: "today"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    transition: slide
+    chalkboard: true
+    incremental: true
+execute:
+  echo: true
+  warning: false
+---
+
+
+# Introduction et Contexte
+
+## 1. Introduction à l'Analyse de Séquence
+
+* **Idée principale :** L'analyse de séquence offre une perspective longitudinale puissante pour modéliser des trajectoires complexes en santé et en sciences sociales.
+
+* **Points clés :**
+
+  * Définition d'une séquence (trajectoire d'états ordonnés dans le temps).
+
+  * Au-delà de la coupe transversale (*cross-sectional*).
+
+  * Pertinence croissante en biostatistique clinique et épidémiologique.
+
+## 2. Objectifs et Enjeux de la Session
+
+* **Idée principale :** Comprendre la rigueur mathématique sous-jacente tout en sachant manipuler les outils pratiques en code.
+
+* **Points clés :**
+
+  * Comprendre les métriques de distance, leurs formules mathématiques et leur taxonomie selon Studer (2016).
+
+  * Maîtriser le partitionnement par médoïdes pour regrouper les trajectoires.
+
+  * S'appuyer sur des références méthodologiques clés (@doi:10.1111/rssa.12125).
+
+## 3. Les Fondements Théoriques
+
+* **Idée principale :** Une séquence est un objet mathématique formalisé par une succession d'états discrets sur une grille temporelle.
+
+* **Points clés :**
+
+  * Alphabet d'états $\mathcal{A} = \{s_1, s_2, \dots, s_k\}$.
+
+  * Gestion du temps (discret vs continu, aligné sur l'âge ou calendaire voire granularité non temporelle).
+
+  * La complexité intrinsèque des trajectoires qualitatives individuelles.
+
+## 4. Références Clés et État de l'Art
+
+* **Idée principale :** L'analyse de séquence s'appuie sur des fondements statistiques solides et évolue avec de récents développements méthodologiques.
+
+* **Points clés :**
+
+  * Focus sur l'article de référence de Studer & Ritschard (2016) .
+
+  * Intégration des perspectives récentes en inférence statistique d'Ottavio Khalifa.
+
+  * Pont entre sciences sociales et biostatistique.
+
+# Partitionnement et Algorithme des Médoïdes
+
+## 5. Le Partitionnement par Médoïdes (PAM) : Principe Général
+
+* **Idée principale :** Contrairement aux centroïdes classiques (K-means), le médoïde est une séquence réelle de la cohorte qui minimise la dissimilarité totale avec toutes les autres séquences du cluster.
+
+* **Points clés :**
+
+  * Évite d'inventer une trajectoire "fictive" (impossible avec des états catégoriels).
+
+  * Robuste face aux valeurs aberrantes (*outliers*).
+
+  * Idéal pour s'appuyer sur une matrice de distance quelconque (OM, DHD, etc.).
+
+## 6. Les Étapes de l'Algorithme pour Trouver les $k$ Clusters
+
+* **Idée principale :** L'algorithme progresse en deux phases itératives (Construction et Swap) pour optimiser l'affectation des trajectoires.
+
+  * **Phase 1 (BUILD) :** Sélection séquentielle de $k$ médoïdes initiaux minimisant la dissimilarité globale.
+
+  * **Phase 2 (SWAP) :** Test de l'échange entre un médoïde actuel et un objet non-médoïde pour réduire la somme des distances intra-cluster. Répétition jusqu'à stabilisation et obtention d'une partition "optimale".
+
+:::{.callout-note}
+ **Convergence :** Khalifa démontre la consistance théorique de l'estimateur de partitionnement lorsque les trajectoires individuelles sont générées par des mélanges sous-jacents de chaînes de Markov
+:::
+
+
+# Dissimilarité et Métriques de Distance
+
+## 7. Diversité des Métriques de Dissimilarité (Studer, 2016)
+
+* **Idée principale :** Le choix d'une métrique dans `TraMineR` dépend de sa sensibilité à trois dimensions clés : la *temporalité*, la *durée* des états et leur *timing* exact.
+
+* **Points clés :**
+
+  * Classification formelle proposée par Matthias Studer et Gilbert Ritschard.
+
+  * Arbitrage entre l'alignement temporel strict et la tolérance aux décalages.
+
+  * Impact direct sur les regroupements (*clustering*) en aval.
+
+## 8. Sensibilité au Timing et à la Durée : Distance de Hamming (HD)
+
+* **Idée principale :** La distance de Hamming mesure le nombre de positions où deux séquences diffèrent, avec une synchronisation rigide point par point.
+
+* **Formule mathématique :**
+  
+
+  $$
+  d_{\text{HD}}(x, y) = \sum_{t=1}^{L} \delta(x_t, y_t)
+  $$
+
+  
+  où $\delta(x_t, y_t) = 0$ si $x_t = y_t$ et $1$ sinon, et $L$ est la longueur de la séquence.
+
+## Fonctionnement schématique HD
+
+* **Points clés :**
+
+  * Synchronisation rigide, pas d'insertion ni de suppression (indels).
+
+  * Très sensible au timing exact, mais pénalise lourdement les décalages temporels de phase.
+
+## 9. L'Optimal Matching (OM) et ses Formules
+
+* **Idée principale :** L'Optimal Matching calcule la distance par le coût minimal des opérations d'édition (substitution, insertion, suppression) nécessaires pour transformer une séquence en une autre.
+
+* **Formule mathématique :**
+  
+
+  $$
+  d_{\text{OM}}(x, y) = \min_{\mathcal{O}} \sum_{o \in \mathcal{O}} c(o)
+  $$
+
+  
+  où $\mathcal{O}$ représente un plan d'alignement valide (séquence d'opérations d'édition $o$) et $c(o)$ le coût associé à chaque opération.
+
+## Fonctionnement schématique OM
+
+* **Points clés :**
+
+  * Flexibilité via les coûts d'insertion/suppression (indels) et de substitution.
+
+  * Permet de tolérer les décalages temporels, au prix de choix de coûts paramétriques.
+
+## 10. La Distance OMstran : Coûts Basés sur les Taux de Transition
+
+* **Idée principale :** OMstran affine l'Optimal Matching classique en dérivant empiriquement les coûts de substitution à partir des taux de transition observés dans la cohorte.
+
+* **Formule mathématique :**
+  
+
+  $$
+  c(s_i \to s_j) = \max(0, 2 - P(s_j \vert s_i) - P(s_i \vert s_j))
+  $$
+
+  
+  où $P(s_j \vert s_i)$ est la probabilité empirique de transition observée entre les états.
+
+## Fonctionnement schématique OMstran
+
+* **Points clés :**
+
+  * Les états rarement interconnectés se voient attribuer un coût de substitution plus élevé.
+
+  * Permet d'ancrer la distance dans la réalité empirique des données biostatistiques analysées.
+
+  * On peut donner plus de poids à l'état d'origine ou d'arrivée (*otto* de la fonction `seqdist`).
+
+## 11. La Longest Common Subsequence (LCS)
+
+* **Idée principale :** La distance LCS se focalise sur les sous-séquences partagées sans exiger une correspondance stricte de position à chaque instant.
+
+* **Formule mathématique :**
+  
+
+  $$
+  d_{\text{LCS}}(x, y) = \vert{}x\vert{} + \vert{}y\vert{} - 2 \vert{}\text{LCS}(x, y)\vert{}
+  $$
+
+  
+  où $\vert{}\text{LCS}(x, y)\vert{}$ représente la longueur de la plus longue sous-séquence commune aux deux séquences $x$ et $y$.
+
+## Fonctionnement schématique LCS
+
+* **Points clés :**
+
+  * Moins rigide sur le timing précis que la distance de Hamming.
+
+  * Équivaut à un cas particulier d'Optimal Matching où les coûts de substitution valent $2$ et les indels valent $1$.
+
+## 12. La Dynamic Hamming Distance (DHD) de Studer
+
+* **Idée principale :** Une métric conçue spécifiquement pour intégrer la structure temporelle dynamique en faisant varier les coûts de substitution en fonction du temps.
+
+* **Formule mathématique :**
+  
+
+  $$
+  d_{\text{DHD}}(x, y) = \sum_{t=1}^{L} c_{t}(x_t, y_t)
+  $$
+
+  
+  où $c_t(s_i, s_j)$ est le coût de substitution dépendant du temps $t$, calculé par exemple à partir des distributions d'états à chaque instant $t$.
+
+## Fonctionnement schématique DHD
+
+* **Points clés :**
+
+  * Idéale pour capturer l'évolution du risque ou de l'état de santé à des moments précis.
+
+  * Évite les artefacts de décalage temporel inhérents à l'Optimal Matching classique tout en restant flexible.
+
+## 13. Approches Alternatives : Distances sur Tableaux Disjonctifs ($\chi^2$ et Euclidienne)
+
+* **Idée principale :** Transformer les données en états binaires (état-temps) permet d'utiliser des métriques vectorielles classiques.
+
+* **Formules mathématiques :**
+    
+
+    $$
+    d_{\text{Euc}}(x, y) = \sqrt{\sum_{t=1}^{L} \sum_{s \in \mathcal{A}} (x_{t,s} - y_{t,s})^2}
+    $$
+
+  * **Distance du** $\chi^2$ **:** Basée sur l'écart aux proportions théoriques des profils d'états.
+
+## Fonctionnement schématique du $\chi^2$ et de la distance Euclidienne
+
+* **Points clés :**
+
+  * Mesure l'écart entre profils de distribution d'états à travers le temps.
+
+  * Liée à l'analyse factorielle des correspondances (AFC).
+
+# Implémentation Pratique en Code
+
+## 14. Écosystème Logiciel pour l'Analyse de Séquence
+
+* **Idée principale :** Le package `TraMineR` en R reste la référence absolue pour implémenter ces analyses et tester ces différentes distances.
+
+* **Points clés :**
+
+  * Création de l'objet séquence avec la fonction `seqdef()`.
+
+  * Manipulation des alphabets et des étiquettes.
+
+  * Interopérabilité avec les packages de visualisation modernes comme `ggseqplot` pour des graphiques format `ggplot`.
+
+## 15. Implémentation R - Création d'un Objet Séquence
+
+* **Idée principale :** Définir proprement ses données de panel en un objet séquence manipulable.
+
+* **Points clés :**
+
+  * Code R : préparation des données et application de `seqdef()`.
+
+  * Gestion des états manquants ou des censures à droite.
+
+```{r}
+# library(TraMineR)
+# data(mvad)
+# mvad.seq <- seqdef(mvad, 15:86, 
+#                    states=c("employment", "HE", "FE", "joblessness", "school", "train"))
+
+```
+
+## 16. Implémentation R - Calcul des Distances par Métrique
+
+* **Idée principale :** Calculer les matrices de dissimilarité ciblées avec les fonctions de `TraMineR` en comparant les approches.
+
+::: {.panel-tabset}
+
+### Optimal Matching (OM)
+```{r}
+# 1. Optimal Matching classique (OM) avec coûts constants
+# costs.const <- seqsubm(mvad.seq, method = "CONSTANT", cval = 2)
+# dist.om <- seqdist(mvad.seq, method = "OM", sm = costs.const, indel = 1)
+```
+
+### OMstran
+```{r}
+# 2. OMstran (coûts basés sur les taux de transition)
+# costs.trate <- seqsubm(mvad.seq, method = "TRATE")
+# dist.omstran <- seqdist(mvad.seq, method = "OM", sm = costs.trate)
+```
+
+### DHD
+```{r}
+# 3. Dynamic Hamming Distance (DHD)
+# dist.dhd <- seqdist(mvad.seq, method = "DHD", sm = costs.trate)
+```
+
+### Chi2
+```{r}
+# 4. Distance du Chi2 sur l'état-temps
+# dist.chi2 <- seqdist(mvad.seq, method = "CHI2")
+```
+
+:::
+
+## 17. Gestion des Valeurs Manquantes dans `seqdist`
+
+* **Idée principale :** Gérer les trous de trajectoire ou les censures à droite grâce aux arguments de traitement des états vmanquants.
+
+* **Points clés :**
+
+  * Argument `with.missing = TRUE` pour inclure l'état manquant l'alphabet.
+
+  * Gestion du traitement des coûts des indels pour les états manquants (ex: `gaps` ou suppression en fin de séquence).
+
+  * Impact majeur sur la taille effective de la matrice de distance et a tendance à regrouper les séquences avec le même nombre d'états.
+
+```{r}
+# Exemple incluant les valeurs manquantes dans le calcul de distance OM
+# dist.om.miss <- seqdist(mvad.seq, method = "OM", sm = costs.trate, with.missing = TRUE)
+
+```
+
+## 18. Implémentation R - Visualisation des Chronogrammes
+
+. . .
+
+* **Idée principale :** Représenter graphiquement la distribution des états au fil du temps pour l'ensemble de la cohorte.
+
+
+* **Points clés :**
+
+  * La fonction `seqdplot()` pour les proportions d'états.
+
+  * seqiplot ou seqIplot pour les séquences dans les cluster
+
+```{r}
+# library(TraMineR)
+# seqdplot(mvad.seq, border = NA, main = "Distribution des états par mois")
+
+```
+
+
+
+
+
+<!-- 
+## 19. Implémentation R - Classification par Médoïdes (PAM / WC_clust)
+
+* **Idée principale :** Appliquer l'algorithme des médoïdes en R pour structurer la typologie des trajectoires.
+
+* **Points clés :**
+
+  * Utilisation de `wcKMedoids()` ou de `pam()` sur la matrice de distance.
+
+```
+library(WeightedCluster)
+cluster.pam <- wcKMedoids(dist.omstran, k = 4)
+mvad.cl4 <- cluster.pam$clustering
+
+``` -->
+
+# Analyses Avancées et Perspectives
+
+## 20. Déterminer le Nombre Optimal de Clusters : Inertie et Dendrogramme
+
+* **Idée principale :** L'analyse hiérarchique et la perte d'inertie guident le choix visuel du nombre de groupes ($k$).
+
+* **Points clés :**
+
+  * **Dendrogramme :** Représentation arborescente des divisions successives (méthode de Ward adaptée aux distances de séquence).
+
+  * **Inertie totale et intra-cluster :** Chercher le "coude" (*elbow*) dans la courbe de décroissance de l'inertie expliquée lorsque $k$ augmente.
+
+  * Évite une segmentation excessive tout en préservant l'hétérogénéité significative.
+
+## 21. Le Coefficient de Silhouette pour Valider la Partition
+
+* **Idée principale :** Quantifier la qualité de l'appartenance de chaque trajectoire à son cluster assigné.
+
+* **Formule ou principe :**
+  
+
+  $$
+  s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}
+  $$
+
+  
+  où $a(i)$ est la distance moyenne intra-cluster et $b(i)$ la distance moyenne au cluster voisin le plus proche.
+
+* **Point clé :**
+
+  * Varie entre $-1$ et $+1$ (proche de $1$ étant le meilleur).
+
+
+## 23. Pièges Méthodologiques Fréquents et Bonnes Pratiques
+
+* **Idée principale :** Assurer la reproductibilité, éviter le surajustement (*overfitting*) et valider la robustesse.
+
+* **Points clés :**
+
+  * Réaliser une analyse de sensibilité comparant plusieurs métriques (OM, DHD).
+
+  * Bien choisir la granularité temporelle.
+
+  * Éviter de choisir $k$ arbitrairement sans croiser silhouette et inertie.
+
+## 24. Conclusion et Perspectives de Recherche
+
+* **Idée principale :** L'ouverture vers de nouveaux horizons méthodologiques et multidimensionnels.
+
+* **Points clés :**
+
+  * Trajectoires multidimensionnelles en santé.
+
+  * Diffusion des outils open-source robustes.
+
+## 25. Session de Questions / Réponses
+
+   **Merci pour votre attention**
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+
+---
+title: "Maîtriser l'Analyse de Séquence"
+subtitle: "Théorie, Mécanismes et Implémentation pour Biostatisticiens"
+author: "Expert en Biostatistique"
+date: "today"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    transition: slide
+    chalkboard: true
+    incremental: true
+execute:
+  echo: true
+  warning: false
+---
+
+# Introduction et Contexte
+
+## 1. Introduction à l'Analyse de Séquence
+
+* **Idée principale :** L'analyse de séquence offre une perspective longitudinale puissante pour modéliser des trajectoires complexes en santé et en sciences sociales.
+* **Points clés :**
+  * Définition d'une séquence (trajectoire d'états ordonnés dans le temps).
+  * Au-delà de la coupe transversale (*cross-sectional*).
+  * Pertinence croissante en biostatistique clinique et épidémiologique.
+
+## 2. Objectifs et Enjeux de la Session
+
+* **Idée principale :** Comprendre la rigueur mathématique sous-jacente tout en sachant manipuler les outils pratiques en code.
+* **Points clés :**
+  * Comprendre les métriques de distance et leur diversités selon Studer (2016).
+  * Intégrer les approches alternatives ($\chi^2$ et euclidienne).
+
+## 3. Les Fondements Théoriques
+
+* **Idée principale :** Une séquence est un objet mathématique formalisé par une succession d'états discrets sur une grille temporelle.
+* **Points clés :**
+  * Alphabet d'états $\mathcal{A} = \{s_1, s_2, \dots, s_k\}$.
+  * Gestion du temps (discret vs continu, aligné sur l'âge ou calendaire) et de la granularité.
+  * La complexité intrinsèque des trajectoires individuelles.
+
+## 4. Références Clés et État de l'Art
+
+* **Idée principale :** L'analyse de séquence s'appuie sur des fondements statistiques solides et évolue avec de récents développements méthodologiques.
+* **Points clés :**
+  * Focus sur l'article de référence de Studer & Ritschard (2016).
+  * Intégration des perspectives récentes en convergence de l'optimal matching Ottavio Khalifa (2026).
+  * Pont entre sciences sociales et biostatistique.
+
+# Dissimilarité et Métriques de Distance
+
+## 5. Taxonomie des Métriques de Dissimilarité (Studer, 2016)
+
+* **Idée principale :** Le choix d'une métrique dans `TraMineR` dépend de sa sensibilité à trois dimensions clés : la temporalité, la durée des états et leur timing exact.
+* **Points clés :**
+  * Classification formelle proposée par Matthias Studer et Gilbert Ritschard.
+  * Arbitrage entre l'alignement temporel strict et la tolérance aux décalages.
+  * Impact direct sur les regroupements (*clustering*) en aval.
+
+## 6. Sensibilité au Timing et à la Durée : Panorama TraMineR
+
+* **Idée principale :** Les distances disponibles dans `TraMineR` traitent différemment l'ordre des événements et la chronologie calendaire.
+* **Points clés :**
+  * **Distance de Hamming (HD) :** Synchronisation rigide point par point, sensible au timing mais sans insertion/suppression.
+  * **Optimal Matching (OM) :** Flexible via les coûts d'insertion/suppression (indels) et de substitution.
+  * **Longest Common Subsequence (LCS) :** Focalisée sur les sous-séquences partagées, moins rigide sur le timing précis.
+
+## 7. La Distance OMstran : Coûts Basés sur les Taux de Transition
+
+* **Idée principale :** OMstran affine l'Optimal Matching classique en dérivant empiriquement les coûts de substitution à partir des taux de transition observés dans la cohorte.
+* **Points clés :**
+  * Utilise la fonction `seqsubm(..., method = "TRATE")`.
+  * Les états rarement interconnectés se voient attribuer un coût de substitution plus élevé.
+  * Permet d'ancrer la distance dans la réalité empirique des données biostatistiques analysées.
+
+## 8. La Dynamic Hamming Distance (DHD) de Studer
+
+* **Idée principale :** Une métrique conçue spécifiquement pour intégrer la structure temporelle dynamique sans recourir aux indels arbitraires.
+* **Points clés :**
+  * Modifie les coûts de substitution en fonction du temps $t$.
+  * Idéale pour capturer l'évolution du risque ou de l'état de santé à des moments précis.
+  * Évite les artefacts de décalage temporel inhérents à l'Optimal Matching classique.
+
+## 9. Optimal Matching : Contrôle de la Sensibilité via les Coûts
+
+* **Idée principale :** Le comportement de l'OM est piloté par le rapport entre coûts de substitution et coûts d'insertion/suppression (indels).
+* **Points clés :**
+  * Des indels faibles favorisent la sensibilité à la durée et gomment les décalages temporels.
+  * Des indels élevés forcent un alignement temporel strict (proche du comportement de Hamming).
+  * Nécessité d'une justification théorique ou empirique (taux de transition) des coûts.
+
+## 10. Approches Alternatives : Distances sur Tableaux Disjonctifs ($\chi^2$ et Euclidienne)
+
+* **Idée principale :** Au-delà des alignements de séquences, transformer les données en états binaires permet d'utiliser des métriques vectorielles classiques.
+* **Points clés :**
+  * **Transformation d'état-temps (*reshaping*) :** Chaque pas de temps et chaque état deviennent des colonnes binaires.
+  * **Distance du** $\chi^2$ **:** Mesure l'écart entre profils de distribution d'états à travers le temps, souvent liée à l'analyse factorielle des correspondances (AFC).
+  * **Distance Euclidienne :** Calculée directement sur les vecteurs d'indicateurs binaires, sensible aux proportions globales mais moins intuitive sur l'ordre séquentiel strict.
+
+# Implémentation Pratique en Code
+
+## 11. Écosystème Logiciel pour l'Analyse de Séquence
+
+* **Idée principale :** Le package `TraMineR` en R reste la référence absolue pour implémenter ces analyses et tester ces différentes distances.
+* **Points clés :**
+  * Création de l'objet séquence avec la fonction `seqdef()`.
+  * Manipulation des alphabets et des étiquettes.
+  * Interopérabilité avec les packages de visualisation modernes.
+
+## 12. Implémentation R - Création d'un Objet Séquence
+
+* **Idée principale :** Définir proprement ses données de panel en un objet séquence manipulable.
+* **Points clés :**
+  * Code R : préparation des données et application de `seqdef()`.
+  * Gestion des états manquants ou des censures à droite.
+
+```r
+library(TraMineR)
+data(mvad)
+mvad.seq <- seqdef(mvad, 15:86, 
+                   states=c("employment", "HE", "FE", "joblessness", "school", "train"))
+```
+
+## 13. Implémentation R - Calcul des Distances (OMstran et DHD)
+
+* **Idée principale :** Calculer la matrice de dissimilarité avec des coûts empiriques sous R.
+* **Points clés :**
+  * Utilisation de `seqdist()` avec `method = "OM"` et la matrice de taux de transition.
+
+```r
+# Calcul OM avec coûts basés sur les taux de transition (OMstran)
+costs <- seqsubm(mvad.seq, method = "TRATE")
+mvad.dist.om <- seqdist(mvad.seq, method = "OM", sm = costs)
+
+# Calcul DHD (Dynamic Hamming Distance)
+mvad.dist.dhd <- seqdist(mvad.seq, method = "DHD", sm = costs)
+```
+
+## 14. Implémentation R - Visualisation des Chronogrammes
+
+* **Idée principale :** Représenter graphiquement la distribution des états au fil du temps pour l'ensemble de la cohorte.
+* **Points clés :**
+  * La fonction `seqdplot()` pour les proportions d'états.
+  * Interprétation visuelle rapide d'une tendance populationnelle.
+
+```r
+seqdplot(mvad.seq, border = NA, main = "Distribution des états par mois")
+```
+
+## 15. Implémentation R - Classification (Clustering)
+
+* **Idée principale :** Regrouper les trajectoires similaires par classification hiérarchique sur la matrice de distance.
+* **Points clés :**
+  * Application de `hclust()` sur la matrice de distance.
+  * Découpage de l'arbre en classes homogènes.
+
+```r
+cluster.ward <- hclust(as.dist(mvad.dist.om), method = "ward.D2")
+mvad.cl4 <- cutree(cluster.ward, k = 4)
+```
+
+# Analyses Avancées et Perspectives
+
+## 16. Association entre Covariables et Séquences
+
+* **Idée principale :** Étudier l'impact de facteurs prédictifs sur les trajectoires de séquence.
+* **Points clés :**
+  * Approche ANOVA multivariée sur les distances (`dissvar` / `disstree`).
+  * Régression multinomiale sur les clusters identifiés.
+
+## 17. Pièges Méthodologiques Fréquents
+
+* **Idée principale :** Identifier et éviter les erreurs classiques lors du choix de la métrique.
+* **Points clés :**
+  * Choisir une distance sans justification théorique liée au type de données.
+  * Négliger l'impact des coûts de substitution arbitraires.
+
+## 18. Bonnes Pratiques en Biostatistique
+
+* **Idée principale :** Assurer la reproductibilité et la robustesse des résultats.
+* **Points clés :**
+  * Réaliser une analyse de sensibilité comparant OM, LCS et DHD.
+  * Documentation claire du pipeline de données.
+
+## 19. Conclusion et Perspectives de Recherche
+
+* **Idée principale :** L'ouverture vers de nouveaux horizons méthodologiques et multidimensionnels.
+* **Points clés :**
+  * Trajectoires multidimensionnelles en santé.
+  * Diffusion des outils open-source robustes.
+
+## 20. Session de Questions / Réponses
+
+* **Idée principale :** Espace d'échange ouvert sur vos projets d'application.
+* **Points clés :**
+  * Merci pour votre attention.
+  * Temps d'échange sur vos cas d'usage spécifiques. -->

@@ -1,0 +1,1007 @@
+
+
+#REGION ----
+# Évolution du nombre de séances de radiothérapie par région 
+
+
+# 1. Agrégation par région, année ET groupe
+df_reg_grp <- Hippo %>% 
+  group_by(region, semestre_incidence, GROUPE_NB_RTsein_court) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") %>% 
+  complete(region, semestre_incidence, GROUPE_NB_RTsein_court, fill = list(total_rt = 0)) %>% 
+  filter_out(GROUPE_NB_RTsein_court == "trop long (>34)")
+
+
+
+p <- ggplot(df_reg_grp, aes(
+  x = semestre_incidence, 
+  y = total_rt, 
+  color = as.factor(GROUPE_NB_RTsein_court), 
+  group = GROUPE_NB_RTsein_court
+)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  facet_wrap(~ region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+#  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis") 
+  scale_color_manual(values = couleurs_groupes_court)+
+  labs(
+    title = "Évolution des schémas de radiothérapie par région et par type de fraction",
+    subtitle = "Les traitements de plus de 34 RT ne sont pas comptés (<1%)",
+    x = "Semestre",
+    y = "Nombre de patientes",
+    color = "Groupe de fraction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave("rapport_evo_schema/graph/desc/RT_region_line.png", plot = p, width = 10, height = 12, dpi = 300)
+
+
+
+
+
+
+# Dataframe avec seulement les patientes avec un nombre de RT correspondant à de l'ultra-fractionnement
+df_reg <- Hippo %>%
+  group_by(region, semestre_incidence) %>%
+  summarise(total_rt = sum(NB_RT_Ksein<10 & NB_RT_Ksein>4, na.rm = TRUE), .groups = "drop")
+
+
+
+
+ggplot(df_reg, aes(x = semestre_incidence, y = total_rt)) +
+  geom_line(color = "#005b96", linewidth = 1) +
+  geom_point(color = "#005b96", size = 1.5) +
+  facet_wrap(~ region, scales = "free_y") + # Retire scales = "free_y" si tu veux comparer les volumes absolus
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  labs(
+    title = "Évolution du nombre de patiente suivant une RT en ultra-fractions par région",
+    subtitle = "Entre 5 et 9 RT par patiente",
+    x = "Année",
+    y = "Nombre de patientes"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+
+
+
+
+# Evolution du nb de RT par region
+df_reg_nb_rt <- Hippo %>%
+  group_by(region, semestre_incidence) %>%
+  summarise(total_rt = sum(NB_RT_Ksein, na.rm = TRUE), .groups = "drop")
+
+
+
+
+ggplot(df_reg_nb_rt, aes(x = semestre_incidence, y = total_rt)) +
+  geom_line(color = "#005b96", linewidth = 1) +
+  geom_point(color = "#005b96", size = 1.5) +
+  facet_wrap(~ region, scales = "free_y") + # Retire scales = "free_y" si tu veux comparer les volumes absolus
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  labs(
+    title = "Évolution du nombre de séances de radiothérapie par région",
+    subtitle = "nombre de RT et pas de patientes",
+    x = "Année",
+    y = "Nombre de séances de radiothérapie"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+
+
+
+# Calcul du volume moyen de patiente suivant une RT pondéré par région pour chaque année
+
+
+df_reg_all <- Hippo %>%
+  group_by(region, semestre_incidence) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") 
+df_ref_all <- aggregate(total_rt ~ semestre_incidence, df_reg_all, sum)
+df_reg_all$hab <- population$hab[match(df_reg_all$region, population$region, nomatch = 1)]
+
+df_reg_all<- cbind(df_reg_all, ref_France = (df_reg_all$hab/sum(population$hab))*df_ref_all$total_rt[match(df_reg_all$semestre_incidence,df_ref_all$semestre_incidence)])
+df_reg_all<- cbind(df_reg_all, ref_France_incidence = (df_reg_all$hab/sum(population$hab))*df_ref_all$total_rt[match(df_reg_all$semestre_incidence,df_ref_all$semestre_incidence)])
+
+
+
+
+
+moyenne_2 <- ggplot(df_reg_all, aes(x = semestre_incidence, group = 1)) +
+  # Ligne de référence nationale pondérée
+  geom_line(
+    aes(y = ref_France, color = "Référence nationale attendue", linetype = "Référence nationale attendue"),
+    linewidth = 0.8
+  ) +
+  # Ligne observée dans la région
+  geom_line(
+    aes(y = total_rt, color = "Observé en région", linetype = "Observé en région"),
+    linewidth = 1
+  ) +
+  geom_point(
+    aes(y = total_rt, color = "Observé en région"),
+    size = 1.2
+  ) +
+  facet_wrap(~ region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  # Définition manuelle des couleurs
+  scale_color_manual(
+    name = "Indicateur",
+    values = c(
+      "Observé en région" = "#c0392b",
+      "Référence nationale attendue" = "blue4"
+    )
+  ) +
+  # Définition manuelle du style de ligne (solide vs pointillée)
+  scale_linetype_manual(
+    name = "Indicateur",
+    values = c(
+      "Observé en région" = "solid",
+      "Référence nationale attendue" = "dashed"
+    )
+  ) +
+  labs(
+    title = "Activité par région comparée à la référence nationale pondérée",
+    subtitle = "Volumes observés vs volumes théoriques selon le poids démographique régional",
+    x = "Période",
+    y = "Nombre de patientes"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+
+
+ggsave("rapport_evo_schema/graph/desc/RT_region_comparaison_line.png", plot = moyenne_2, width = 10, height = 8, dpi = 300)
+
+
+# comparer les actes de RT par région comparées à l'incidence par région déterminée par la chirurgie
+
+
+moyenne_incidence <- Hippo %>%
+  group_by(region, semestre_incidence) %>%
+  summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop")
+
+# 2. Total national des patientes traitées par radiothérapie par semestre
+df_total_rt_france <- moyenne_incidence %>%
+  group_by(semestre_incidence) %>%
+  summarise(total_rt_france = sum(total_rt), .groups = "drop")
+
+# 3. Calcul de la part régionale de l'incidence pour chaque semestre
+incidence_ponderee <- chir_incidence_reg %>%
+  group_by(semestre_incidence) %>%
+  mutate(
+    # Total de patientes incidentes en France sur le semestre
+    total_patientes_france = sum(incidente, na.rm = TRUE),
+    # Part théorique revenant à la région
+    part_incidence_reg = incidente / total_patientes_france
+  ) %>%
+  ungroup()
+
+# 4. Jointure et calcul de la référence attendue (ref_France)
+moyenne_incidence <- moyenne_incidence %>%
+  left_join(
+    incidence_ponderee,
+    by = c("region" = "region_patiente", "semestre_incidence" = "semestre_incidence")
+  ) %>%
+  left_join(
+    df_total_rt_france,
+    by = "semestre_incidence"
+  ) %>%
+  mutate(
+    # Volume attendu si l'activité suivait exactement la part régionale des patientes incidentes
+    ref_France = part_incidence_reg * total_rt_france
+  )
+
+moyenne_graph <- ggplot(moyenne_incidence, aes(x = semestre_incidence, group = 1)) +
+  # Ligne de référence nationale pondérée
+  geom_line(
+    aes(y = ref_France, color = "incidence régionale", linetype = "incidence régionale"),
+    linewidth = 0.8
+  ) +
+  # Ligne observée dans la région
+  geom_line(
+    aes(y = total_rt, color = "Observé en région", linetype = "Observé en région"),
+    linewidth = 0.7
+  ) +
+  geom_point(
+    aes(y = total_rt, color = "Observé en région"),
+    size = 1.2
+  ) +
+  facet_wrap(~ region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  # Définition manuelle des couleurs
+  scale_color_manual(
+    name = "Indicateur",
+    values = c(
+      "Observé en région" = "#c0392b",
+      "incidence régionale" = "blue4"
+    )
+  ) +
+  # Définition manuelle du style de ligne (solide vs pointillée)
+  scale_linetype_manual(
+    name = "Indicateur",
+    values = c(
+      "Observé en région" = "solid",
+      "incidence régionale" = "dashed"
+    )
+  ) +
+  labs(
+    title = "Activité par région comparée à l'incidence des patientes de l'extraction",
+    subtitle = "Volumes observés vs volumes théoriques selon le poids démographique régional",
+    x = "Période",
+    y = "Nombre de patientes"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+ggsave("rapport_evo_schema/graph/desc/RT_region_comparaison_line_incidence.png", plot = moyenne_graph, width = 10, height = 8, dpi = 300)
+
+
+
+# patientes RT adjuvante vs patientes avec une chirurgie
+moyenne_chir <- Hippo %>%
+  group_by(region, semestre_incidence) %>%
+  summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop")
+
+chir_incidence_reg_join <- moyenne_chir %>%
+  left_join(
+    chir_incidence_reg,
+    by = c("region" = "region_patiente", "semestre_incidence" = "semestre_incidence")
+  )
+
+
+
+# Ratio d'échelle pour normaliser l'amplitude des deux séries
+coeff <- max(chir_incidence_reg_join$total_rt, na.rm = TRUE) / 
+  max(chir_incidence_reg_join$incidente, na.rm = TRUE)
+
+adju_vs_chir <- ggplot(chir_incidence_reg_join, aes(x = semestre_incidence)) +
+  geom_line(aes(y = total_rt, group = 1), color = "#005b96", linewidth = 0.8) +
+  geom_point(aes(y = total_rt, group = 1), color = "#005b96", size = 1) +
+  
+  # Série 2 : Patientes (multipliées par le coeff pour correspondre à l'échelle de gauche)
+  geom_line(aes(y = incidente * coeff, group = 1), color = "#d95f02", linewidth = 0.8, linetype = "dashed") +
+  geom_point(aes(y = incidente * coeff, group = 1), color = "#d95f02", size = 1) +
+  
+  facet_wrap(~ region, scales = "free_y") +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+
+  scale_y_continuous(
+    name = "Patientes avec de la RT adjuvante",
+    labels = label_number(big.mark = " "),
+    sec.axis = sec_axis(
+      transform = ~ . / coeff,
+      name = "Patiente avec une chirurgie d'exérèse du sein",
+      labels = label_number(big.mark = " ")
+    )
+  )+
+  labs(
+    title = "Offre de radiothérapie dans les établissements publics ou d'intérêt collectif après une chirurgie d'exérèse",
+    subtitle = "Par Région",
+    x = "Semestre"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    # Coloration coordonnée des axes pour faciliter la lecture visuelle
+    axis.title.y.left = element_text(color = "#005b96", face = "bold"),
+    axis.text.y.left  = element_text(color = "#005b96"),
+    axis.title.y.right = element_text(color = "#d95f02", face = "bold"),
+    axis.text.y.right  = element_text(color = "#d95f02")
+  )
+ggsave("rapport_evo_schema/graph/desc/adju_vs_chir.png", plot = adju_vs_chir, width = 12, height = 10, dpi = 300)
+
+
+## Heatmap globale 2025
+df_reg <- Hippo %>% filter(annee_incidence==2025 & GROUPE_NB_RTsein_court != 'trop long (>34') |> 
+  group_by(region,GROUPE_NB_RTsein_court,type_etab) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") |> 
+  complete(region,GROUPE_NB_RTsein_court, type_etab, fill = list(total_rt = 0))
+
+df_reg %>%
+  pivot_wider(names_from = GROUPE_NB_RTsein_court, values_from = total_rt) %>%
+  arrange(desc(across(last_col()))) %>% # Trie par volume de la dernière année
+  gt() %>%
+  tab_header(
+    title = "RT adjuvante du sein en 2025",
+    subtitle = "Volumes totaux agrégés par région"
+  ) %>%
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 0,
+    sep_mark = " "
+  ) %>%
+  data_color(
+    columns = where(is.numeric),
+    palette = "Blues"
+  ) %>%
+  tab_options(
+    table.font.size = 12,
+    heading.title.font.weight = "bold"
+  )
+
+
+
+
+
+## heatmap region ----
+
+### heatmap de l'évolution annuelle par région de l'ultra-fractionnement dans le cancer du sein 
+
+df_reg %>%
+  pivot_wider(names_from = semestre_incidence, values_from = total_rt) %>%
+  arrange(desc(across(last_col()))) %>% # Trie par volume de la dernière année
+  gt() %>%
+  tab_header(
+    title = "Évolution annuelle des patientes en radiothérapie en ultra-fractions (5-9 séances)",
+    subtitle = "Volumes totaux agrégés par région"
+  ) %>%
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 0,
+    sep_mark = " "
+  ) %>%
+  data_color(
+    columns = where(is.numeric),
+    palette = "Blues"
+  ) %>%
+  tab_options(
+    table.font.size = 12,
+    heading.title.font.weight = "bold"
+  )
+
+
+### heatmap de l'évolution annuelle par région de l'ultra-fractionnement dans le cancer du sein 
+
+df_reg_all %>% 
+  select(c(region,annee_incidence,total_rt,hab)) %>% 
+  pivot_wider(names_from = annee_incidence, values_from = total_rt) %>%
+  arrange(desc(across(last_col()))) %>% # Trie par volume de la dernière année
+  gt() %>%
+  tab_header(
+    title = "Évolution annuelle du nombre de cancers du sein en radiothérapie en Hôpital",
+    subtitle = "Volumes totaux agrégés par région"
+  ) %>%
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 0,
+    sep_mark = " "
+  ) %>%
+  data_color(
+    columns = where(is.numeric),
+    palette = "Blues"
+  ) %>%
+  tab_options(
+    table.font.size = 12,
+    heading.title.font.weight = "bold"
+  )
+
+
+
+
+# Calcul du % de patientes par région, année et groupe
+df_pct <- Hippo %>%
+  group_by(region, semestre_incidence, GROUPE_NB_RTsein_court) %>%
+  summarise(nb_patientes = n(), .groups = "drop_last") %>%
+  # Le groupement actif reste (region, semestre_incidence)
+  mutate(
+    total_annee_region = sum(nb_patientes),
+    pct = (nb_patientes / total_annee_region) * 100
+  ) %>%
+  ungroup()
+
+tableau_synthese <- df_pct %>%
+  # Sélection des colonnes utiles
+  select(region, semestre_incidence, GROUPE_NB_RTsein_court, pct) %>%
+  # Passage des groupes en colonnes
+  pivot_wider(
+    names_from = GROUPE_NB_RTsein_court,
+    values_from = pct,
+    names_prefix = "Groupe_",
+    values_fill = 0
+  ) %>%
+  arrange(region, semestre_incidence)
+
+print(tableau_synthese)
+
+tableau_synthese %>%
+  group_by(region) %>%
+  gt() %>%
+  tab_header(
+    title = "Répartition annuelle des patientes par groupe de radiothérapie",
+    subtitle = "Pourcentages calculés sur l'effectif total de la région pour chaque année"
+  ) %>%
+  fmt_number(
+    columns = starts_with("Groupe_"),
+    decimals = 1,
+    pattern = "{x} %"
+  ) %>%
+  cols_label(
+    semestre_incidence = "semestre"
+  ) %>%
+  tab_options(
+    row_group.font.weight = "bold",
+    table.font.size = 12
+  )
+
+
+
+type_rt_region <- Hippo %>%
+  summarise(
+    total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), 
+    .by = c(semestre_incidence, GROUPE_NB_RTsein_moyen, region)
+            ) %>% 
+  complete(region, semestre_incidence, GROUPE_NB_RTsein_moyen, fill = list(total_rt = 0)) %>% 
+  mutate(pourcent = total_rt/sum(total_rt), .by = c(semestre_incidence, region)) 
+
+area_rt_region <- type_rt_region  %>% 
+  ggplot(aes(x = semestre_incidence, y = pourcent, fill = GROUPE_NB_RTsein_moyen, group = GROUPE_NB_RTsein_moyen)) +
+  # Ligne propre à la région
+  geom_area(color = "black",linewidth = 0.2) +
+  scale_fill_manual(values = couleurs_groupes_moyen) +
+  facet_wrap(~ region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  labs(
+    title = "Evolution du type de fraction utilisé en radiothérapie dans le cancer du sein",
+    subtitle = "Par région",
+    x = "Semestre",
+    y = "Pourcentage de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+ggsave("rapport_evo_schema/graph/desc/area_rt_region.png", plot = area_rt_region, width = 12, height = 10, dpi = 300)
+
+
+
+# STAT DESC PAR ETABLISSEMENT ----
+
+## par taille d'etablissement ----
+
+# --- 1. Pipeline d'agrégation ---
+# La taille d'un centre (petit, moyen gros) sont faites d'après les tailles d'un centre de RT en général rapporté
+# à 30% pour avoir approximativement la proportion de RT de cancer du sein
+
+df_taille_proportions <- Hippo %>% 
+  # Décompte des patientes par année, taille et schéma de RT
+  count(semestre_incidence, taille_centre, GROUPE_NB_RTsein_court, name = "nb_patientes") %>%
+  # Calcul de la proportion (100% au sein d'une année et d'une taille de centre)
+  group_by(semestre_incidence, taille_centre) %>%
+  mutate(
+    total_annee_taille = sum(nb_patientes),
+    proportion = nb_patientes / total_annee_taille
+  ) %>%
+  ungroup()
+
+
+
+
+bar_evo_taille_etab <- ggplot(df_taille_proportions, aes(x = factor(semestre_incidence), y = proportion, fill = GROUPE_NB_RTsein_court)) +
+  geom_col(position = "fill", width = 0.7, color = "white", linewidth = 0.2) +
+  facet_wrap(~ taille_centre, ncol = 2) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1), expand = expansion(mult = c(0, 0.05))) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  scale_fill_manual(values = couleurs_groupes_court ) +
+  labs(
+    title = "Évolution des schémas de radiothérapie selon la taille du centre",
+    x = "Semestre d'incidence",
+    y = "Proportion des patientes",
+    fill = "Schéma de RT"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    strip.text = element_text(face = "bold", size = 11),
+    plot.title = element_text(face = "bold", size = 14),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+ggsave("rapport_evo_schema/graph/desc/bar_evo_taille_etab.png", plot = bar_evo_taille_etab, width = 9, height = 7, dpi = 300)
+
+# finess_2_RT <- Hippo %>% filter(semestre_incidence=="2024-S1") %>% summarise(vol_annuel_centre = first(vol_annuel_centre),.by= finess) %>% summary()
+# finess          vol_annuel_centre
+# Length:81          Min.   :  1.0    
+# Class :character   1st Qu.: 46.0    
+# Mode  :character   Median : 94.0    
+#                    Mean   :121.6    
+#                    3rd Qu.:192.0    
+#                    Max.   :555.0    
+
+part_rt_taille_etab <- df_taille_proportions  %>% 
+  ggplot(aes(x = semestre_incidence, y = proportion, fill = GROUPE_NB_RTsein_moyen, group = GROUPE_NB_RTsein_moyen)) +
+  # Ligne propre à la région
+  geom_area(color = "black",linewidth = 0.2) +
+  scale_fill_manual(values = couleurs_groupes_moyen) +
+  facet_wrap(~ taille_centre, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  labs(
+    title = "Evolution du type de fraction utilisé en radiothérapie dans le cancer du sein",
+    subtitle = "Par région",
+    x = "Semestre",
+    y = "Pourcentage de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+ggsave("rapport_evo_schema/graph/desc/part_rt_taille_etab.png", plot = part_rt_taille_etab, width = 7.5, height = 6, dpi = 300)
+
+
+
+# line plot de l'évolution des types de schémas de RT
+
+line_rt_taille_etab <- ggplot(df_taille_proportions, aes(
+  x = semestre_incidence, 
+  y = nb_patientes, 
+  color = as.factor(GROUPE_NB_RTsein_court), 
+  group = GROUPE_NB_RTsein_court
+)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  facet_wrap(~ taille_centre, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  #  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis") 
+  scale_color_manual(values = couleurs_groupes_court)+
+  labs(
+    title = "Évolution des schémas de radiothérapie par région et par type de fraction",
+    x = "Semestre",
+    y = "Nombre de patientes",
+    color = "Groupe de fraction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave("rapport_evo_schema/graph/desc/line_rt_taille_etab.png", plot = line_rt_taille_etab, width = 9, height = 7.5, dpi = 300)
+
+
+
+
+### heatmap taille ----
+# heatmap de l'évolution annuelle par taille d'hôpital de la rt dans le cancer du sein 
+
+df_finess_grp <- Hippo %>% # filter(GROUPE_NB_RTsein_court == "hypo modéré") %>%
+  select(!total_rt_grp) %>% 
+  pivot_wider(names_from = annee_incidence, values_from = total_patientes_grp) %>%
+  arrange(desc(across(last_col()))) %>% # Trie par volume de la dernière année
+  gt() %>%
+  tab_header(
+    title = "Évolution annuelle des patientes en radiothérapie en ultra-fractions (sein)",
+    subtitle = "Volumes totaux agrégés par groupe d'hôpitaux par taille"
+  ) %>%
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 0,
+    sep_mark = " "
+  ) %>%
+  data_color(
+    columns = where(is.numeric),
+    palette = "Blues"
+  ) %>%
+  tab_options(
+    table.font.size = 12,
+    heading.title.font.weight = "bold"
+  )
+
+
+
+## par type d'établissement ----
+
+
+
+df_typ_etab <- Hippo %>%
+  group_by(type_etab, semestre_incidence, GROUPE_NB_RTsein_court) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") %>%   
+  mutate(
+  pourcent = total_rt/sum(total_rt),
+  .by = c(semestre_incidence, type_etab)
+ )
+
+rt_typ_etab <- ggplot(df_typ_etab, aes(
+  x = semestre_incidence, 
+  y = total_rt, 
+  color = as.factor(GROUPE_NB_RTsein_court), 
+  group = GROUPE_NB_RTsein_court
+)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  facet_wrap(~ type_etab, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  scale_color_manual(values = couleurs_groupes_court)+
+  labs(
+    title = "Évolution des schémas de radiothérapie par région et par type de fraction",
+    x = "Année",
+    y = "Nombre de patientes",
+    color = "Groupe de fraction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave("rapport_evo_schema/graph/desc/rt_typ_etab.png", plot = rt_typ_etab, width = 8, height = 4, dpi = 300)
+
+
+
+# Evolution du taux de pratique de RT par type d'etab
+
+
+part_rt_type_etab <- df_typ_etab  %>% 
+  ggplot(aes(x = semestre_incidence, y = pourcent, fill = GROUPE_NB_RTsein_moyen, group = GROUPE_NB_RTsein_moyen)) +
+  # Ligne propre à la région
+  geom_area(color = "black",linewidth = 0.2) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  # scale_color_brewer(palette = "Dark2") + # Palette contrastée (ou "Dark2", "Viridis")
+  scale_fill_manual(values = couleurs_groupes_moyen)+
+  facet_wrap(~ type_etab, scales = "free_y") +
+  labs(
+    title = "Nombre de séances de radiothérapie par échelle d'établissement",
+    subtitle = "Le nombre de patientes passées en RT définie la taille de l'etablissement",
+    x = "Année",
+    y = "Nombre de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+ggsave("rapport_evo_schema/graph/desc/part_rt_type_etab.png", plot = part_rt_type_etab, width = 8, height = 4, dpi = 300)
+
+
+
+
+
+
+
+       
+# desc_region <- function(df = Hippo, 
+#                         region = c("Auvergne_Rhone_Alpes", "Bourgogne_Franche_Comte", "Bretagne","Centre_Val_Loire",
+#                                    "Corse", "Grand_Est", "Hauts_de_France", "Ile_de_France", "Normandie","Nouvelle_Aquitaine",
+#                                    "Occitanie", "Pays_Loire", "PACA","DROM_COM"),
+#                         year = c(2018, 2024)
+#                           ){
+#   res <- filter(Hippo,dep %in% as.vector(regions_departements[[{{region}}]]) & annee_incidence %in% c(2018,2024))
+#   
+#   nb_rt_region <- ggplot(data = res, aes(x = NB_RT_Ksein, group = annee_incidence, fill = annee_incidence)) + geom_bar()  +
+#     labs(title = paste0("stat desc nb de rt"))
+#   print(nb_rt_region)
+# }
+# desc_region(Hippo, 1)
+
+
+## Stat desc France ----
+
+Hippo %>% summarise(,
+  ultra_18 = 100  * sum(NB_RT_Ksein<14 & annee_incidence == 2018)/ sum( annee_incidence == 2018),
+  ultra_24 = 100  * sum(NB_RT_Ksein<14 & annee_incidence == 2024)/sum(annee_incidence == 2024),
+  evolution_18_24 = ultra_24 /ultra_18
+)
+
+
+
+
+
+
+# Trend globale du nombre de RT en France
+df_reg_nb_rt_France <- Hippo %>% 
+  group_by(semestre_incidence) %>%
+  summarise(total_rt = sum(NB_RT_Ksein, na.rm = TRUE),
+            total_patiente = sum(NB_RT_Ksein>0, na.rm = TRUE),
+            .groups = "drop")
+
+# Ratio d'échelle pour normaliser l'amplitude des deux séries
+coeff <- max(df_reg_nb_rt_France$total_rt, na.rm = TRUE) / 
+  max(df_reg_nb_rt_France$total_patiente, na.rm = TRUE)
+
+trend_rt_france <- ggplot(df_reg_nb_rt_France, aes(x = semestre_incidence)) +
+  geom_line(aes(y = total_rt, group = 1), color = "#005b96", linewidth = 1.2) +
+  geom_point(aes(y = total_rt, group = 1), color = "#005b96", size = 2.5) +
+  
+  # Série 2 : Patientes (multipliées par le coeff pour correspondre à l'échelle de gauche)
+  geom_line(aes(y = total_patiente * coeff, group = 1), color = "#d95f02", linewidth = 1.2, linetype = "dashed") +
+  geom_point(aes(y = total_patiente * coeff, group = 1), color = "#d95f02", size = 2.5) +
+  
+  scale_y_continuous(
+    name = "Nombre de séances de radiothérapie",
+    labels = label_number(big.mark = " "),
+    sec.axis = sec_axis(
+      transform = ~ . / coeff,
+      name = "Nombre de patientes",
+      labels = label_number(big.mark = " ")
+    )
+  )+
+  labs(
+    title = "Évolution de la radiothérapie et du nombre de patientes",
+    subtitle = "France",
+    x = "Année"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    # Coloration coordonnée des axes pour faciliter la lecture visuelle
+    axis.title.y.left = element_text(color = "#005b96", face = "bold"),
+    axis.text.y.left  = element_text(color = "#005b96"),
+    axis.title.y.right = element_text(color = "#d95f02", face = "bold"),
+    axis.text.y.right  = element_text(color = "#d95f02")
+  )
+ggsave("rapport_evo_schema/graph/desc/trend_rt_france.png", plot = trend_rt_france, width = 6, height = 5, dpi = 300)
+
+
+
+### nb rt France ----
+
+nb_rt_France <- Hippo %>% filter(NB_RT_Ksein<40 & semestre_incidence %in% c("2018-S1","2025-S1")) %>% #filter(finess == "970408589") |> 
+  ggplot(aes(x = NB_RT_Ksein, group = GROUPE_NB_RTsein_moyen, fill = GROUPE_NB_RTsein_moyen)) + 
+  geom_bar()  +
+  scale_fill_manual(values = couleurs_groupes_moyen) +
+  facet_wrap(~ semestre_incidence, scales = "free_y") +
+  labs(
+    title = paste0("Nombre de patientes en fonction du nombre de séance de radiothérapie"),
+    subtitle = "Patientes incidentes le premier semestre de 2018 et de 2025",
+    x = "Nombre de séances de radiothérapie par patiente",
+    y = "Nombre de patientes",
+    fill = "Type de fraction"
+    )
+
+print(nb_rt_France)
+
+
+ggsave("rapport_evo_schema/graph/desc/bar_nb_rt.png", plot = nb_rt_France, width = 9, height = 6, dpi = 300)
+
+
+
+# 1. Agrégation par année ET groupe
+df_g_grp <- Hippo %>% 
+  group_by(semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop")
+
+
+trend_g_type_rt <- ggplot(df_g_grp, aes(
+  x = semestre_incidence, 
+  y = total_rt, 
+  color = as.factor(GROUPE_NB_RTsein_moyen), 
+  group = GROUPE_NB_RTsein_moyen
+)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis")
+  labs(
+    title = "Évolution des schémas de radiothérapie par type de fraction",
+    x = "Année",
+    y = "Nombre de patientes",
+    color = "Groupe de fraction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+
+
+
+# Evolution par part du type de RT en France
+caca <- Hippo %>% select(finess, dep, NB_RT_Ksein, annee_incidence) %>% 
+  filter(NB_RT_Ksein <4 & annee_incidence == 2024) %>% 
+  summarise(.by = finess, count = sum(NB_RT_Ksein))
+# finess sainte cath 840000350
+# finess 880007059
+# finess 400780193
+type_rt_fr <- Hippo %>%  #filter(finess == "970408589") %>% 
+  group_by(semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") %>%   
+  mutate(
+    pourcent = total_rt/sum(total_rt),
+    .by = c(semestre_incidence)
+  ) %>% 
+  complete(semestre_incidence, GROUPE_NB_RTsein_moyen, fill = list(total_rt = 0, pourcent = 0))
+
+# rajout des pourcentage de chaque schema en 2025
+dernier_semestre <- max(type_rt_fr$semestre_incidence)
+
+labels_df <- type_rt_fr %>%
+  filter(semestre_incidence == dernier_semestre) %>%
+  # Respecte l'ordre d'empilement par défaut de ggplot2
+  arrange(desc(GROUPE_NB_RTsein_moyen)) %>%
+  mutate(
+    # Position au centre de chaque tranche empilée
+    y_pos = cumsum(pourcent) - (pourcent / 2),
+    label_txt = percent(pourcent, accuracy = 0.1)
+  )
+
+
+part_rt_fr <- type_rt_fr  %>% 
+  ggplot(aes(x = semestre_incidence, y = pourcent, fill = GROUPE_NB_RTsein_moyen, group = GROUPE_NB_RTsein_moyen)) +
+  # Ligne propre à la région
+  geom_area(color = "black",linewidth = 0.2) +
+  geom_text(
+    data = labels_df,
+    aes(x = semestre_incidence, y = y_pos, label = label_txt),
+    inherit.aes = FALSE,
+    hjust = -0.15,
+    size = 3.5,
+    fontface = "bold"
+  ) +
+  scale_fill_manual(values = couleurs_groupes_moyen) +
+  # Permet d'écrire en dehors des limites d'axes sans tronquer le texte
+  coord_cartesian(clip = "off") +
+  labs(
+    title = "Evolution du type de fraction utilisé en radiothérapie dans le cancer du sein",
+    subtitle = "France",
+    x = "Semestre",
+    y = "Pourcentage de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    # Marge à droite pour laisser respirer les étiquettes de pourcentage
+    plot.margin = margin(t = 10, r = 0, b = 10, l = 10)
+  )
+
+
+ggsave("rapport_evo_schema/graph/desc/evo_type_rt_fr.png", plot = part_rt_fr, width = 8, height = 6, dpi = 300)
+
+
+
+# zoom PACA ----
+Hippo %>% filter(region == "PACA" & annee_incidence == 2024 & NB_RT_Ksein <= 5) %>%
+  summarise(.by = c(finess,NB_RT_Ksein), nb_patiente = sum(anonyme != "caca"))
+
+
+## Par type de technique de RT----
+
+df_tech <- Hippo %>% 
+  group_by(tech_RT, semestre_incidence, GROUPE_NB_RTsein_court) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") %>% 
+  complete(tech_RT, semestre_incidence, GROUPE_NB_RTsein_court, fill = list(total_rt = 0)) %>% 
+  filter_out(tech_RT %in% c("Curiethérapie", "Autre / Non spécifique", "Non classé")) 
+
+
+
+tech_rt_line <- ggplot(df_tech, aes(
+  x = semestre_incidence, 
+  y = total_rt, 
+  color = as.factor(GROUPE_NB_RTsein_court), 
+  group = GROUPE_NB_RTsein_court
+)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  facet_wrap(~ tech_RT, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  #  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis") 
+  scale_color_manual(values = couleurs_groupes_court)+
+  labs(
+    title = "Évolution des schémas de radiothérapie par technique et par type de fraction",
+    x = "Semestre",
+    y = "Nombre de patientes",
+    color = "Groupe de fraction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave("rapport_evo_schema/graph/desc/tech_rt_line.png", plot = tech_rt_line, width = 8, height = 4, dpi = 300)
+
+
+
+df_tech_reg <- Hippo %>% 
+  group_by(tech_RT, semestre_incidence,region) %>%
+  summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") %>% 
+  complete(tech_RT, semestre_incidence,region, fill = list(total_rt = 0)) %>% 
+  filter_out(tech_RT %in% c("Curiethérapie", "Autre / Non spécifique", "Non classé")) 
+
+
+tech_rt_reg_line <- ggplot(df_tech_reg, aes(
+  x = semestre_incidence, 
+  y = total_rt, 
+  color = as.factor(tech_RT), 
+  group = tech_RT
+)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  facet_wrap(~ region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+   # scale_color_brewer(palette = "Dark2") + # Palette contrastée (ou "Dark2", "Viridis") 
+   scale_color_manual(values = couleur_tech_rt)+
+  labs(
+    title = "Évolution des schémas de radiothérapie par technique et par région",
+    x = "Semestre",
+    y = "Nombre de patientes",
+    color = "technique de RT"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave("rapport_evo_schema/graph/desc/tech_rt_reg_line.png", plot = tech_rt_reg_line, width = 10, height = 12, dpi = 300)
+
+
+
+
+
+
+tech_rt_region_area <- Hippo %>%
+  summarise(
+    total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), 
+    .by = c(semestre_incidence, tech_RT, region)
+  ) %>% 
+  complete(region, semestre_incidence, tech_RT, fill = list(total_rt = 0)) %>% 
+  mutate(pourcent = total_rt/sum(total_rt), .by = c(semestre_incidence, region)) 
+
+area_tech_rt_region <- tech_rt_region_area  %>% 
+  ggplot(aes(x = semestre_incidence, y = pourcent, fill = tech_RT, group = tech_RT)) +
+  # Ligne propre à la région
+  geom_area(color = "black",linewidth = 0.2) +
+  facet_wrap(~ region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  scale_fill_manual(values = couleur_tech_rt)+
+  labs(
+    title = "Evolution de la technique utilisé en radiothérapie dans le cancer du sein",
+    subtitle = "Par région",
+    x = "Semestre",
+    y = "Pourcentage de patientes",
+    fill = "Type de technique"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+ggsave("rapport_evo_schema/graph/desc/area_tech_rt_region.png", plot = area_tech_rt_region, width = 12, height = 10, dpi = 300)
