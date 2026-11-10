@@ -243,6 +243,20 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Jour HAM 2025-S1](graph/seq/week/ham_25_rt_count.png){width="400"}
 
+## BONUS : INSTITUT PAOLI CALMETTES
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![Evolution de l'institut Paoli Calmettes](graph/desc/evo_type_rt_PAOLI.png)
+</div>
+
+<div>
+- **Diffusion lente pour un CLCC** 
+- **Recul des boost ** 
+</div>
+:::
+
+
 
 ## Enjeux et Conclusion
 

@@ -13,6 +13,11 @@ library(gtsummary)
 library(car)
 library(broom)
 
+# install.packages("lme4")
+# install.packages("sjPlot") # Pour l'affichage des résultats
+library(lme4)
+library(sjPlot)
+
 ## Plus gros centre de RT france
 # 750160012
 # 920000460

@@ -1,11 +1,8 @@
 # modèle hiérarchique de régression
 
-# install.packages("lme4")
-# install.packages("sjPlot") # Pour l'affichage des résultats
-library(lme4)
-library(sjPlot)
 
-cc <- Hippo %>% select(c(region,type_etab,taille_centre,NB_RT_Ksein,GROUPE_NB_RTsein_moyen,semestre_incidence,finess,anonyme,tech_RT)) |> 
+
+cc <- Hippo %>% select(c(region,type_etab,taille_centre,NB_RT_Ksein,GROUPE_NB_RTsein_moyen,semestre_incidence,finess,anonyme,tech_RT,age)) |> 
   mutate(macro_region = case_when(
     region %in% c("Ile_de_France") ~ "Ile-de-France",
     region %in% c("Bretagne", "Normandie", "Pays_Loire", "Centre_Val_Loire") ~ "Nord-Ouest",
@@ -16,7 +13,12 @@ cc <- Hippo %>% select(c(region,type_etab,taille_centre,NB_RT_Ksein,GROUPE_NB_RT
     TRUE ~ "Autre"
   )) |>
   mutate(
-    tech_RT=if_else(tech_RT=="Autre / Non spécifique" ,"IMRT / RCMI",tech_RT)
+    tech_RT=if_else(tech_RT=="Autre / Non spécifique" ,"IMRT / RCMI",tech_RT),
+    age = case_when(
+      age<=50 ~ "jeune",
+      age > 50 & age <70 ~ "mi-agée",
+       age > 69 ~ "agée"
+    )
   ) |> 
   filter(semestre_incidence=="2025-S1" & tech_RT != "Curiethérapie") |> 
   mutate(

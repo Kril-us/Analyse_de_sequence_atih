@@ -832,7 +832,7 @@ cc <- Hippo %>% select(finess, dep, NB_RT_Ksein, annee_incidence) %>%
 # finess sainte cath 840000350
 # finess 880007059
 # finess 400780193
-type_rt_fr <- Hippo %>%  #filter(finess == "970408589") %>% 
+type_rt_fr <- Hippo %>%  filter(finess == "130001647") %>% 
   group_by(semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
   summarise(total_rt = sum(NB_RT_Ksein>0, na.rm = TRUE), .groups = "drop") %>%   
   mutate(
@@ -872,7 +872,7 @@ part_rt_fr <- type_rt_fr  %>%
   coord_cartesian(clip = "off") +
   labs(
     title = "Evolution du type de fraction utilisé en radiothérapie dans le cancer du sein",
-    subtitle = "France",
+    subtitle = "INSTITUT PAOLI CALMETTES",
     x = "Semestre",
     y = "Pourcentage de patientes",
     fill = "Type de fraction"
@@ -886,7 +886,7 @@ part_rt_fr <- type_rt_fr  %>%
   )
 
 
-ggsave("rapport_evo_schema/graph/desc/evo_type_rt_fr.png", plot = part_rt_fr, width = 8, height = 6, dpi = 300)
+ggsave("rapport_evo_schema/graph/desc/evo_type_rt_PAOLI.png", plot = part_rt_fr, width = 8, height = 6, dpi = 300)
 
 
 
