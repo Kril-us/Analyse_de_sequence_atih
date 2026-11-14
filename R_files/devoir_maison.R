@@ -157,8 +157,8 @@ Hippo <- Hippo %>%
   ) %>%
   mutate(
     type_etab = case_when(
-      finess %in% finess_clcc ~ "CLCC",
-      finess %in% finess_espic ~ "ESPIC",
+      finessGeoDP %in% finess_clcc ~ "CLCC",
+      finessGeoDP %in% finess_espic ~ "ESPIC",
       TRUE ~ "Autre"
     )
   ) %>%
@@ -229,10 +229,11 @@ Hippo <- Hippo %>%
       )
     ),
     type_cancer = case_when(
-      ganglions = 1 ~ "ganglions",
-      insitu = 1 ~ "in situ",
+      ganglions == 1 ~ "ganglions",
+      insitu == 1 ~ "in situ",
       TRUE ~ "Autre"
-    )
+    ),
+    categ_pmsi = if_else(categ_pmsi == "Priv\xe9", "PSPH/EBNL", categ_pmsi)
   )
 
 
@@ -260,7 +261,7 @@ proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
     date_incidence = as.Date(date_incidence, format = "%Y-%m-%d")
   ) %>%
   mutate(
-    dep = substr(finess, 1, 2),
+    dep = substr(finessGeoDP, 1, 2),
     dep_patiente = substr(codeGeo, 1, 2),
     region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
     region = ref_table$ind[match(dep, ref_table$values)]
