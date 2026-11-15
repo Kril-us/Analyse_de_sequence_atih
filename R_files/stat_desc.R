@@ -815,14 +815,15 @@ part_rt_categ_pmsi <- df_typ_etab %>%
   theme_minimal() +
   theme(
     strip.text = element_text(face = "bold"),
-    axis.text.x = element_text(angle = 45, hjust = 1)
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
   )
 
 ggsave(
   "rapport_evo_schema/graph/desc/part_rt_type_etab.png",
   plot = part_rt_categ_pmsi,
-  width = 8,
-  height = 4,
+  width = 7,
+  height = 8,
   dpi = 300
 )
 
@@ -938,6 +939,9 @@ nb_rt_France <- Hippo %>%
     x = "Nombre de séances de radiothérapie par patiente",
     y = "Nombre de patientes",
     fill = "Type de fraction"
+  ) +
+  theme(
+    legend.position = "bottom"
   )
 
 print(nb_rt_France)
@@ -946,8 +950,8 @@ print(nb_rt_France)
 ggsave(
   "rapport_evo_schema/graph/desc/bar_nb_rt.png",
   plot = nb_rt_France,
-  width = 9,
-  height = 6,
+  width = 7,
+  height = 7,
   dpi = 300
 )
 

@@ -58,16 +58,17 @@ format:
 ## Évolution des Schémas 2018–2025
 . . .
 
-::: {layout="[ 2, 1 ]"}
+::: {layout="[ 1.5, 1 ]"}
 <div>
-![](graph/desc/bar_nb_rt.png){width="200%"}
+![](graph/desc/bar_nb_rt.png){width=800}
 </div>
 
 <div>
-- **Distribution autour de 4 points :** 
+- **Distribution autour de 4 points:** 
   - Net recul du normofractionnement (pics à 25 et 33 séances).
   - Triomphe de l'hypofractionnement modéré (pic à 15 séances).
   - Émergence progressive du schéma ultra-court (pic à 5 séances).
+*Remarque : baisse considérable de l'utilisation de boost, majoritaire en 2018*
 </div>
 :::
 
@@ -91,9 +92,9 @@ format:
 
 ## Rôle du Statut et de la Volumétrie des Établissements
 
-::: {layout="[ 1 ]"}
+::: {layout="[ 1.5 , 1 ]"}
 <div>
-![](graph/desc/part_rt_type_etab.png){width="1100"}
+![](graph/desc/part_rt_type_etab.png){width="700"}
 </div>
 
 <div>
@@ -252,7 +253,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 <div>
 - **Diffusion lente pour un CLCC** 
-- **Recul des boost ** 
+- **Recul des boosts ** 
 </div>
 :::
 

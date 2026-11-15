@@ -6,15 +6,15 @@
 <script src="presentation_snds_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="presentation_snds_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="presentation_snds_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="presentation_snds_files/libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="presentation_snds_files/libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Présentation pour Équipe Médicale">
-  <meta name="dcterms.date" content="2026-11-04">
+  <meta name="dcterms.date" content="2026-11-15">
   <title>Radiothérapie Adjuvante du Cancer du Sein</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="presentation_snds_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="presentation_snds_files/libs/revealjs/dist/reveal.css">
   <style>
@@ -36,7 +36,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="presentation_snds_files/libs/revealjs/dist/theme/quarto-422092a5e00d6ffa3175d97bbb8f7ab9.css">
+  <link rel="stylesheet" href="presentation_snds_files/libs/revealjs/dist/theme/quarto-badccdc3978ae98fd26c218740adcd7a.css">
   <link rel="stylesheet" href="styles.css">
   <link href="presentation_snds_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="presentation_snds_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -146,18 +146,18 @@ Présentation pour Équipe Médicale
 </div>
 </div>
 
-  <p class="date">2026-11-04</p>
+  <p class="date">2026-11-15</p>
 </section>
 <section id="contexte-clinique-et-transition-dosimétrique" class="slide level2">
 <h2>Contexte Clinique et Transition Dosimétrique</h2>
 <ul>
-<li><strong>Fait :</strong> Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (&gt; 60 000 cas/an).</li>
-<li><strong>Le standard historique :</strong> Irradiation normo-fractionnée (<span class="math inline">\(50\text{ Gy}\)</span> en 25 fractions + surimpression <em>boost</em>, soit 6 à 7 semaines de traitement).</li>
-<li><strong>La révolution biologique :</strong> Les cellules mammaires tolèrent bien de fortes doses par fraction (faible ratio <span class="math inline">\(\alpha/\beta\)</span>).</li>
-<li><strong>Les essais clés :</strong>
+<li class="fragment"><strong>Fait :</strong> Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (&gt; 60 000 cas/an).</li>
+<li class="fragment"><strong>Le standard historique :</strong> Irradiation normo-fractionnée (<span class="math inline">\(50\text{ Gy}\)</span> en 25 fractions + surimpression <em>boost</em>, soit 6 à 7 semaines de traitement).</li>
+<li class="fragment"><strong>La révolution biologique :</strong> Les cellules mammaires tolèrent bien de fortes doses par fraction (faible ratio <span class="math inline">\(\alpha/\beta\)</span>).</li>
+<li class="fragment"><strong>Les essais clés :</strong>
 <ul>
-<li><strong>HypoG-01 (Unicancer) :</strong> Valide l’hypofractionnement modéré (<span class="math inline">\(40\text{ Gy}\)</span> en 15 fractions) même avec atteinte ganglionnaire.</li>
-<li><strong>FAST-Forward :</strong> Valide l’ultra-hypofractionnement en 1 semaine (<span class="math inline">\(26\text{ Gy}\)</span> en 5 fractions).</li>
+<li class="fragment"><strong>HypoG-01 (Unicancer) :</strong> Valide l’hypofractionnement modéré (<span class="math inline">\(40\text{ Gy}\)</span> en 15 fractions) même avec atteinte ganglionnaire.</li>
+<li class="fragment"><strong>FAST-Forward :</strong> Valide l’ultra-hypofractionnement en 1 semaine (<span class="math inline">\(26\text{ Gy}\)</span> en 5 fractions).</li>
 </ul></li>
 </ul>
 </section>
@@ -183,10 +183,10 @@ Présentation pour Équipe Médicale
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Facturation groupée</strong> :
+<li class="fragment"><strong>Facturation groupée</strong> :
 <ul>
-<li>Saisie forfaitaire en une ligne (ex. Institut Sainte-Catherine).</li>
-<li>Calcul du nombre de séance de radiothérapie revu en prenant en compte la colonne nbSeance, mais exclusion des algorithmes à granularité journalière.</li>
+<li class="fragment">Saisie forfaitaire en une ligne (ex. Institut Sainte-Catherine).</li>
+<li class="fragment">Calcul du nombre de séance de radiothérapie revu en prenant en compte la colonne nbSeance, mais exclusion des algorithmes à granularité journalière.</li>
 </ul></li>
 </ul>
 </div>
@@ -202,11 +202,11 @@ Présentation pour Équipe Médicale
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Facturation groupée</strong> :
+<li class="fragment"><strong>Facturation groupée</strong> :
 <ul>
-<li>Saisie des séance de RT avec le même nombre de ligne que de RT mais avec la même date à chaque fois.</li>
-<li>Pas de problème pour le calcul du nombre de séances mais le codage ne donne pas de temporalité fine pour l’analyse de séquence.</li>
-<li><strong>Correction des saisies de même date</strong> : Reconstruction chronologique en sautant les week-ends à partir de la première date de RT.</li>
+<li class="fragment">Saisie des séance de RT avec le même nombre de ligne que de RT mais avec la même date à chaque fois.</li>
+<li class="fragment">Pas de problème pour le calcul du nombre de séances mais le codage ne donne pas de temporalité fine pour l’analyse de séquence.</li>
+<li class="fragment"><strong>Correction des saisies de même date</strong> : Reconstruction chronologique en sautant les week-ends à partir de la première date de RT.</li>
 </ul></li>
 </ul>
 </div>
@@ -224,10 +224,10 @@ Présentation pour Équipe Médicale
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Anomalie GCS ICANS (Grand-Est, 2019–2021)</strong> :
+<li class="fragment"><strong>Anomalie GCS ICANS (Grand-Est, 2019–2021)</strong> :
 <ul>
-<li>Sous-déclaration massive (475 patientes codées avec une unique séance <code>Z5101</code>).</li>
-<li>Exclusion temporaire de l’établissement dans l’analyse de trajectoire pour éviter de biaiser artificiellement les schémas ultra-courts.</li>
+<li class="fragment">Sous-déclaration massive (475 patientes codées avec une unique séance <code>Z5101</code>).</li>
+<li class="fragment">Exclusion temporaire de l’établissement dans l’analyse de trajectoire pour éviter de biaiser artificiellement les schémas ultra-courts.</li>
 </ul></li>
 </ul>
 </div>
@@ -237,18 +237,18 @@ Présentation pour Équipe Médicale
 <section id="définition-opérationnelle-des-schémas-de-radiothérapie" class="slide level2">
 <h2>Définition opérationnelle des schémas de radiothérapie</h2>
 <ul>
-<li>L’attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie réparties en 6 groupes:
+<li class="fragment">L’attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie réparties en 6 groupes:
 <ul>
-<li><strong>Ultra-hypofractionné / Ultra-court (5 séances)</strong></li>
-<li><strong>Hypofractionné modéré sans boost (14 à 16 séances)</strong></li>
-<li><strong>Hypofractionné modéré avec boost (17 à 24 séances)</strong></li>
-<li><strong>Normo-fractionné conventionnel sans boost (25 à 27 séances)</strong></li>
-<li><strong>Normo-fractionné conventionnel avec boost (28 à 34 séances)</strong></li>
-<li><strong>Schémas atypiques</strong> :
+<li class="fragment"><strong>Ultra-hypofractionné / Ultra-court (5 séances)</strong></li>
+<li class="fragment"><strong>Hypofractionné modéré sans boost (14 à 16 séances)</strong></li>
+<li class="fragment"><strong>Hypofractionné modéré avec boost (17 à 24 séances)</strong></li>
+<li class="fragment"><strong>Normo-fractionné conventionnel sans boost (25 à 27 séances)</strong></li>
+<li class="fragment"><strong>Normo-fractionné conventionnel avec boost (28 à 34 séances)</strong></li>
+<li class="fragment"><strong>Schémas atypiques</strong> :
 <ul>
-<li><em>Traitements trop courts (0 à 4 séances)</em></li>
-<li><em>Traitements intermédiaires d’exception (6 à 13 séances)</em></li>
-<li><em>Traitements trop longs (</em><span class="math inline">\(&gt; 34\)</span> séances)</li>
+<li class="fragment"><em>Traitements trop courts (0 à 4 séances)</em></li>
+<li class="fragment"><em>Traitements intermédiaires d’exception (6 à 13 séances)</em></li>
+<li class="fragment"><em>Traitements trop longs (</em><span class="math inline">\(&gt; 34\)</span> séances)</li>
 </ul></li>
 </ul></li>
 </ul>
@@ -256,18 +256,18 @@ Présentation pour Équipe Médicale
 <section id="évolution-des-schémas-de-traitement-20182025" class="slide level2">
 <h2>Évolution des Schémas de Traitement (2018–2025)</h2>
 <div class="fragment">
-<div class="quarto-layout-panel" data-layout="[ 2, 1 ]">
+<div class="quarto-layout-panel" data-layout="[ 1.5, 1 ]">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 66.7%;justify-content: center;">
-<p><img data-src="graph/desc/bar_nb_rt.png"></p>
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: center;">
+<p><img data-src="graph/desc/bar_nb_rt.png" width="800"></p>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Distribution plurimodale:</strong>
+<li class="fragment"><strong>Distribution autour de 4 points:</strong>
 <ul>
-<li>Net recul du normofractionnement (pics à 25 et 33 séances).</li>
-<li>Triomphe de l’hypofractionnement modéré (pic à 15 séances).</li>
-<li>Émergence progressive du schéma ultra-court (pic à 5 séances).</li>
+<li class="fragment">Net recul du normofractionnement (pics à 25 et 33 séances).</li>
+<li class="fragment">Triomphe de l’hypofractionnement modéré (pic à 15 séances).</li>
+<li class="fragment">Émergence progressive du schéma ultra-court (pic à 5 séances). <em>Remarque : baisse considérable de l’utilisation de boost, majoritaire en 2018</em></li>
 </ul></li>
 </ul>
 </div>
@@ -284,9 +284,9 @@ Présentation pour Équipe Médicale
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Effondrement du volume global :</strong> Chute de plus de 42 % du nombre total de séances de radiothérapie délivrées en France.</li>
-<li><strong>Explication :</strong> Stabilité du nombre de patientes mais division par 3 ou 5 du nombre de séances par patiente.</li>
-<li><strong>Remplacement :</strong> L’hypofractionnement modéré devient majoritaire dès 2020, talonné par l’essor rapide de l’ultra-court à partir de 2022.</li>
+<li class="fragment"><strong>Effondrement du volume global :</strong> Chute de plus de 42 % du nombre total de séances de radiothérapie délivrées en France.</li>
+<li class="fragment"><strong>Explication :</strong> Stabilité du nombre de patientes mais division par 3 ou 5 du nombre de séances par patiente.</li>
+<li class="fragment"><strong>Remplacement :</strong> L’hypofractionnement modéré devient majoritaire dès 2020, talonné par l’essor rapide de l’ultra-court à partir de 2022.</li>
 </ul>
 </div>
 </div>
@@ -294,17 +294,15 @@ Présentation pour Équipe Médicale
 </section>
 <section id="rôle-du-statut-et-de-la-volumétrie-des-établissements" class="slide level2">
 <h2>Rôle du Statut et de la Volumétrie des Établissements</h2>
-<div class="quarto-layout-panel" data-layout="[ 1 ]">
+<div class="quarto-layout-panel" data-layout="[ 1.5 , 1 ]">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
-<p><img data-src="graph/desc/part_rt_type_etab.png" width="1100"></p>
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: center;">
+<p><img data-src="graph/desc/part_rt_type_etab.png" width="700"></p>
 </div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Rôle moteur des CLCC :</strong> Adoption pionnière et très précoce des schémas ultra-courts dès 2021–2022.</li>
-<li><strong>Inertie des structures :</strong> Les centres à faible volume d’activité (<span class="math inline">\(&lt; 50\)</span> patientes/an) montrent un retard dans l’abandon des schémas longs.</li>
+<li class="fragment"><strong>Rôle moteur des CLCC :</strong> Adoption pionnière et très précoce des schémas ultra-courts dès 2021–2022.</li>
+<li class="fragment"><strong>Inertie des structures :</strong> Les centres à faible volume d’activité (<span class="math inline">\(&lt; 50\)</span> patientes/an) montrent un retard dans l’abandon des schémas longs.</li>
 </ul>
 </div>
 </div>
@@ -319,8 +317,8 @@ Présentation pour Équipe Médicale
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 37.0%;justify-content: flex-start;">
 <ul>
-<li><strong>Diffusion homogène mais décalée :</strong> La transition vers le 15 fractions a touché toutes les régions, menée par l’Île-de-France et l’Auvergne-Rhône-Alpes.</li>
-<li><strong>Ultra-court territorialisé :</strong> L’adoption du 5 fractions se concentre principalement dans les grands bassins hospitaliers et universitaires.</li>
+<li class="fragment"><strong>Diffusion homogène mais décalée :</strong> La transition vers le 15 fractions a touché toutes les régions, menée par l’Île-de-France et l’Auvergne-Rhône-Alpes.</li>
+<li class="fragment"><strong>Ultra-court territorialisé :</strong> L’adoption du 5 fractions se concentre principalement dans les grands bassins hospitaliers et universitaires.</li>
 </ul>
 </div>
 </div>
@@ -329,29 +327,29 @@ Présentation pour Équipe Médicale
 <section id="analyse-de-séquences-méthodologie" class="slide level2">
 <h2>Analyse de Séquences &amp; Méthodologie</h2>
 <ul>
-<li><strong>Trois granularités temporelles testées</strong> :
+<li class="fragment"><strong>Trois granularités temporelles testées</strong> :
 <ol type="1">
-<li><em>Journalière (<span class="math inline">\(T=400\)</span>)</em> : Précision des délais post-opératoires (Distance de Hamming - HAM).</li>
-<li><em>Hebdomadaire (<span class="math inline">\(T=78\)</span>)</em> : Synthèse des rythmes thérapeutiques.</li>
-<li><em>Par séance (<span class="math inline">\(T=60\)</span>)</em> : Focalisation sur l’ordre des actes (Optimal Matching sensible aux transitions - OMstran).</li>
+<li class="fragment"><em>Journalière (<span class="math inline">\(T=400\)</span>)</em> : Précision des délais post-opératoires (Distance de Hamming - HAM).</li>
+<li class="fragment"><em>Hebdomadaire (<span class="math inline">\(T=78\)</span>)</em> : Synthèse des rythmes thérapeutiques.</li>
+<li class="fragment"><em>Par séance (<span class="math inline">\(T=60\)</span>)</em> : Focalisation sur l’ordre des actes (Optimal Matching sensible aux transitions - OMstran).</li>
 </ol></li>
-<li><strong>Classification Ascendante Hiérarchique (CAH)</strong> :
+<li class="fragment"><strong>Classification Ascendante Hiérarchique (CAH)</strong> :
 <ul>
-<li>Regroupement des trajectoires selon le critère de Ward (<span class="math inline">\(k = 7\)</span> à <span class="math inline">\(13\)</span> clusters selon les années).</li>
+<li class="fragment">Regroupement des trajectoires selon le critère de Ward (<span class="math inline">\(k = 7\)</span> à <span class="math inline">\(13\)</span> clusters selon les années).</li>
 </ul></li>
 </ul>
 </section>
 <section id="espace-détats-dune-patiente-atteinte-de-cancer-du-sein" class="slide level2">
 <h2>Espace d’états d’une patiente atteinte de cancer du sein</h2>
 <ul>
-<li>5 états sont gardés systématiquement. Ils ont été choisis pour leur fréquence d’apparition et l’importance dans le traitement.
+<li class="fragment">5 états sont gardés systématiquement. Ils ont été choisis pour leur fréquence d’apparition et l’importance dans le traitement.
 <ul>
-<li><strong>Chirurgie</strong></li>
-<li><strong>Radiothérapie</strong></li>
-<li><strong>Séance de préparation à la RT</strong></li>
-<li><strong>Chimiothérapie adjuvante</strong></li>
-<li><strong>Repos / Absence de prise en charge hospitalière</strong></li>
-<li><strong>Autre prise en charge (Autre)</strong></li>
+<li class="fragment"><strong>Chirurgie</strong></li>
+<li class="fragment"><strong>Radiothérapie</strong></li>
+<li class="fragment"><strong>Séance de préparation à la RT</strong></li>
+<li class="fragment"><strong>Chimiothérapie adjuvante</strong></li>
+<li class="fragment"><strong>Repos / Absence de prise en charge hospitalière</strong></li>
+<li class="fragment"><strong>Autre prise en charge (Autre)</strong></li>
 </ul></li>
 </ul>
 <p><em>Pendant l’intervalle temporel considéré, plusieurs séances peuvent arriver. Le choix a été fait de n’afficher qu’un seul état dans l’ordre de priorité suivant : Radiothérapie &gt; Chirurgie &gt; Chimio &gt; Séance de préparation à la RT &gt; Autre &gt; repos</em></p>
@@ -374,9 +372,8 @@ Présentation pour Équipe Médicale
 <img data-src="graph/seq/seance/25_rt_count.png" class="r-stretch quarto-figure-center"><p class="caption">Séance OMstran 2025-S1</p></section>
 <section id="evolution-des-parcours-en-2018-s1-journalier-k-8-clusters" class="slide level2">
 <h2>Evolution des parcours en 2018-S1, journalier (<span class="math inline">\(k = 8\)</span> clusters)</h2>
-<p><em>Rappel : la majorité des données de 2018 ont été réarrangé à cause d’une coquille de codage et peuvent donc apparaître plus régulière qu’en 2025 à cause de ce problème</em></p>
 
-<img data-src="graph/seq/jour/ham_18_seqii.png" width="1080" class="r-stretch quarto-figure-center"><p class="caption">Jour HAM 2018-S1</p></section>
+<img data-src="graph/seq/jour/ham_18_seqii.png" width="2000" class="r-stretch"></section>
 <section id="répartition-des-cluster-par-nombre-de-rt---2018-s1-journalier" class="slide level2">
 <h2>Répartition des cluster par nombre de RT - 2018-S1, journalier</h2>
 
@@ -389,20 +386,37 @@ Présentation pour Équipe Médicale
 <h2>Répartition des cluster par nombre de RT - 2025-S1, journalier</h2>
 
 <img data-src="graph/seq/jour/ham_25_rt_count.png" width="400" class="r-stretch quarto-figure-center"><p class="caption">Jour HAM 2025-S1</p></section>
+<section id="evolution-des-parcours-en-2018-s1-hebdomadaire-k-8-clusters" class="slide level2">
+<h2>Evolution des parcours en 2018-S1, hebdomadaire (<span class="math inline">\(k = 8\)</span> clusters)</h2>
+<p><em>Rappel : la majorité des données de 2018 ont été réarrangé à cause d’une coquille de codage et peuvent donc apparaître plus régulière qu’en 2025 à cause de ce problème</em></p>
+
+<img data-src="graph/seq/week/ham_18_seqii.png" width="1080" class="r-stretch quarto-figure-center"><p class="caption">Jour HAM 2018-S1</p></section>
+<section id="répartition-des-cluster-par-nombre-de-rt---2018-s1-hebdomadaire" class="slide level2">
+<h2>Répartition des cluster par nombre de RT - 2018-S1, hebdomadaire</h2>
+
+<img data-src="graph/seq/week/ham_18_rt_count.png" width="400" class="r-stretch quarto-figure-center"><p class="caption">Jour HAM 2018-S1</p></section>
+<section id="evolution-des-parcours-en-2018-s1-hebdomadaire-k-8-clusters-1" class="slide level2">
+<h2>Evolution des parcours en 2018-S1, hebdomadaire (<span class="math inline">\(k = 8\)</span> clusters)</h2>
+
+<img data-src="graph/seq/week/ham_25_seqd.png" width="1080" class="r-stretch quarto-figure-center"><p class="caption">Jour HAM 2025-S1</p></section>
+<section id="répartition-des-cluster-par-nombre-de-rt---2025-s1-hebdomadaire" class="slide level2">
+<h2>Répartition des cluster par nombre de RT - 2025-S1, hebdomadaire</h2>
+
+<img data-src="graph/seq/week/ham_25_rt_count.png" width="400" class="r-stretch quarto-figure-center"><p class="caption">Jour HAM 2025-S1</p></section>
 <section id="enjeux-et-conclusion" class="slide level2">
 <h2>Enjeux et Conclusion</h2>
 <ul>
-<li><strong>Bénéfice patiente majeur :</strong>
+<li class="fragment"><strong>Bénéfice patiente majeur :</strong>
 <ul>
-<li>Réduction majeure de la charge logistique et de la fatigue (traitement passé de 6 semaines à 1 semaine).</li>
+<li class="fragment">Réduction majeure de la charge logistique et de la fatigue (traitement passé de 6 semaines à 1 semaine).</li>
 </ul></li>
-<li><strong>Optimisation des plateaux techniques :</strong>
+<li class="fragment"><strong>Optimisation des plateaux techniques :</strong>
 <ul>
-<li>Libération de précieuses capacités sur les accélérateurs <!--(LINAC). --></li>
+<li class="fragment">Libération de précieuses capacités sur les accélérateurs <!--(LINAC). --></li>
 </ul></li>
-<li><strong>Impact économique (T2A) :</strong>
+<li class="fragment"><strong>Impact économique (T2A) :</strong>
 <ul>
-<li>Le financement historique à la séance freinait le déploiment de l’innovation, la transition vers des forfaits au parcours (2026) lève enfin ce verrou.</li>
+<li class="fragment">Le financement historique à la séance freinait le déploiment de l’innovation, la transition vers des forfaits au parcours (2026) lève enfin ce verrou.</li>
 </ul></li>
 </ul>
 
@@ -442,7 +456,7 @@ Présentation pour Équipe Médicale
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -697,7 +711,8 @@ Présentation pour Équipe Médicale
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -706,8 +721,69 @@ Présentation pour Équipe Médicale
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -721,6 +797,7 @@ Présentation pour Équipe Médicale
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

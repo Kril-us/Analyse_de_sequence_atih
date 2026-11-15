@@ -7,6 +7,7 @@ format:
   revealjs:
     theme: night
     css: styles.css
+    incremental: true
     slide-number: c/t
     transition: slide
     background-transition: fade
@@ -102,18 +103,20 @@ format:
 
 . . .
 
-::: {layout="[ 2, 1 ]"}
+::: {layout="[ 1.5, 1 ]"}
 <div>
-![](graph/desc/bar_nb_rt.png){width="200%"}
+![](graph/desc/bar_nb_rt.png){width=800}
 </div>
 
 <div>
-- **Distribution plurimodale:** 
+- **Distribution autour de 4 points:** 
   - Net recul du normofractionnement (pics à 25 et 33 séances).
   - Triomphe de l'hypofractionnement modéré (pic à 15 séances).
   - Émergence progressive du schéma ultra-court (pic à 5 séances).
+*Remarque : baisse considérable de l'utilisation de boost, majoritaire en 2018*
 </div>
 :::
+
 
 ---
 
@@ -135,15 +138,14 @@ format:
 
 ## Rôle du Statut et de la Volumétrie des Établissements
 
-::: {layout="[ 1 ]"}
+::: {layout="[ 1.5 , 1 ]"}
 <div>
-![](graph/desc/part_rt_type_etab.png){width="1100"}
+![](graph/desc/part_rt_type_etab.png){width="700"}
 </div>
 
 <div>
 - **Rôle moteur des CLCC :** Adoption pionnière et très précoce des schémas ultra-courts dès 2021–2022.
 - **Inertie des structures :** Les centres à faible volume d'activité ($< 50$ patientes/an) montrent un retard dans l'abandon des schémas longs.
-
 </div>
 :::
 
@@ -203,9 +205,8 @@ format:
 ![Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
 
 ## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
-*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
 
-![Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="1080"}
+![](graph/seq/jour/ham_18_seqii.png){width="2000"}
 
 ## Répartition des cluster par nombre de RT - 2018-S1, journalier
 
