@@ -1223,3 +1223,16 @@ ggsave(
   height = 10,
   dpi = 300
 )
+
+
+## Temps de trajet
+
+Hippo |>
+  filter(tps_min < 200) |>
+  ggplot(aes(x = tps_min)) +
+  geom_histogram(binwidth = 1)
+
+Hippo |>
+  filter(tps_sec < 12000) |>
+  ggplot(aes(x = tps_sec)) +
+  geom_area(stat = "bin", binwidth = 70)
