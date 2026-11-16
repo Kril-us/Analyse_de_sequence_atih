@@ -1225,6 +1225,54 @@ ggsave(
 )
 
 
+
+
+tech_rt_etab_area <- Hippo %>%
+  summarise(
+    total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE),
+    .by = c(semestre_incidence, tech_RT, categ_pmsi)
+  ) %>%
+  complete(categ_pmsi, semestre_incidence, tech_RT, fill = list(total_rt = 0)) %>%
+  mutate(
+    pourcent = total_rt / sum(total_rt),
+    .by = c(semestre_incidence, categ_pmsi)
+  )
+
+area_tech_rt_etab <- tech_rt_etab_area %>%
+  ggplot(aes(
+    x = semestre_incidence,
+    y = pourcent,
+    fill = tech_RT,
+    group = tech_RT
+  )) +
+  # Ligne propre à la région
+  geom_area(color = "black", linewidth = 0.2) +
+  facet_wrap(~categ_pmsi, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  scale_fill_manual(values = couleur_tech_rt) +
+  labs(
+    title = "Evolution de la technique utilisé en radiothérapie dans le cancer du sein",
+    subtitle = "Par région",
+    x = "Semestre",
+    y = "Pourcentage de patientes",
+    fill = "Type de technique"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave(
+  "rapport_evo_schema/graph/desc/area_tech_rt_etab.png",
+  plot = area_tech_rt_etab,
+  width = 9,
+  height = 10,
+  dpi = 300
+)
+
 ## Temps de trajet
 
 Hippo |>

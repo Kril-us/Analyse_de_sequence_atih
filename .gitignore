@@ -1,7 +1,6 @@
 /Data
 *.quarto/
 **/*.quarto_ipynb
-*libs
 /mvad_results
 *.pdf
 *typst/

@@ -1,7 +1,7 @@
 ---
 title: "Radiothérapie Adjuvante du Cancer du Sein"
 subtitle: "Évolution des schémas en France (2018–2025)"
-author: "Présentation pour Équipe Médicale"
+author: "Présentation pour Équipe SNDS"
 date: today
 format:
   revealjs:
@@ -15,23 +15,35 @@ format:
     height: 900
 ---
 
-## Contexte Clinique et Transition Dosimétrique
+## Contexte Clinique et Transition 
 
 - **Fait :** Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (> 60 000 cas/an).
 - **Le standard historique :** Irradiation normo-fractionnée ($50\text{ Gy}$ en 25 fractions + surimpression *boost*, soit 6 à 7 semaines de traitement).
 - **La révolution biologique :** Les cellules mammaires tolèrent bien de fortes doses par fraction (faible ratio $\alpha/\beta$).
 - **Les essais clés :**
+  - **FAST-Forward :** Valide l'ultra-hypofractionnement en 1 semaine sur le sein seul($26\text{ Gy}$ en 5 fractions).
   - **HypoG-01 (Unicancer) :** Valide l'hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions) même avec atteinte ganglionnaire.
-  - **FAST-Forward :** Valide l'ultra-hypofractionnement en 1 semaine ($26\text{ Gy}$ en 5 fractions).
 
 ---
 
+## Problématique de l'étude
+
+
+<p align="center">
+**Comment évoluent les pratiques de radiothérapie dans le cancer du sein entre 2018 et 2025 dans un contexte de raccourcissement des schémas de RT et une facturation à la séance ?**
+</p>
+
 ## Critères d'Inclusion et Population
 
-::: {layout-align="right"}
-
-![flowchart](image/flowchart_rt_adjuvante_standard_prez.png){width="1000"}
-
+::: {layout= "[1.7 , 1]"}
+<div>
+![](image/flowchart_rt_adjuvante_standard_prez.png){width="1000"}
+</div>
+<div>
+- **Type de données:**
+  - données PMSI en majorité d'hôpitaux public ou à but non lucratif
+  - Peu ou pas d'hôpitaux privés pour la RT dans le PMSI mis à part les établissements à but non lucratifs
+</div>
 :::
 
 ---
@@ -47,7 +59,7 @@ format:
 
 - **Facturation groupée** :
   - Saisie forfaitaire en une ligne (ex. Institut Sainte-Catherine).
-  - Calcul du nombre de séance de radiothérapie revu en prenant en compte la colonne nbSeance, mais exclusion des algorithmes à granularité journalière.
+  - Calcul du nombre de séances de radiothérapie revu en prenant en compte la colonne nbSeance, mais exclusion des algorithmes à granularité journalière.
 </div>
 :::
 
@@ -113,6 +125,7 @@ format:
   - Net recul du normofractionnement (pics à 25 et 33 séances).
   - Triomphe de l'hypofractionnement modéré (pic à 15 séances).
   - Émergence progressive du schéma ultra-court (pic à 5 séances).
+
 *Remarque : baisse considérable de l'utilisation de boost, majoritaire en 2018*
 </div>
 :::
@@ -129,7 +142,7 @@ format:
 
 <div>
 - **Effondrement du volume global :** Chute de plus de 42 % du nombre total de séances de radiothérapie délivrées en France.
-- **Explication :** Stabilité du nombre de patientes mais division par 3 ou 5 du nombre de séances par patiente.
+- **Explication :** Stabilité du nombre de patientes mais division du nombre de séances par patiente.
 - **Remplacement :** L'hypofractionnement modéré devient majoritaire dès 2020, talonné par l'essor rapide de l'ultra-court à partir de 2022.
 </div>
 :::
@@ -151,6 +164,18 @@ format:
 
 ---
 
+## Techniques de RT par type d'établissement
+
+::: {layout="[ 1.5 , 1 ]"}
+<div>
+![](graph/desc/area_tech_rt_etab.png){width="800"}
+</div>
+
+<div>
+- Encore une fois, rôle moteur des CLCC
+</div>
+:::
+
 ## Disparités Territoriales
 
 ::: {layout="[ 1.7, 1 ]"}
@@ -160,11 +185,13 @@ format:
 
 <div>
 - **Diffusion homogène mais décalée :** La transition vers le 15 fractions a touché toutes les régions, menée par l'Île-de-France et l'Auvergne-Rhône-Alpes.
-- **Ultra-court territorialisé :** L'adoption du 5 fractions se concentre principalement dans les grands bassins hospitaliers et universitaires.
+- **Ultra-court territorialisé :** L'adoption du 5 fractions se concentre dans des grands bassins géographiques hospitaliers et universitaires (ex : Ile de France).
 </div>
 :::
 
 ---
+
+
 
 ## Analyse de Séquences & Méthodologie
 
@@ -187,7 +214,7 @@ format:
 
 *Pendant l'intervalle temporel considéré, plusieurs séances peuvent arriver. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Chimio > Séance de préparation à la RT > Autre > repos*
 
-## Evolution des parcours en 2018-S1, séance ($k = 9$ clusters)
+## Parcours des patientes en 2018-S1, séance ($k = 9$ clusters)
 
 ![Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
 
@@ -195,7 +222,7 @@ format:
 
 ![Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="500"}
 
-## Evolution des parcours en 2025-S1, séance ($k = 7$ clusters)
+## Parcours des patientes en 2025-S1, séance ($k = 7$ clusters)
 
 
 ![Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="1080"}
@@ -204,7 +231,7 @@ format:
 
 ![Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
 
-## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
+## Parcours des patientes en 2018-S1, journalier ($k = 8$ clusters)
 
 ![](graph/seq/jour/ham_18_seqii.png){width="2000"}
 
@@ -212,7 +239,7 @@ format:
 
 ![Jour HAM 2018-S1](graph/seq/jour/ham_18_rt_count.png){width="400"}
 
-## Evolution des parcours en 2018-S1, journalier ($k = 8$ clusters)
+## Parcours des patientes en 2018-S1, journalier ($k = 8$ clusters)
 
 ![Jour HAM 2025-S1](graph/seq/jour/ham_25_seqd.png){width="1080"}
 
@@ -221,7 +248,7 @@ format:
 ![Jour HAM 2025-S1](graph/seq/jour/ham_25_rt_count.png){width="400"}
 
 
-## Evolution des parcours en 2018-S1, hebdomadaire ($k = 8$ clusters)
+## Parcours des patientes en 2018-S1, hebdomadaire ($k = 8$ clusters)
 *Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
 
 ![Jour HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="1080"}
@@ -230,7 +257,7 @@ format:
 
 ![Jour HAM 2018-S1](graph/seq/week/ham_18_rt_count.png){width="400"}
 
-## Evolution des parcours en 2018-S1, hebdomadaire ($k = 8$ clusters)
+## Parcours des patientes en 2018-S1, hebdomadaire ($k = 8$ clusters)
 
 ![Jour HAM 2025-S1](graph/seq/week/ham_25_seqd.png){width="1080"}
 
@@ -247,4 +274,6 @@ format:
 - **Optimisation des plateaux techniques :** 
    - Libération de précieuses capacités sur les accélérateurs <!--(LINAC). -->
 - **Impact économique (T2A) :** 
-  - Le financement historique à la séance freinait le déploiment de l'innovation, la transition vers des forfaits au parcours (2026) lève enfin ce verrou.
+  - Le financement historique à la séance freine le déploiment de l'innovation, la transition vers des forfaits au parcours qui est en cours lèverait enfin ce verrou.
+- **Pour la suite** : 
+  - Regrouper des informations sur les établissements privés pas ou peu disponibles dans le PMSI afin de vérifier l'évolution nationale des schémas de RT
