@@ -84,6 +84,10 @@ format:
 </div>
 :::
 
+## Évolution des Schémas en proportions 2018–2025
+
+![](graph/desc/evo_type_rt_fr.png){width=800}
+
 ---
 
 ## La Bascule Nationale (2018–2025)
@@ -104,6 +108,24 @@ format:
 
 ## Rôle du Statut et de la Volumétrie des Établissements
 
+
+::: {layout="[ 1.5 , 1 ]"}
+<div>
+![](graph/desc/part_rt_taille_etab.png){width="700"}
+</div>
+
+<div>
+- **Inertie des structures :** Les centres à faible volume d'activité ($< 50$ patientes/an) montrent un retard dans l'abandon des schémas longs.
+</div>
+:::
+
+## Stats descriptives des volumétries
+<!--  -->
+
+
+
+## Rôle du Statut  des Établissements
+
 ::: {layout="[ 1.5 , 1 ]"}
 <div>
 ![](graph/desc/part_rt_type_etab.png){width="700"}
@@ -111,11 +133,40 @@ format:
 
 <div>
 - **Rôle moteur des CLCC :** Adoption pionnière et très précoce des schémas ultra-courts dès 2021–2022.
-- **Inertie des structures :** Les centres à faible volume d'activité ($< 50$ patientes/an) montrent un retard dans l'abandon des schémas longs.
+
 </div>
 :::
 
 ---
+
+
+
+## Les Techniques de RT selon le statut de l'établissement
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![](graph/desc/area_tech_rt_etab.png){width="150%"}
+</div>
+
+<div>
+- Encore rôle des CLCC
+</div>
+:::
+
+## Les Techniques de RT selon la région
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![](graph/desc/area_tech_rt_region.png){width="150%"}
+</div>
+
+<div>
+- Dans l'ensemble une montée constante de l'IMRT 
+- Mais exceptions coriaces (ex : Centre Val de Loire)
+</div>
+:::
+
+
 
 ## Disparités Territoriales
 
@@ -129,6 +180,21 @@ format:
 - **Ultra-court territorialisé :** L'adoption du 5 fractions se concentre principalement dans les grands bassins hospitaliers et universitaires.
 </div>
 :::
+
+
+## Offre de soin radiothérapeuthique public contre privé
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![](graph/desc/adju_vs_chir.png){width="150%"}
+</div>
+
+<div>
+- Le public semble bien prendre en charge environ 50% des RT adjuvantes du sein
+- Des régions délaissées (ex : Acquitaine)
+</div>
+:::
+
 
 
 # Analyse de Séquences & Méthodologie
@@ -268,6 +334,18 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 - **Recul des boosts ** 
 </div>
 :::
+
+
+# Prédiction de schéma court
+
+## Modèle utilisé
+
+- regression hiérarchique
+
+## Variables
+
+
+## Resultats
 
 
 
