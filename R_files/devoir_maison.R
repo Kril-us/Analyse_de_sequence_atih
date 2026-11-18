@@ -77,7 +77,8 @@ Hippo <- Hippo %>%
     dep = substr(finessGeoDP, 1, 2),
     dep_patiente = substr(codeGeo, 1, 2),
     region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
-    region = ref_table$ind[match(dep, ref_table$values)]
+    region = ref_table$ind[match(dep, ref_table$values)],
+    region_ancienne = ref_table_ancienne$ind[match(dep, ref_table_ancienne$values)]
   ) |>
   group_by(semestre_incidence, region_patiente) %>%
   mutate(reg_semestre_patiente = n()) %>%
@@ -154,14 +155,7 @@ Hippo <- Hippo %>%
         "exceptions (<5,6-13,>34)"
       )
     )
-  ) %>%
-  mutate(
-    type_etab = case_when(
-      finessGeoDP %in% finess_clcc ~ "CLCC",
-      finessGeoDP %in% finess_espic ~ "ESPIC",
-      TRUE ~ "Autre"
-    )
-  ) %>%
+  )  %>%
   #  Calculer la file active annuelle par FINESS et assigner la taille
   group_by(semestre_incidence, finessGeoDP) %>%
   mutate(vol_semestre_centre = n()) %>%
@@ -196,8 +190,8 @@ Hippo <- Hippo %>%
       ghm2 == "28Z18Z" ~ "IMRT / RCMI",
 
       # Curiethérapie (séances ambulatoires et hospitalisations)
-      ghm2 %in%
-        c("28Z10Z", "17K081", "17K082", "17K091", "17K092") ~ "Curiethérapie",
+      # ghm2 %in%
+      #   c("28Z10Z", "17K081", "17K082", "17K091", "17K092") ~ "Curiethérapie",
 
       # Techniques physiques spéciales (protons/hadronthérapie)
       ghm2 == "28Z11Z" ~ "Techniques spéciales",
@@ -265,17 +259,18 @@ proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
   ) %>%
   mutate(
     dep = substr(finessGeoDP, 1, 2),
-    dep_patiente = substr(codeGeo, 1, 2),
-    region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
-    region = ref_table$ind[match(dep, ref_table$values)]
+    # dep_patiente = substr(codeGeo, 1, 2),
+    # region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
+    region = ref_table$ind[match(dep, ref_table$values)],
+    region_ancienne = ref_table_ancienne$ind[match(dep, ref_table_ancienne$values)]
   )
 
 
 chir_incidence_reg <- proxy_incidence %>%
-  select(semestre_incidence, region_patiente) %>%
+  select(semestre_incidence, region_ancienne) %>%
   summarise(
-    incidente = sum(region_patiente != 0),
-    .by = c(semestre_incidence, region_patiente)
+    incidente = sum(region_ancienne != 0),
+    .by = c(semestre_incidence, region_ancienne)
   )
 
 

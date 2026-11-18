@@ -1,3 +1,8 @@
+
+
+cc = Hippo_2018 |> filter(dp %in% c("C78%","C79%","C80%") | (dr %in% c("C78%","C79%","C80%")))
+
+
 Hippo_cc <- read.csv("Data/adju_2018.csv", sep=";")
 
 Hippo_pure = read.csv("Data/Hippo.csv", sep=";")

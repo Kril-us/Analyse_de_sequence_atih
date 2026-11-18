@@ -87,7 +87,8 @@ modele_complet <- glmer(
     tps_min +
     type_cancer +
     curage +
-    # type de chir sas (mastec, tumorec)
+    # type de chir sas (mastec, tumorec) +
+    # indice d'accès au soin
     (1 | finessGeoDP),
   data = cc,
   family = binomial(link = "logit"),

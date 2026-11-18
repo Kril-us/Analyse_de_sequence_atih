@@ -307,22 +307,32 @@ ggsave(
 
 # patientes RT adjuvante vs patientes avec une chirurgie
 moyenne_chir <- Hippo %>%
-  group_by(region, semestre_incidence) %>%
+  group_by(region_ancienne, semestre_incidence) %>%
   summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop")
 
 chir_incidence_reg_join <- moyenne_chir %>%
   left_join(
     chir_incidence_reg,
     by = c(
-      "region" = "region_patiente",
+      "region_ancienne" = "region_ancienne",
       "semestre_incidence" = "semestre_incidence"
     )
+  ) |>
+  mutate(
+    coeff_reg = round(100 * sum(max(total_rt), na.rm = TRUE) / sum(max(incidente), na.rm = TRUE), 0),
+    region_titre = paste0(region_ancienne, " (", coeff_reg, "%)"),
+    .by = region_ancienne
   )
 
 
 # Ratio d'échelle pour normaliser l'amplitude des deux séries
 coeff <- max(chir_incidence_reg_join$total_rt, na.rm = TRUE) /
   max(chir_incidence_reg_join$incidente, na.rm = TRUE)
+
+
+
+
+
 
 adju_vs_chir <- ggplot(chir_incidence_reg_join, aes(x = semestre_incidence)) +
   geom_line(aes(y = total_rt, group = 1), color = "#005b96", linewidth = 0.8) +
@@ -341,7 +351,7 @@ adju_vs_chir <- ggplot(chir_incidence_reg_join, aes(x = semestre_incidence)) +
     size = 1
   ) +
 
-  facet_wrap(~region, scales = "free_y") +
+  facet_wrap(~region_titre, scales = "free_y") +
   scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
 
   scale_y_continuous(
@@ -355,7 +365,7 @@ adju_vs_chir <- ggplot(chir_incidence_reg_join, aes(x = semestre_incidence)) +
   ) +
   labs(
     title = "Offre de radiothérapie dans les établissements publics ou d'intérêt collectif après une chirurgie d'exérèse",
-    subtitle = "Par Région",
+    subtitle = paste0("Fait avec les anciennes régions, \n les proportions sont celle du dernier semestre et à comprendre de manière comparative par rapport aux autres régions. \n Une part nationale de ",round(coeff*100,0),"%"),
     x = "Semestre"
   ) +
   theme_minimal(base_size = 11) +
@@ -1273,7 +1283,7 @@ ggsave(
   dpi = 300
 )
 
-## Temps de trajet
+## Temps de trajet ----
 
 Hippo |>
   filter(tps_min < 200) |>
@@ -1284,3 +1294,178 @@ Hippo |>
   filter(tps_sec < 12000) |>
   ggplot(aes(x = tps_sec)) +
   geom_area(stat = "bin", binwidth = 70)
+
+
+## cluster avec chimio pendant la RT
+
+
+
+## RT spéciales ----
+
+prt = Hippo_2025 |> filter(ghm2 == "28Z11Z") |> count(dr,sort = T)
+
+nb_rt_France <- Hippo %>% filter(ghm2 == "28Z11Z") |> 
+  ggplot(aes(
+    x = NB_RT_Ksein,
+    group = GROUPE_NB_RTsein_moyen,
+    fill = GROUPE_NB_RTsein_moyen
+  )) +
+  geom_bar() +
+  scale_fill_manual(values = couleurs_groupes_moyen) +
+  facet_wrap(~semestre_incidence, scales = "free_y") +
+  labs(
+    title = "Nombre de patientes en fonction du nombre de séance de radiothérapie",
+    subtitle = "Patientes avec une technique de RT spéciale",
+    x = "Nombre de séances de radiothérapie par patiente",
+    y = "Nombre de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme(
+    legend.position = "bottom"
+  )
+
+
+
+
+## Patientes avec de la chimio pdt la RT ----
+
+# 1. Fenêtre de radiothérapie par patiente (première à dernière séance Z5101)
+fenetre_rt <- Hippo_2025 |>
+  filter(dp == "Z5101") |>
+  group_by(anonyme) |>
+  summarise(
+    debut_rt = min(date_entree, na.rm = TRUE),
+    fin_rt   = max(date_entree, na.rm = TRUE),
+    nb_seances_rt = n(),
+    .groups = "drop"
+  )
+
+# 2. Séances de chimio (Z511) tombant pendant la fenêtre de RT
+chimio_pendant_rt <- Hippo_2025 |>
+  filter(dp == "Z511") |>
+  inner_join(fenetre_rt, by = "anonyme") |>
+  filter(date_entree >= debut_rt & date_entree <= fin_rt)
+
+# 3. Liste des patientes concernées + résumé utile
+patientes_cibles <- chimio_pendant_rt |>
+  group_by(anonyme, debut_rt, fin_rt) |>
+  summarise(
+    NB_RT_Ksein = first(NB_RT_Ksein),
+    semestre_incidence = first(semestre_incidence),
+    dp = first(dp),
+    dr = first(dr),
+    finessGeoDP= first(finessGeoDP),
+    categ_pmsi= first(categ_pmsi),
+    nb_chimio_pendant_rt = n(),
+    dates_chimio = paste(sort(unique(date_entree)), collapse = ", "),
+    .groups = "drop"
+  ) |> 
+  mutate(
+    GROUPE_NB_RTsein_moyen = cut(
+      NB_RT_Ksein,
+      breaks = c(0, 4, 5, 13, 16, 24, 27, 34, 100),
+      include.lowest = TRUE, # Pour inclure le chiffre 1 dans le premier groupe
+      labels = c(
+        "exceptions (<5,6-13,>34)",
+        "ultra (5)",
+        "exceptions (<5,6-13,>34)",
+        "hypo modéré (14-16)",
+        "hypo + boost (17-24)",
+        "normo (25-27)",
+        "normo + boost (28-34)",
+        "exceptions (<5,6-13,>34)"
+      )
+  )
+  )
+
+print(patientes_cibles)
+
+chimio_in_rt_bar <- patientes_cibles %>%
+  ggplot(aes(
+    x = NB_RT_Ksein,
+    group = GROUPE_NB_RTsein_moyen,
+    fill = GROUPE_NB_RTsein_moyen
+  )) +
+  geom_bar() +
+  scale_fill_manual(values = couleurs_groupes_moyen) +
+  labs(
+    title = paste0(
+      "Nombre de patientes en fonction du nombre de séance de radiothérapie"
+    ),
+    subtitle = "Patientes incidentes le premier semestre de 2018 et de 2025",
+    x = "Nombre de séances de radiothérapie par patiente",
+    y = "Nombre de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme(
+    legend.position = "bottom"
+  )
+
+chimio_in_rt_bar_etab <- patientes_cibles %>%
+  ggplot(aes(
+    x = NB_RT_Ksein,
+    group = categ_pmsi,
+    fill = categ_pmsi
+  )) +
+  geom_bar() +
+  labs(
+    title = paste0(
+      "Nombre de patientes en fonction du nombre de séance de radiothérapie"
+    ),
+    subtitle = "Patientes incidentes le premier semestre de 2018 et de 2025",
+    x = "Nombre de séances de radiothérapie par patiente",
+    y = "Nombre de patientes",
+    fill = "Type de fraction"
+  ) +
+  theme(
+    legend.position = "bottom"
+  )
+
+
+cc = patientes_cibles |> count(finessGeoDP,categ_pmsi, sort = T)
+
+
+# 1. Établissements distincts par patiente et par type de traitement
+etab_par_patiente <- Hippo_2025 |>
+  filter(dp %in% c("Z5101", "Z511"), !is.na(finessGeoDP)) |>
+  group_by(anonyme) |>
+  summarise(
+    finess_rt     = list(sort(unique(finessGeoDP[dp == "Z5101"]))),
+    finess_chimio = list(sort(unique(finessGeoDP[dp == "Z511"]))),
+    NB_RT_Ksein = first(NB_RT_Ksein),
+    nb_chimio     = sum(dp == "Z511"),
+    .groups = "drop"
+  ) |>
+  # Garder uniquement les patientes ayant AU MOINS une RT et AU MOINS une chimio
+  filter(NB_RT_Ksein > 0, nb_chimio > 0) |>
+  rowwise() |>
+  mutate(
+    finess_communs       = list(intersect(finess_rt, finess_chimio)),
+    nb_communs           = length(finess_communs),
+    # Cas A : strictement aucun établissement en commun entre RT et chimio
+    aucun_etab_commun    = nb_communs == 0,
+    # Cas B : au moins une chimio faite hors des établissements de RT
+    chimio_hors_etab_rt  = any(!finess_chimio %in% finess_rt),
+    # Mise en forme lisible pour export / inspection
+    liste_finess_rt      = paste(finess_rt, collapse = ", "),
+    liste_finess_chimio  = paste(finess_chimio, collapse = ", "),
+    liste_finess_communs = paste(finess_communs, collapse = ", ")
+  ) |>
+  ungroup()
+
+# Patientes sans AUCUN établissement commun entre RT et chimio
+patientes_etab_differents <- etab_par_patiente |>
+  filter(aucun_etab_commun) |>
+  select(anonyme, NB_RT_Ksein, nb_chimio, liste_finess_rt, liste_finess_chimio)
+
+print(patientes_etab_differents)
+
+
+## indice d'accès à la RT dans le public et/ou le privé
+
+
+
+
+## Curage ----
+
+Hippo |> filter(annee_incidence == 2018) |> count(curage)

@@ -145,6 +145,33 @@ regions_departements <- list(
 
 ref_table <- stack(regions_departements)
 
+regions_departements_anciennes <- list(
+  "Alsace" = c("67", "68"),
+  "Aquitaine" = c("24", "33", "40", "47", "64"),
+  "Auvergne" = c("03", "15", "43", "63"),
+  "Basse_Normandie" = c("14", "50", "61"),
+  "Bourgogne" = c("21", "58", "71", "89"),
+  "Bretagne" = c("22", "29", "35", "56"),
+  "Centre" = c("18", "28", "36", "37", "41", "45"),
+  "Champagne_Ardenne" = c("08", "10", "51", "52"),
+  "Corse" = c("2A", "2B", "20"),
+  "Franche_Comte" = c("25", "39", "70", "90"),
+  "Haute_Normandie" = c("27", "76"),
+  "Ile_de_France" = c("75", "77", "78", "91", "92", "93", "94", "95"),
+  "Languedoc_Roussillon" = c("11", "30", "34", "48", "66"),
+  "Limousin" = c("19", "23", "87"),
+  "Lorraine" = c("54", "55", "57", "88"),
+  "Midi_Pyrenees" = c("09", "12", "31", "32", "46", "65", "81", "82"),
+  "Nord_Pas_de_Calais" = c("59", "62"),
+  "Pays_de_la_Loire" = c("44", "49", "53", "72", "85"),
+  "Picardie" = c("02", "60", "80"),
+  "Poitou_Charentes" = c("16", "17", "79", "86"),
+  "PACA" = c("04", "05", "06", "13", "83", "84"),
+  "Rhone_Alpes" = c("01", "07", "26", "38", "42", "69", "73", "74"),
+  "DROM_COM" = c("97", "98")
+)
+
+ref_table_ancienne <- stack(regions_departements_anciennes)
 
 # Populations des régions en vigueur au 1er janvier 2026 (en habitant)
 
