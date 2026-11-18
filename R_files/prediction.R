@@ -3,7 +3,6 @@
 cc <- Hippo %>%
   select(c(
     region,
-    type_etab,
     taille_centre,
     NB_RT_Ksein,
     GROUPE_NB_RTsein_moyen,
@@ -15,7 +14,9 @@ cc <- Hippo %>%
     categ_pmsi,
     type_cancer,
     tps_min,
-    curage
+    curage,
+    mastectomie,
+    tumorectomie
   )) |>
   mutate(
     macro_region = case_when(
@@ -42,7 +43,7 @@ cc <- Hippo %>%
   mutate(
     tech_RT = if_else(
       tech_RT == "Autre / Non spécifique",
-      "IMRT / RCMI",
+      "RT 3D",
       tech_RT
     ),
     age = case_when(
@@ -54,6 +55,12 @@ cc <- Hippo %>%
       tps_min < 20 ~ "court",
       tps_min >= 20 & tps_min < 40 ~ "moyen",
       tps_min >= 40 ~ "long"
+    ),
+    type_chirurgie = case_when(
+      tumorectomie == 1 & mastectomie == 1 ~ "Les deux",
+      tumorectomie == 0 & mastectomie == 1 ~ "Mastectomie",
+      tumorectomie == 1 & mastectomie == 0 ~ "Tumorectomie",
+      tumorectomie == 0 & mastectomie == 0 ~ "Aucune"
     )
   ) |>
   filter(
@@ -61,23 +68,22 @@ cc <- Hippo %>%
       tech_RT != "Curiethérapie"
   ) |>
   mutate(
-    prt = if_else(NB_RT_Ksein < 25, 1, 0),
-    .by = c(semestre_incidence, finessGeoDP)
+    prt = if_else(NB_RT_Ksein < 25, 1, 0)
   )
 
 
-modele_nul <- glmer(
-  prt ~ (1 | finessGeoDP),
-  data = cc,
-  family = binomial(link = "logit")
-)
-summary(modele_nul)
+# modele_nul <- glmer(
+#   prt ~ (1 | finessGeoDP),
+#   data = cc,
+#   family = binomial(link = "logit")
+# )
+# summary(modele_nul)
 
 # Calcul de l'ICC (approximation par la variance de la distribution logistique : pi^2 / 3 $\approx$ 3.29)
 # var_u est la variance de l'effet aléatoire des établissements
-var_u <- as.numeric(VarCorr(modele_nul)$etablissement_id)
-icc <- var_u / (var_u + (pi^2 / 3))
-print(paste("ICC :", round(icc, 3)))
+# var_u <- as.numeric(VarCorr(modele_nul)$etablissement_id)
+# icc <- var_u / (var_u + (pi^2 / 3))
+# print(paste("ICC :", round(icc, 3)))
 
 
 modele_complet <- glmer(
@@ -87,7 +93,7 @@ modele_complet <- glmer(
     tps_min +
     type_cancer +
     curage +
-    # type de chir sas (mastec, tumorec) +
+    type_chirurgie +
     # indice d'accès au soin
     (1 | finessGeoDP),
   data = cc,
@@ -98,77 +104,6 @@ modele_complet <- glmer(
 summary(modele_complet)
 
 
-# préparation des pourcentages par étab  et quel seuil utiliser
-cc <- Hippo %>%
-  select(c(
-    region,
-    type_etab,
-    taille_centre,
-    NB_RT_Ksein,
-    GROUPE_NB_RTsein_moyen,
-    semestre_incidence,
-    finess,
-    anonyme
-  )) |>
-  filter(semestre_incidence == "2022-S1") |>
-  mutate(
-    prt = if_else(
-      sum(NB_RT_Ksein > 0) > 0,
-      sum(NB_RT_Ksein < 25) / sum(NB_RT_Ksein >= 0),
-      0
-    ),
-    .by = c(semestre_incidence, finess),
-    bin_seuil = as.numeric(if_else(prt > 0.9, 1, 0))
-  )
-
-log_etab <- Hippo %>%
-  select(c(
-    region,
-    type_etab,
-    taille_centre,
-    NB_RT_Ksein,
-    GROUPE_NB_RTsein_moyen,
-    semestre_incidence,
-    finess
-  )) |>
-  mutate(
-    macro_region = case_when(
-      region %in% c("Ile_de_France") ~ "Ile-de-France",
-      region %in%
-        c(
-          "Bretagne",
-          "Normandie",
-          "Pays_Loire",
-          "Centre_Val_Loire"
-        ) ~ "Nord-Ouest",
-      region %in%
-        c(
-          "Hauts_de_France",
-          "Grand_Est",
-          "Bourgogne_Franche_Comte"
-        ) ~ "Nord-Est",
-      region %in% c("Nouvelle_Aquitaine", "Occitanie") ~ "Sud-Ouest",
-      region %in% c("PACA", "Corse", "Auvergne_Rhone_Alpes") ~ "Sud-Est",
-      region %in% c("DROM_COM") ~ "DROM-COM",
-      TRUE ~ "Autre"
-    )
-  ) %>%
-  summarise(
-    type_etab = first(type_etab),
-    taille_centre = first(taille_centre),
-    macro_region = first(macro_region),
-    NB_RT_Ksein = first(NB_RT_Ksein),
-    GROUPE_NB_RTsein_moyen = first(GROUPE_NB_RTsein_moyen),
-    schema_court = sum(NB_RT_Ksein < 25) / sum(NB_RT_Ksein > 0),
-    bin_seuil = if_else(schema_court > 0.7, 1, 0),
-    .by = c(semestre_incidence, finess)
-  )
-# complete(semestre_incidence, GROUPE_NB_RTsein_moyen,finess, fill = list(total_rt = 0)) %>%
-# mutate(
-#   pourcent = total_rt/sum(total_rt),
-#   schema_court = sum(NB_RT_Ksein<24)/sum(total_rt),
-#   .by = c(semestre_incidence, finess)
-# ) |>
 
 ############## 2025-S1 ultra ############
 #  semestre_incidence              GROUPE_NB_RTsein_moyen       finess       type_etab                   taille_centre                  region      total_rt         pourcent
@@ -190,10 +125,14 @@ log_etab <- Hippo %>%
 #  2020-S2: 0         normo + boost (28-34)   : 0                                                                      Pays_Loire             :3   Max.   :11.0   Max.   :0.100000
 #  (Other): 0                                                                                                          (Other)                :8
 
-log_etab$bin_seuil <- as.factor(df$bin_seuil)
-log_etab$type_etab <- as.factor(df$type_etab)
-log_etab$taille_centre <- as.factor(df$taille_centre)
-log_etab$region <- as.factor(df$region)
+
+
+
+
+
+
+
+
 
 log_etab_ultra <- log_etab |>
   filter(
