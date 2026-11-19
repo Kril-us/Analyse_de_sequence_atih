@@ -42,7 +42,7 @@ cc <- Hippo %>%
   ) |>
   mutate(
     tech_RT = if_else(
-      tech_RT == "Autre / Non spécifique",
+      tech_RT == "Autre / Non spécifique" | tech_RT =="Non classé",
       "RT 3D",
       tech_RT
     ),
@@ -105,6 +105,63 @@ summary(modele_complet)
 
 
 
+
+
+## Mise en forme du resultat
+
+# 1. Calcul de l'ICC (part de la variabilité expliquée par l'effet centre)
+var_centre <- as.data.frame(VarCorr(modele_complet))$vcov[1]
+icc <- round(var_centre / (var_centre + (pi^2 / 3)) * 100, 1)
+
+# 2. Création du tableau complet
+tableau <- tbl_regression(
+  modele_complet,
+  exponentiate = TRUE, # Indispensable : passe des log-odds aux Odds Ratios
+  # Wald évite que R ne mette plusieurs minutes à calculer les IC sur 23 165 lignes
+  tidy_fun = \(x, ...) broom.mixed::tidy(x, effects = "fixed", conf.method = "Wald", ...),
+  label = list(
+    tech_RT ~ "Technique de RT",
+    categ_pmsi ~ "Statut de l'établissement",
+    age ~ "Classe d'âge",
+    tps_min ~ "Temps de trajet",
+    type_cancer ~ "Type de cancer",
+    curage ~ "Curage ganglionnaire",
+    type_chirurgie ~ "Chirurgie"
+  )
+) |>
+  bold_p(t = 0.05) |>          # Met en gras les p-values significatives
+  bold_labels() |>             # Met en gras les noms de variables
+  modify_header(
+    label = "**Facteur explicatif**",
+    estimate = "**OR**",
+    ci = "**IC 95 %**",
+    p.value = "**p-value**"
+  ) |>
+  modify_caption("**Facteurs associés au recours au schéma court (< 25 séances)**") |>
+  modify_source_note(
+    paste0(
+      "Modèle mixte logistique (N = ", format(nobs(modele_complet), big.mark = " "),
+      " patientes, 84 établissements). Variance inter-centres = ", round(var_centre, 2),
+      " (Effet centre / ICC = ", icc, " %)."
+    )
+  )
+
+# Afficher dans RStudio
+tableau
+
+saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique.rds")
+
+# 3. Exportation pour ta présentation (choisis l'une des deux options)
+# Option A : Tableau PowerPoint natif et modifiable (recommandé)
+as_flex_table(tableau) |>
+  flextable::save_as_pptx(path = "rapport_evo_schema/tableau/reg_hierarchique.png")
+
+
+
+
+
+
+
 ############## 2025-S1 ultra ############
 #  semestre_incidence              GROUPE_NB_RTsein_moyen       finess       type_etab                   taille_centre                  region      total_rt         pourcent
 #  2025-S1:63         exceptions (<5,6-13,>34): 0         Length   :63   Length   :63   Très petit centre (< 50): 9    Auvergne_Rhone_Alpes:11   Min.   :  1.00   Min.   :0.006803
@@ -129,8 +186,7 @@ summary(modele_complet)
 
 
 
-
-
+## log regression ----
 
 
 

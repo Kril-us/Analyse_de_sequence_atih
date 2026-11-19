@@ -145,11 +145,25 @@ format:
 
 ::: {layout="[ 1.7, 1 ]"}
 <div>
-![](graph/desc/area_tech_rt_etab.png){width="150%"}
+![](graph/desc/area_tech_rt_etab.png){width="120%"}
 </div>
 
 <div>
-- Encore rôle des CLCC
+- Encore un rôle moteur des CLCC 
+- Privé et établissement à but non lucratifs trop peu nombreux pour en déduire qu'ils suivent très bien les recommandations
+</div>
+:::
+
+## Les techniques spéciales de RT
+
+::: {layout="[ 1.7, 1 ]"}
+<div>
+
+![](graph/desc/tech_speciales_line.png){width="120%"}
+</div>
+
+<div>
+- Les techniques spéciales sont codé avec le schéma ultra 44% du temps au 1ere semestre 2025
 </div>
 :::
 
@@ -265,7 +279,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 ![Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
 
 ## Parcours des patientes en 2018-S1, journalier ($k = 8$ clusters)
-*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
+
 <!-- 
 - **En 2018-S1 (**$k = 9$ clusters) :
   - Les **Clusters 1, 4, 7 et 8** regroupent les patientes recevant une radiothérapie exclusive sans chimiothérapie. Cependant, la classification HAM ne sépare pas ces patientes selon le nombre de séances de RT reçues (15, 25 ou 33), mais selon le **délai d'initiation post-opératoire** :
@@ -290,13 +304,13 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 
 
-![Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="1080"}
+![Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="1280"}
 
 ## Répartition des cluster par nombre de RT - 2018-S1, journalier
 
 ![Jour HAM 2018-S1](graph/seq/jour/ham_18_rt_count.png){width="400"}
 
-## Parcours des patientes en 2018-S1, journalier ($k = 8$ clusters)
+## Parcours des patientes en 2025-S1, journalier ($k = 8$ clusters)
 
 ![Jour HAM 2025-S1](graph/seq/jour/ham_25_seqd.png){width="1080"}
 
@@ -306,21 +320,31 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 
 ## Parcours des patientes en 2018-S1, hebdomadaire ($k = 8$ clusters)
-*Rappel : la majorité des données de 2018 ont été réarrangé à cause d'une coquille de codage et peuvent donc apparaître plus régulière qu'en 2025 à cause de ce problème*
 
-![Jour HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="1080"}
+![Jour HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="1280"}
 
 ## Répartition des cluster par nombre de RT - 2018-S1, hebdomadaire
 
 ![Jour HAM 2018-S1](graph/seq/week/ham_18_rt_count.png){width="400"}
 
-## Parcours des patientes en 2018-S1, hebdomadaire ($k = 8$ clusters)
+## Parcours des patientes en 2025-S1, hebdomadaire ($k = 8$ clusters)
 
 ![Jour HAM 2025-S1](graph/seq/week/ham_25_seqd.png){width="1080"}
 
 ## Répartition des cluster par nombre de RT - 2025-S1, hebdomadaire
 
 ![Jour HAM 2025-S1](graph/seq/week/ham_25_rt_count.png){width="400"}
+
+## Chimio pendant la RT : contre recommandation
+::: {layout="[ 1.7, 1 ]"}
+<div>
+![]("/graph/desc/chimio_in_rt_bar.png")
+</div>
+
+<div>
+- Les cas restent exceptionnels (499 patientes sur 11 905 au S1 2025) et dispercés dans de nombreux établissements
+</div>
+:::
 
 ## BONUS : INSTITUT PAOLI CALMETTES
 
@@ -331,22 +355,64 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 <div>
 - **Diffusion lente pour un CLCC** 
-- **Recul des boosts ** 
+- **Mais recul des boosts** comme les autres établissments
 </div>
 :::
 
 
-# Prédiction de schéma court
 
-## Modèle utilisé
 
-- regression hiérarchique
+## Démêler le profil de la patiente de « l'effet centre »
+### Pourquoi utiliser un modèle hiérarchique pour analyser le recours au schéma court ?
+
+- Séparation de la complexité des patientes reçues (recrutement) et les habitudes propres à chaque équipe
+  - Niveau 1 : Etablissement (finess géographique) $\to$ « Effet centre » : variabilité propre à chaque établissement
+  - Niveau 2 : La patiente avec son profil clinique et son parcours de soin
+
+- Raisonner « toutes choses égales par ailleurs » : Mesurer l'impact réel d'un critère (ex. : le statut de l'établissement ou l'éloignement géographique) à profil clinique strictement comparable.
+- Quantifier l'hétérogénéité des pratiques : Savoir quelle part de la décision d'un schéma court s'explique par le dossier médical de la patiente, et quelle part dépend simplement du centre où elle est traitée.
+
 
 ## Variables
+### On cherche à prédire si une patiente va suivre un traitement dr RT court (<25 séances)
+
+- 7 variables gardées faisant au total __ objets : 
+  - **Technique de RT**  : RT 3D - IMRT/RCMI - Techniques spéciales - Autre
+  - **Catégorie d'établissement** : CLCC - PSPH/EBNL -
+  - **age** : jeune $\leq$ 50 , mi-agée entre 50 et 70 ans, âgée $\ge$ 70 ans
+  - **Temps de trajet** : court < 20 minutes, moyen entre 20 et 40 minutes, long $\geq$ 40 minutes
+  - **Type de cancer** : atteinte ganglionnaire (au moins un code C77), carcinome in situ (code D05 sans C77), uniquement cancer du sein malin (ni D05 ni C77)
+  - **Curage** : Booléen
+  - **Type de chirurgie** : mastectomie - tumorectomie - les deux - aucune (curage)
 
 
-## Resultats
+## Facteurs associés au schéma court {.scrollable}
 
+::: {layout="[ 1.7, 1 ]"}
+<div>
+
+```{r}
+#| echo: false
+library(gtsummary)
+library(gt)
+
+readRDS("tableau/reg_hierarchique.rds") |>
+  as_gt() |>
+  tab_options(
+    # table.font.size = px(14),       # Police adaptée à une slide
+    # data_row.padding = px(2),       # Réduit l'espace vertical entre les lignes
+    # table.width = pct(95),          # Occupe toute la largeur proprement
+    table.background.color = "transparent" # S'intègre au fond de ton thème
+  )
+```
+
+</div>
+
+<div>
+- **Diffusion lente pour un CLCC** 
+- **Recul des boosts ** 
+</div>
+:::
 
 
 ## Enjeux et Conclusion

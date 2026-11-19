@@ -587,7 +587,7 @@ df_taille_proportions <- Hippo %>%
   count(
     semestre_incidence,
     taille_centre,
-    GROUPE_NB_RTsein_court,
+    GROUPE_NB_RTsein_moyen,
     name = "nb_patientes"
   ) %>%
   # Calcul de la proportion (100% au sein d'une année et d'une taille de centre)
@@ -756,7 +756,7 @@ df_finessGeoDP_grp <- Hippo %>% # filter(GROUPE_NB_RTsein_court == "hypo modér�
 ## par type d'établissement ----
 
 df_typ_etab <- Hippo %>%
-  group_by(categ_pmsi, semestre_incidence, GROUPE_NB_RTsein_court) %>%
+  group_by(categ_pmsi, semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
   summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop") %>%
   mutate(
     pourcent = total_rt / sum(total_rt),
@@ -1007,7 +1007,7 @@ cc <- Hippo %>%
 # finessGeoDP 880007059
 # finessGeoDP 400780193
 type_rt_fr <- Hippo %>%
-  #filter(finessGeoDP == "130001647") %>%
+  filter(finessGeoDP == "130001647") %>%
   group_by(semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
   summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop") %>%
   mutate(
@@ -1071,7 +1071,7 @@ part_rt_fr <- type_rt_fr %>%
 
 
 ggsave(
-  "rapport_evo_schema/graph/desc/evo_type_rt_fr.png",
+  "rapport_evo_schema/graph/desc/evo_type_rt_PAOLI.png",
   plot = part_rt_fr,
   width = 8,
   height = 6,
@@ -1198,6 +1198,9 @@ tech_rt_region_area <- Hippo %>%
   mutate(
     pourcent = total_rt / sum(total_rt),
     .by = c(semestre_incidence, region)
+  ) %>%
+  filter_out(
+    tech_RT %in% c("Curiethérapie",  "Non classé")
   )
 
 area_tech_rt_region <- tech_rt_region_area %>%
@@ -1215,7 +1218,7 @@ area_tech_rt_region <- tech_rt_region_area %>%
   scale_fill_manual(values = couleur_tech_rt) +
   labs(
     title = "Evolution de la technique utilisé en radiothérapie dans le cancer du sein",
-    subtitle = "Par région",
+    subtitle = "Par type d'établissement",
     x = "Semestre",
     y = "Pourcentage de patientes",
     fill = "Type de technique"
@@ -1246,6 +1249,9 @@ tech_rt_etab_area <- Hippo %>%
   mutate(
     pourcent = total_rt / sum(total_rt),
     .by = c(semestre_incidence, categ_pmsi)
+  ) %>%
+  filter_out(
+    tech_RT %in% c("Curiethérapie", "Non classé")
   )
 
 area_tech_rt_etab <- tech_rt_etab_area %>%
@@ -1285,15 +1291,18 @@ ggsave(
 
 ## Temps de trajet ----
 
-Hippo |>
+tps_trajet_minute = Hippo |>
   filter(tps_min < 200) |>
   ggplot(aes(x = tps_min)) +
   geom_histogram(binwidth = 1)
 
-Hippo |>
-  filter(tps_sec < 12000) |>
-  ggplot(aes(x = tps_sec)) +
-  geom_area(stat = "bin", binwidth = 70)
+ggsave(
+  "rapport_evo_schema/graph/desc/tps_trajet_minute.png",
+  plot = tps_trajet_minute,
+  width = 9,
+  height = 10,
+  dpi = 300
+)
 
 
 ## cluster avec chimio pendant la RT
@@ -1323,6 +1332,52 @@ nb_rt_France <- Hippo %>% filter(ghm2 == "28Z11Z") |>
   theme(
     legend.position = "bottom"
   )
+
+
+
+
+tech_speciales_line <- Hippo %>% filter(ghm2 == "28Z11Z") |> 
+  summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE),.by= c(semestre_incidence, GROUPE_NB_RTsein_moyen)) |> 
+  complete(
+    semestre_incidence,
+    GROUPE_NB_RTsein_moyen,
+    fill = list(total_rt = 0)
+  ) %>%
+  ggplot(
+  aes(
+    x = semestre_incidence,
+    y = total_rt,
+    color = as.factor(GROUPE_NB_RTsein_moyen),
+    group = GROUPE_NB_RTsein_moyen
+  )
+) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.3) +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  #  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis")
+  scale_color_manual(values = couleurs_groupes_moyen) +
+  labs(
+    title = "Évolution des schémas de radiothérapie par région et par type de fraction",
+    subtitle = "Les traitements de plus de 34 RT ne sont pas comptés (<1%)",
+    x = "Semestre",
+    y = "Nombre de patientes",
+    color = "Groupe de fraction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
+  )
+
+ggsave(
+  "rapport_evo_schema/graph/desc/tech_speciales_line.png",
+  plot = tech_speciales_line,
+  width = 10,
+  height = 8,
+  dpi = 300
+)
 
 
 
@@ -1392,7 +1447,7 @@ chimio_in_rt_bar <- patientes_cibles %>%
     title = paste0(
       "Nombre de patientes en fonction du nombre de séance de radiothérapie"
     ),
-    subtitle = "Patientes incidentes le premier semestre de 2018 et de 2025",
+    subtitle = "Patientes avec de la chimio pendant la RT",
     x = "Nombre de séances de radiothérapie par patiente",
     y = "Nombre de patientes",
     fill = "Type de fraction"
@@ -1401,6 +1456,14 @@ chimio_in_rt_bar <- patientes_cibles %>%
     legend.position = "bottom"
   )
 
+ggsave(
+  "rapport_evo_schema/graph/desc/chimio_in_rt_bar.png",
+  plot = chimio_in_rt_bar,
+  width = 10,
+  height = 8,
+  dpi = 300
+)
+
 chimio_in_rt_bar_etab <- patientes_cibles %>%
   ggplot(aes(
     x = NB_RT_Ksein,
@@ -1408,11 +1471,12 @@ chimio_in_rt_bar_etab <- patientes_cibles %>%
     fill = categ_pmsi
   )) +
   geom_bar() +
+  facet_wrap(~categ_pmsi, scales = "free_y") +
   labs(
     title = paste0(
       "Nombre de patientes en fonction du nombre de séance de radiothérapie"
     ),
-    subtitle = "Patientes incidentes le premier semestre de 2018 et de 2025",
+    subtitle = "Patientes incidentes le premier semestre de 2025",
     x = "Nombre de séances de radiothérapie par patiente",
     y = "Nombre de patientes",
     fill = "Type de fraction"
@@ -1426,6 +1490,7 @@ cc = patientes_cibles |> count(finessGeoDP,categ_pmsi, sort = T)
 
 
 # 1. Établissements distincts par patiente et par type de traitement
+
 etab_par_patiente <- Hippo_2025 |>
   filter(dp %in% c("Z5101", "Z511"), !is.na(finessGeoDP)) |>
   group_by(anonyme) |>

@@ -11,6 +11,7 @@ library(ggseqplot)
 library(gtsummary)
 library(car)
 library(broom)
+library(broom.mixed)
 
 # install.packages("lme4")
 # install.packages("sjPlot") # Pour l'affichage des résultats

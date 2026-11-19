@@ -224,7 +224,7 @@ Hippo <- Hippo %>%
     ),
     type_cancer = case_when(
       ganglions == 1 ~ "ganglions",
-      insitu == 1 ~ "in situ",
+      ganglions == 0 & insitu == 1 ~ "in situ",
       TRUE ~ "Autre"
     ),
     categ_pmsi = if_else(categ_pmsi == "Priv\xe9", "PSPH/EBNL", categ_pmsi),
