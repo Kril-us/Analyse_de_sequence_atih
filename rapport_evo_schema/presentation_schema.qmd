@@ -19,7 +19,7 @@ format:
 
 ## Contexte Clinique et Transition 
 
-- **Fait :** Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (> 60 000 cas/an).
+- Le cancer du sein est la première cause de mortalité par cancer chez la femme en France (> 60 000 cas/an).
 - **Le standard historique :** Irradiation normo-fractionnée ($50\text{ Gy}$ en 25 fractions + surimpression *boost*, soit 6 à 7 semaines de traitement).
 - **La révolution biologique :** Les cellules mammaires tolèrent bien de fortes doses par fraction (faible ratio $\alpha/\beta$).
 - **Les essais clés :**
@@ -43,7 +43,7 @@ format:
 </div>
 <div>
 - **Type de données:**
-  - données PMSI en majorité d'hôpitaux public ou à but non lucratif
+  - données PMSI en majorité d'hôpitaux publics ou à but non lucratif
   - Peu ou pas d'hôpitaux privés pour la RT dans le PMSI mis à part les établissements à but non lucratifs
 </div>
 :::
@@ -80,7 +80,7 @@ format:
   - Net recul du normofractionnement (pics à 25 et 33 séances).
   - Triomphe de l'hypofractionnement modéré (pic à 15 séances).
   - Émergence progressive du schéma ultra-court (pic à 5 séances).
-*Remarque : baisse considérable de l'utilisation de boost, majoritaire en 2018*
+- *Remarque : baisse considérable de l'utilisation de boost, majoritaire en 2018*
 </div>
 :::
 
@@ -98,7 +98,7 @@ format:
 </div>
 
 <div>
-- **Effondrement du volume global :** Chute de plus de 42 % du nombre total de séances de radiothérapie délivrées en France.
+- **Effondrement du volume global :** Chute de plus de 40 % du nombre total de séances de radiothérapie délivrées en France.
 - **Explication :** Stabilité du nombre de patientes mais division du nombre de séances par patiente.
 - **Remplacement :** L'hypofractionnement modéré devient majoritaire dès 2020, talonné par l'essor rapide de l'ultra-court à partir de 2022.
 </div>
@@ -106,12 +106,21 @@ format:
 
 ---
 
+## Stats descriptives générales {.scrollable}
+
+```{r}
+#| echo: false
+library(gt)
+
+readRDS("tableau/desc_general.rds")
+```
+
 ## Rôle du Statut et de la Volumétrie des Établissements
 
 
 ::: {layout="[ 1.5 , 1 ]"}
 <div>
-![](graph/desc/part_rt_taille_etab.png){width="700"}
+![](graph/desc/part_rt_taille_etab.png){width="900"}
 </div>
 
 <div>
@@ -119,8 +128,6 @@ format:
 </div>
 :::
 
-## Stats descriptives des volumétries
-<!--  -->
 
 
 
@@ -145,12 +152,12 @@ format:
 
 ::: {layout="[ 1.7, 1 ]"}
 <div>
-![](graph/desc/area_tech_rt_etab.png){width="120%"}
+![](graph/desc/area_tech_rt_etab.png){width="700"}
 </div>
 
 <div>
-- Encore un rôle moteur des CLCC 
-- Privé et établissement à but non lucratifs trop peu nombreux pour en déduire qu'ils suivent très bien les recommandations
+- Encore un **rôle moteur** des CLCC 
+- Privés et établissements à but non lucratifs trop peu nombreux pour en déduire qu'ils suivent bien les recommandations
 </div>
 :::
 
@@ -163,7 +170,7 @@ format:
 </div>
 
 <div>
-- Les techniques spéciales sont codé avec le schéma ultra 44% du temps au 1ere semestre 2025
+- Les techniques spéciales sont codées avec le schéma ultra 44% du temps au 1er semestre 2025
 </div>
 :::
 
@@ -205,7 +212,7 @@ format:
 
 <div>
 - Le public semble bien prendre en charge environ 50% des RT adjuvantes du sein
-- Des régions délaissées (ex : Acquitaine)
+- Des régions délaissées (ex : Aquitaine)
 </div>
 :::
 
@@ -254,7 +261,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
 
-## Répartition des cluster par nombre de RT - 2018-S1, séance
+## Répartition des clusters par nombre de RT - 2018-S1, séance
 
 ![Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="500"}
 
@@ -274,7 +281,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="1080"}
 
-## Répartition des cluster par nombre de RT - 2025-S1, séance
+## Répartition des clusters par nombre de RT - 2025-S1, séance
 
 ![Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
 
@@ -306,7 +313,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="1280"}
 
-## Répartition des cluster par nombre de RT - 2018-S1, journalier
+## Répartition des clusters par nombre de RT - 2018-S1, journalier
 
 ![Jour HAM 2018-S1](graph/seq/jour/ham_18_rt_count.png){width="400"}
 
@@ -314,7 +321,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Jour HAM 2025-S1](graph/seq/jour/ham_25_seqd.png){width="1080"}
 
-## Répartition des cluster par nombre de RT - 2025-S1, journalier
+## Répartition des clusters par nombre de RT - 2025-S1, journalier
 
 ![Jour HAM 2025-S1](graph/seq/jour/ham_25_rt_count.png){width="400"}
 
@@ -323,7 +330,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Jour HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="1280"}
 
-## Répartition des cluster par nombre de RT - 2018-S1, hebdomadaire
+## Répartition des clusters par nombre de RT - 2018-S1, hebdomadaire
 
 ![Jour HAM 2018-S1](graph/seq/week/ham_18_rt_count.png){width="400"}
 
@@ -331,14 +338,14 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 ![Jour HAM 2025-S1](graph/seq/week/ham_25_seqd.png){width="1080"}
 
-## Répartition des cluster par nombre de RT - 2025-S1, hebdomadaire
+## Répartition des clusters par nombre de RT - 2025-S1, hebdomadaire
 
 ![Jour HAM 2025-S1](graph/seq/week/ham_25_rt_count.png){width="400"}
 
 ## Chimio pendant la RT : contre recommandation
 ::: {layout="[ 1.7, 1 ]"}
 <div>
-![]("/graph/desc/chimio_in_rt_bar.png")
+![](graph/desc/chimio_in_rt_bar.png)
 </div>
 
 <div>
@@ -376,7 +383,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 ## Variables
 ### On cherche à prédire si une patiente va suivre un traitement dr RT court (<25 séances)
 
-- 7 variables gardées faisant au total __ objets : 
+- 7 variables gardées faisant : 
   - **Technique de RT**  : RT 3D - IMRT/RCMI - Techniques spéciales - Autre
   - **Catégorie d'établissement** : CLCC - PSPH/EBNL -
   - **age** : jeune $\leq$ 50 , mi-agée entre 50 et 70 ans, âgée $\ge$ 70 ans
@@ -409,8 +416,7 @@ readRDS("tableau/reg_hierarchique.rds") |>
 </div>
 
 <div>
-- **Diffusion lente pour un CLCC** 
-- **Recul des boosts ** 
+- **Facteurs non significatifs :** le privé ou à but non lucratif (trop peu de monde), temps de trajet, curage (trop fréquent)
 </div>
 :::
 

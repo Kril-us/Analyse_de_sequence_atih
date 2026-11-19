@@ -61,6 +61,15 @@ cc <- Hippo %>%
       tumorectomie == 0 & mastectomie == 1 ~ "Mastectomie",
       tumorectomie == 1 & mastectomie == 0 ~ "Tumorectomie",
       tumorectomie == 0 & mastectomie == 0 ~ "Aucune"
+    ),
+    type_chirurgie = factor(
+      type_chirurgie, levels = c(
+        "Tumorectomie","Mastectomie", "Les deux", "Aucune"
+      )
+    ),
+    curage = case_when(
+      curage == 0 ~ "Absence",
+      curage == 1 ~ "curage"
     )
   ) |>
   filter(

@@ -34,7 +34,7 @@ ggsave("rapport_evo_schema/graph/seq/seance/18_rt_count.png", plot = session_tra
 
 
 #### 2025 ----
-session_trans_2025 <- Hippo_2025 |> filter( semestre_incidence == "2025-S1" & NB_RT_Ksein <40) %>% 
+session_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2" & NB_RT_Ksein <40) %>% 
     prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
         run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 7, seq_distance ="OMstran", otto = 0.5)
@@ -155,7 +155,7 @@ ggsave("rapport_evo_schema/graph/seq/jour/ham_18_rt_count.png", plot = jour_ham_
 
 
 jour_ham_2025 <- Hippo_2025 |> 
-  filter(semestre_incidence == "2025-S1" & NB_RT_Ksein < 40) |> 
+  filter(mois_incidence == "2025-2" & NB_RT_Ksein < 40) |> 
   prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "day", max_time = 400, state_absence = "repos") |> 
   run_sequence_analysis(
@@ -307,7 +307,7 @@ ggsave("rapport_evo_schema/graph/seq/week/ham_25_rt_count.png", plot = week_ham_
 
 ### CHI2----
 week_CHI2_2025 <- Hippo_2025 |> 
-  filter(semestre_incidence == "2025-S1" & NB_RT_Ksein < 40) |>
+  filter(mois_incidence == "2018-2" & NB_RT_Ksein < 40) |>
   prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "week", max_time = 700, state_absence = 'repos') |> 
   run_sequence_analysis(cost_method = "CONSTANT", nb_cluster = 10, seq_distance ="CHI2", missing = T, step = 5)

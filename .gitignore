@@ -6,3 +6,4 @@
 *typst/
 /.quarto/
 /*/*/libs
+/*/*/*/revealjs

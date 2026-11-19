@@ -1007,7 +1007,7 @@ cc <- Hippo %>%
 # finessGeoDP 880007059
 # finessGeoDP 400780193
 type_rt_fr <- Hippo %>%
-  filter(finessGeoDP == "130001647") %>%
+  # filter(finessGeoDP == "130001647") %>%
   group_by(semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
   summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop") %>%
   mutate(
@@ -1056,7 +1056,7 @@ part_rt_fr <- type_rt_fr %>%
   coord_cartesian(clip = "off") +
   labs(
     title = "Evolution du type de fraction utilisé en radiothérapie dans le cancer du sein",
-    subtitle = "INSTITUT PAOLI CALMETTES",
+    subtitle = "France",
     x = "Semestre",
     y = "Pourcentage de patientes",
     fill = "Type de fraction"
@@ -1071,7 +1071,7 @@ part_rt_fr <- type_rt_fr %>%
 
 
 ggsave(
-  "rapport_evo_schema/graph/desc/evo_type_rt_PAOLI.png",
+  "rapport_evo_schema/graph/desc/evo_type_rt_fr.png",
   plot = part_rt_fr,
   width = 8,
   height = 6,
@@ -1534,3 +1534,126 @@ print(patientes_etab_differents)
 ## Curage ----
 
 Hippo |> filter(annee_incidence == 2018) |> count(curage)
+
+
+
+## Tableau descriptif général ----
+
+
+# 1. Préparation des variables pour le tableau descriptif
+Hippo_tab <- Hippo %>%
+  mutate(
+  # Création des groupes de séances
+    GROUPE_NB_RTsein_ = cut(
+      NB_RT_Ksein,
+      breaks = c(0,4,5, 13, 24, 34, 100),
+      include.lowest = TRUE, # Pour inclure le chiffre 1 dans le premier groupe
+      labels = c(
+        "exceptions (<5,6-13,>34)",
+        "ultra (5)",
+        "exceptions (<5,6-13,>34)",
+        "hypo modéré (14-24)",
+        "normo (25-34)",
+        "exceptions (<5,6-13,>34)"
+      )),
+    # Réordonner les groupes de séances pour mettre "exceptions" à la fin (comme "Other")
+    schema_RT = factor(
+      GROUPE_NB_RTsein_,
+      levels = c(
+        "ultra (5)",
+        "hypo modéré (14-24)",
+        "normo (25-34)",
+        "exceptions (<5,6-13,>34)"
+      )
+    ),
+    # Classes d'âge cliniques
+    age_cat = cut(
+      age,
+      breaks = c(0, 49, 74, Inf),
+      labels = c("< 50 ans", "50–74 ans", "≥ 75 ans")
+    ),
+    # Variable combinée pour la chirurgie
+    chirurgie = case_when(
+      tumorectomie == 1 & mastectomie == 0 ~ "Tumorectomie",
+      mastectomie == 1 & tumorectomie == 0 ~ "Mastectomie",
+      tumorectomie == 1 & mastectomie == 1 ~ "Tumorectomie + Mastectomie",
+      TRUE ~ "Aucune / Non renseignée"
+    ),
+    curage_cat = if_else(curage == 1, "Oui", "Non"),
+    annee_cat = factor(annee_incidence)
+  )
+
+# 2. Thème compact (idéal pour Quarto PDF / HTML / Revealjs)
+theme_gtsummary_compact()
+
+# 3. Construction du tableau
+tab1 <- Hippo_tab %>%
+  select(
+    schema_RT,
+    annee_cat,
+    age_cat,
+    type_cancer,
+    chirurgie,
+    curage_cat,
+    tech_RT,
+    categ_pmsi,
+    taille_centre,
+    tps_min
+  ) %>%
+  tbl_summary(
+    by = schema_RT,
+    statistic = list(
+      all_categorical() ~ "{n} ({p})",
+      all_continuous() ~ "{median} ({p25}–{p75})"
+    ),
+    digits = list(
+      all_categorical() ~ c(0, 1),
+      all_continuous() ~ 1
+    ),
+    missing = "ifany",
+    missing_text = "Manquant",
+    label = list(
+      annee_cat     ~ "Année d'incidence",
+      age_cat       ~ "Âge au diagnostic",
+      type_cancer   ~ "Type de cancer",
+      chirurgie     ~ "Chirurgie mammaire",
+      curage_cat    ~ "Curage ganglionnaire",
+      tech_RT       ~ "Technique de radiothérapie",
+      categ_pmsi    ~ "Statut de l'établissement",
+      taille_centre ~ "Volume d'activité du centre",
+      tps_min       ~ "Temps de trajet (min), médiane (IQR)"
+    )
+  ) %>%
+  # Ajouter la colonne Total en premier (comme sur l'image)
+  add_overall(last = FALSE, col_label = "**Total**  \nN = {N}") %>%
+  # Mettre les noms de variables en italique (comme sur l'image)
+  italicize_labels() %>%
+  # Nettoyer l'en-tête de la première colonne
+  modify_header(label = "") %>%
+  modify_footnote(all_stat_cols() ~ "n (%) ou Médiane (IQR)")
+
+# 4. Mise en forme publication via {gt}
+tab1_gt <- tab1 %>%
+  as_gt() %>%
+  tab_header(
+    title = md("**Tableau 1.** Caractéristiques de la population selon le schéma de radiothérapie (2018–2025)")
+  ) %>%
+  opt_align_table_header(align = "left") %>%
+  tab_options(
+    table.font.size = px(12),
+    heading.title.font.size = px(13),
+    table.border.top.color = "black",
+    table.border.top.width = px(1.5),
+    table.border.bottom.color = "black",
+    table.border.bottom.width = px(1.5),
+    column_labels.border.bottom.color = "black",
+    column_labels.border.bottom.width = px(1),
+    table_body.hlines.style = "none", # Supprime les lignes horizontales internes
+    data_row.padding = px(2)          # Espacement serré
+  )
+
+# Affichage dans Quarto
+tab1_gt
+
+saveRDS(tab1_gt, file = "rapport_evo_schema/tableau/desc_general.rds")
+
