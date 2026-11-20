@@ -162,8 +162,6 @@ Hippo <- Hippo %>%
   ungroup() %>%
   mutate(
     taille_centre = case_when(
-      vol_semestre_centre < 50 ~ "Très petit centre (< 50)",
-      vol_semestre_centre >= 50 &
         vol_semestre_centre < 150 ~ "Petit centre (50 - 150)",
       vol_semestre_centre >= 150 &
         vol_semestre_centre < 240 ~ "Centre moyen (150 - 240)",
@@ -173,7 +171,6 @@ Hippo <- Hippo %>%
     taille_centre = factor(
       taille_centre,
       levels = c(
-        "Très petit centre (< 50)",
         "Petit centre (50 - 150)",
         "Centre moyen (150 - 240)",
         "Gros centre (>= 240)"

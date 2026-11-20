@@ -367,7 +367,7 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 :::
 
 
-
+# Régression avec un modèle hiérarchique 
 
 ## Démêler le profil de la patiente de « l'effet centre »
 ### Pourquoi utiliser un modèle hiérarchique pour analyser le recours au schéma court ?
@@ -416,7 +416,7 @@ readRDS("tableau/reg_hierarchique.rds") |>
 </div>
 
 <div>
-- **Facteurs non significatifs :** le privé ou à but non lucratif (trop peu de monde), temps de trajet, curage (trop fréquent)
+- **Facteurs significatifs :** technique de RT - CLCC - long trajet - type de cancer - type de chirurgie - classe d'âge
 </div>
 :::
 
