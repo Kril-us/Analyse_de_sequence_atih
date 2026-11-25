@@ -16,7 +16,8 @@ cc <- Hippo %>%
     tps_min,
     curage,
     mastectomie,
-    tumorectomie
+    tumorectomie,
+    top_chimio_neo_adjuvante
   )) |>
   mutate(
     macro_region = case_when(
@@ -47,9 +48,9 @@ cc <- Hippo %>%
       tech_RT
     ),
     age = case_when(
-      age <= 50 ~ "jeune",
-      age > 50 & age < 70 ~ "mi-agée",
-      age > 69 ~ "agée"
+      age <= 50 ~ "<51",
+      age > 50 & age < 70 ~ "50 - 70",
+      age > 69 ~ "> 69"
     ),
     tps_min = case_when(
       tps_min < 20 ~ "court",
@@ -70,6 +71,10 @@ cc <- Hippo %>%
     curage = case_when(
       curage == 0 ~ "Absence",
       curage == 1 ~ "curage"
+    ),
+    top_chimio_neo_adjuvante = case_when(
+      top_chimio_neo_adjuvante == 1 ~ "oui",
+      top_chimio_neo_adjuvante == 0 ~ "non"
     )
   ) |>
   filter(
@@ -100,9 +105,10 @@ modele_complet <- glmer(
     categ_pmsi +
     age +
     tps_min +
-    type_cancer +
+    # type_cancer +
     curage +
     type_chirurgie +
+    top_chimio_neo_adjuvante +
     # indice d'accès au soin
     (1 | finessGeoDP),
   data = cc,
