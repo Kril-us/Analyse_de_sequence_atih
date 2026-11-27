@@ -36,6 +36,7 @@ Finess <- read.csv2("Data/finess.csv",
     categ_detail_geo = V19
   )
 
+write_csv(Finess, "R_files/finess.csv")
 
 SAE_finess = SAE |> 
   merge(Finess,
