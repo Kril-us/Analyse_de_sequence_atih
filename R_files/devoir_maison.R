@@ -278,3 +278,64 @@ Hippo_2018 <- read.csv("Data/adju_2018.csv", sep = ";") |>
 
 Hippo_2025 <- read.csv("Data/adju_2025.csv", sep = ";") |>
   data_management()
+
+
+
+#########################################
+################ délai ##################
+#########################################
+
+
+# Étape A : Identifier, pour chaque patient, la PREMIÈRE radiothérapie
+premiere_rt <- Hippo_2018 %>%
+  filter(dp == "Z5101") %>%
+  group_by(anonyme) %>%
+  summarise(
+    date_rt_1 = min(date_entree, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Étape B : Dernière chirurgie AVANT (ou le jour de) la première RT
+derniere_chir <- Hippo_2018 %>%
+  filter(chirurgie>0) %>%
+  inner_join(premiere_rt, by = "anonyme") %>%
+  filter(date_entree <= date_rt_1) %>%
+  group_by(anonyme, date_rt_1) %>%
+  summarise(
+    date_chir_last = max(date_entree, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Étape C : Chimiothérapie (dp == "Z511") située ENTRE la dernière chirurgie et la 1re RT
+# Remarque : selon votre question clinique, on prend ici la DERNIÈRE séance de chimio
+# avant la 1re RT (fin de séquence chimio -> RT). Si vous voulez la PREMIÈRE chimio
+# post-chirurgie, remplacez max() par min().
+chimio_intermediaire <- Hippo_2018 %>%
+  filter(dp == "Z511") %>%
+  inner_join(derniere_chir, by = "anonyme") %>%
+  filter(date_entree >= date_chir_last, date_entree <= date_rt_1) %>%
+  group_by(anonyme) %>%
+  summarise(
+    a_chimio_entre_chir_rt = TRUE,
+    date_chimio_ref = max(date_entree, na.rm = TRUE),
+    nb_seances_chimio_inter = n(),
+    .groups = "drop"
+  )
+
+# Étape D : Table finale au niveau patient avec les délais en jours
+resultats_delais <- premiere_rt %>%
+  left_join(derniere_chir %>% select(anonyme, date_chir_last), by = "anonyme") %>%
+  left_join(chimio_intermediaire, by = "anonyme") %>%
+  mutate(
+    a_chimio_entre_chir_rt = coalesce(a_chimio_entre_chir_rt, FALSE),
+    
+    # 1. Délai dernière chirurgie -> première radiothérapie (en jours)
+    delai_chir_rt_jours = as.numeric(difftime(date_rt_1, date_chir_last, units = "days")),
+    
+    # 2. Délai chimiothérapie (Z511) -> première radiothérapie UNIQUEMENT s'il y a chimio entre les deux
+    delai_chimio_rt_jours = if_else(
+      a_chimio_entre_chir_rt,
+      as.numeric(difftime(date_rt_1, date_chimio_ref, units = "days")),
+      NA_real_
+    )
+  )
