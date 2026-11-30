@@ -5,34 +5,6 @@
 # A14 -> compte le nb de traitment de RT externe
 # A15 ou B15 compte le nb de séance de rt interne
 
-SAE_2024 <- read.csv("Data/CANCERO_2024.csv", sep = ";") |>
-  select(
-    AN,
-    CANCERO_A4,
-    CANCERO_A2,
-    CANCERO_A14,
-    CANCERO_A15,
-    CANCERO_A12,
-    CANCERO_D19,
-    CANCERO_E19,
-    FI,
-    FI_EJ
-  ) |>
-  filter(CANCERO_A2 == 1 & CANCERO_A14 > 0) |>
-  rename(
-    annee = AN,
-    nb_rtpeute = CANCERO_D19,
-    nb_rtpeute_liberal = CANCERO_E19,
-    nb_accelerateur = CANCERO_A12,
-    nb_seance_rt = CANCERO_A15,
-    nb_traitement_rt = CANCERO_A14,
-    nb_sejour_cancer = CANCERO_A4,
-    Etab_RT = CANCERO_A2
-  ) |>
-  mutate(
-    nb_rtpeute = replace_na(nb_rtpeute, 0),
-    nb_rtpeute_liberal = replace_na(nb_rtpeute_liberal, 0)
-  )
 
 
 extraction_SAE = function(
@@ -161,7 +133,7 @@ part_public_long <- part_public |>
   )
 
 # 2. Création du graphique
-ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
+SAE_part_publique = ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
   geom_line(linewidth = 1) +
   geom_point(size = 1.5) + # Optionnel : ajoute des points sur les années pour plus de lisibilité
   facet_wrap(~ region_ancienne) +
@@ -176,6 +148,7 @@ ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
   ) +
   labs(
     title = "Évolution de la part du secteur public par région",
+    subtitle = "Le nombre de radiothérapeute est en équivalent temps plein dans le publique",
     x = "Année",
     y = "Part du public",
     color = "Indicateur"
@@ -187,128 +160,10 @@ ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
   )
 
 
-SAE_part_public <- ggplot(part_public, aes(x = annee)) +
-  geom_line(aes(y = total_rt, group = 1), color = "#005b96", linewidth = 0.8) +
-  geom_point(aes(y = total_rt, group = 1), color = "#005b96", size = 1) +
 
-  # Série 2 : Patientes (multipliées par le coeff pour correspondre à l'échelle de gauche)
-  geom_line(
-    aes(y = incidente * coeff, group = 1),
-    color = "#d95f02",
-    linewidth = 0.8,
-    linetype = "dashed"
-  ) +
-  geom_point(
-    aes(y = incidente * coeff, group = 1),
-    color = "#d95f02",
-    size = 1
-  ) +
-
-  facet_wrap(~region_titre, scales = "free_y") +
-  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
-
-  scale_y_continuous(
-    name = "Patientes avec de la RT adjuvante",
-    labels = label_number(big.mark = " "),
-    sec.axis = sec_axis(
-      transform = ~ . / coeff,
-      name = "Patiente avec une chirurgie d'exérèse du sein",
-      labels = label_number(big.mark = " ")
-    )
-  ) +
-  labs(
-    title = "Offre de radiothérapie dans les établissements publics ou d'intérêt collectif après une chirurgie d'exérèse",
-    subtitle = paste0("Fait avec les anciennes régions, \n les proportions sont celle du dernier semestre et à comprendre de manière comparative par rapport aux autres régions. \n Une part nationale de ",round(coeff*100,0),"%"),
-    x = "Semestre"
-  ) +
-  theme_minimal(base_size = 11) +
-  theme(
-    strip.text = element_text(face = "bold"),
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    # Coloration coordonnée des axes pour faciliter la lecture visuelle
-    axis.title.y.left = element_text(color = "#005b96", face = "bold"),
-    axis.text.y.left = element_text(color = "#005b96"),
-    axis.title.y.right = element_text(color = "#d95f02", face = "bold"),
-    axis.text.y.right = element_text(color = "#d95f02")
-  )
-
-
-# patientes RT adjuvante vs patientes avec une chirurgie
-moyenne_chir <- Hippo %>%
-  group_by(region_ancienne, semestre_incidence) %>%
-  summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop")
-
-chir_incidence_reg_join <- moyenne_chir %>%
-  left_join(
-    chir_incidence_reg,
-    by = c(
-      "region_ancienne" = "region_ancienne",
-      "semestre_incidence" = "semestre_incidence"
-    )
-  ) |>
-  mutate(
-    coeff_reg = round(100 * sum(max(total_rt), na.rm = TRUE) / sum(max(incidente), na.rm = TRUE), 0),
-    region_titre = paste0(region_ancienne, " (", coeff_reg, "%)"),
-    .by = region_ancienne
-  )
-
-
-# Ratio d'échelle pour normaliser l'amplitude des deux séries
-coeff <- max(chir_incidence_reg_join$total_rt, na.rm = TRUE) /
-  max(chir_incidence_reg_join$incidente, na.rm = TRUE)
-
-
-
-
-
-
-adju_vs_chir <- ggplot(chir_incidence_reg_join, aes(x = semestre_incidence)) +
-  geom_line(aes(y = total_rt, group = 1), color = "#005b96", linewidth = 0.8) +
-  geom_point(aes(y = total_rt, group = 1), color = "#005b96", size = 1) +
-
-  # Série 2 : Patientes (multipliées par le coeff pour correspondre à l'échelle de gauche)
-  geom_line(
-    aes(y = incidente * coeff, group = 1),
-    color = "#d95f02",
-    linewidth = 0.8,
-    linetype = "dashed"
-  ) +
-  geom_point(
-    aes(y = incidente * coeff, group = 1),
-    color = "#d95f02",
-    size = 1
-  ) +
-
-  facet_wrap(~region_titre, scales = "free_y") +
-  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
-
-  scale_y_continuous(
-    name = "Patientes avec de la RT adjuvante",
-    labels = label_number(big.mark = " "),
-    sec.axis = sec_axis(
-      transform = ~ . / coeff,
-      name = "Patiente avec une chirurgie d'exérèse du sein",
-      labels = label_number(big.mark = " ")
-    )
-  ) +
-  labs(
-    title = "Offre de radiothérapie dans les établissements publics ou d'intérêt collectif après une chirurgie d'exérèse",
-    subtitle = paste0("Fait avec les anciennes régions, \n les proportions sont celle du dernier semestre et à comprendre de manière comparative par rapport aux autres régions. \n Une part nationale de ",round(coeff*100,0),"%"),
-    x = "Semestre"
-  ) +
-  theme_minimal(base_size = 11) +
-  theme(
-    strip.text = element_text(face = "bold"),
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    # Coloration coordonnée des axes pour faciliter la lecture visuelle
-    axis.title.y.left = element_text(color = "#005b96", face = "bold"),
-    axis.text.y.left = element_text(color = "#005b96"),
-    axis.title.y.right = element_text(color = "#d95f02", face = "bold"),
-    axis.text.y.right = element_text(color = "#d95f02")
-  )
 ggsave(
-  "rapport_evo_schema/graph/desc/adju_vs_chir.png",
-  plot = adju_vs_chir,
+  "rapport_evo_schema/graph/desc/SAE_part_publique.png",
+  plot = SAE_part_publique,
   width = 12,
   height = 10,
   dpi = 300
