@@ -212,8 +212,37 @@ En cohérence avec les resultats :
 - Pour la granularité **semaine (HAM)** : $k = 9$ clusters en 2018-S1 et $k = 9$ (ou 11) clusters en 2025-S1.
 
 ## Modélisation statistique
+### Modélisation statistique : Approche hiérarchique
 
-- Variables explicatives : statut de l'établissement (CLCC, ESPIC, Autre/Public/Privé), taille du centre (très petit, petit, moyen, gros centre), région et caractéristiques cliniques opératoires.
+#### Justification du choix du modèle
+
+L'objectif de cette modélisation est d'identifier les facteurs prédictifs du recours à un schéma de radiothérapie (RT) court (défini par un nombre de séances $< 25$) chez les patientes atteintes d'un cancer du sein correspondant à un schéma ultra hypofractionné, hypofractionné avec ou sans boost. 
+
+Les données de cette étude présentent une structure naturellement emboîtée (ou multiniveaux) : les patientes (niveau 1) sont traitées au sein de différents centres de radiothérapie (niveau 2). Une régression logistique classique supposerait à tort que les décisions thérapeutiques prises pour deux patientes d'un même centre sont indépendantes. Or, les pratiques médicales, les protocoles internes et la culture d'équipe créent une corrélation intra-centre. 
+
+Pour corriger ce biais de pseudo-réplication et séparer l'influence du profil clinique des patientes (*case-mix*) de l'hétérogénéité des pratiques entre les établissements (*effet centre*), nous avons opté pour un modèle logistique mixte à effets aléatoires (modèle hiérarchique).
+
+#### Formulation mathématique
+
+Soit $Y_{ij}$ la variable aléatoire binaire représentant la décision thérapeutique pour la patiente $i$ prise en charge dans le centre $j$. Nous supposons que $Y_{ij}$ suit une loi de Bernoulli :
+$$Y_{ij} \sim \mathcal{B}(p_{ij})$$
+
+La probabilité de recevoir un schéma court, $p_{ij} = P(Y_{ij} = 1)$, est modélisée par une fonction de lien logit selon l'équation suivante :
+
+$$\text{logit}(p_{ij}) = \ln\left(\frac{p_{ij}}{1 - p_{ij}}\right) = \beta_0 + \boldsymbol{\beta}_{X}^T \mathbf{X}_{ij} + \boldsymbol{\beta}_{Z}^T \mathbf{Z}_{j} + u_j$$
+
+Avec la condition sur l'ordonnée à l'origine aléatoire (*random intercept*) :
+$$u_j \sim \mathcal{N}(0, \sigma_u^2)$$
+
+#### Description des variables et paramètres
+
+*   **$\beta_0$** : L'ordonnée à l'origine (Intercept), représentant le log-odds de base pour le schéma court.
+*   **$\mathbf{X}_{ij}$ (Variables de Niveau 1 - Patiente) :** Vecteur des caractéristiques individuelles et cliniques ajustées dans le modèle. Il comprend l'âge (`age`), le type de cancer (`type_cancer`), le type de chirurgie mammaire (`type_chirurgie`), la réalisation d'un curage ganglionnaire (`curage`), la technique de radiothérapie employée (`tech_RT`), ainsi qu'un indicateur d'accès aux soins via le temps de trajet estimé entre le domicile et le centre (`tps_min`). Les coefficients associés ($\boldsymbol{\beta}_{X}$) mesurent l'effet propre de la patiente, toutes choses égales par ailleurs.
+*   **$\mathbf{Z}_{j}$ (Variable de Niveau 2 - Établissement) :** Vecteur des caractéristiques fixes du centre. Dans notre étude, il s'agit du statut juridique de l'établissement (`categ_pmsi` : CHU, CLCC, Privé, etc.). Cette variable est constante pour toutes les patientes $i$ d'un même centre $j$. Son coefficient ($\boldsymbol{\beta}_{Z}$) permet d'évaluer l'impact structurel du type d'établissement sur la décision thérapeutique.
+*   **$u_j$ (Effet aléatoire du centre) :** Il s'agit d'une variable aléatoire non observée (BLUP) spécifique au centre $j$ (identifié par son `finessGeoDP`). Elle capture la déviation de la pratique de ce centre par rapport à la moyenne des centres de même statut, une fois ajusté sur les caractéristiques des patientes. 
+*   **$\sigma_u^2$ (Variance inter-centres) :** Ce paramètre quantifie l'ampleur de « l'effet centre ». Il permet de calculer le coefficient de corrélation intra-classe (ICC), qui traduit la proportion de la variance totale du recours au schéma court attribuable aux seules habitudes de l'établissement.
+
+
 
 ------------------------------------------------------------------------
 
@@ -221,7 +250,26 @@ En cohérence avec les resultats :
 
 # Résultats
 
+## Table descriptive générale
+
+```{r}
+#| echo: false
+library(gt)
+
+readRDS("tableau/desc_general_par_an.rds")
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| echo: false
+library(gt)
+
+readRDS("tableau/desc_general.rds")
+```
+
 ## Inclusion et caractéristiques de la cohorte
+
 
 La sélection de la cohorte trace l'application séquentielle des filtres d'inclusion et d'exclusion à partir de la base nationale PMSI ATIH. Entre le 1er janvier 2018 et le 30 juin 2025, un total de 580 845 patientes présentant une néoplasie mammaire maligne ou *in situ* a été répertorié au niveau national, représentant 9,3 millions de séjours hospitaliers et une incidence[^incidence] moyenne brute d'environ 77 000 patientes par an.
 
@@ -336,7 +384,7 @@ Conjointement à la bascule des fractionnements, l'analyse des techniques de dé
 
 ![Analyse des techniques par région (2018 - juin 2025)](graph/desc/area_tech_rt_region.png)
 
-### Inégalités territoriales d'accès et couverture de l'offre hospitalière
+### Inégalités territoriales d'accès et couverture de l'offre hospitalière publique 
 
 L'interprétation des dynamiques territoriales de radiothérapie ne peut être dissociée des inégalités structurelles d'accès aux soins déjà documentées et connues à l'échelle nationale (accessibilité géographique, temps d'accès aux soin). Afin d'observer la charge des établissements publics et d'intérêt collectif au regard du besoin chirurgical réel de chaque région, on confronte le volume de radiothérapies adjuvantes délivrées (axe gauche, bleu continu) au volume de chirurgies carcinologiques d'exérèse mammaire réalisées (axe droit, orange discontinu), qui met en évidence les différences d'accès au soins en établissement public ou en ESPIC :
 
@@ -349,6 +397,9 @@ L'interprétation des dynamiques territoriales de radiothérapie ne peut être d
 - Particularités et dynamique des Pays de la Loire : Enfin, dans les territoires insulaires (Corse) ou ultramarins (DROM-COM), les faibles volumes absolus (entre 30 et 130 patientes par semestre) rendent les séries sensibles aux moindres variations d'origine locale, ce qui montre la vulnérabilité de l'accès aux soins en périphérie.
 
 ![Comparaison entre les chirurgies d'exérèse et les patientes avec une RT adjuvante pour un cancer du sein](graph/desc/adju_vs_chir.png)
+
+
+![Données SAE](graph/desc/SAE_part_publique.png)
 
 {{< pagebreak >}}
 
@@ -499,6 +550,25 @@ La comparaison directe des graphiques met en lumière une tendance étudié par 
 Cette différence confirme l'intérêt de combiner les deux approches : 
 - **L'analyse événementielle (OMstran par séance)** pour quantifier la transition des schémas de radiothérapie et l'abandon du normofractionné pour l'hypofractionné et l'ultra-court. 
 - **L'analyse calendaire (HAM par jour ou semaine)** permet d'examiner les délais de prise en charge, montrant qu'en 2025, la transition des pratiques de radiothérapie s'accompagne d'un raccourcissement global du temps de traitement hospitalier.
+
+{{< pagebreak >}}
+
+## Résultat de la modélisation hiérarchique
+
+```{r}
+#| echo: false
+library(gtsummary)
+library(gt)
+
+readRDS("tableau/reg_hierarchique.rds") |>
+  as_gt() |>
+  tab_options(
+    # table.font.size = px(14),       # Police adaptée à une slide
+    # data_row.padding = px(2),       # Réduit l'espace vertical entre les lignes
+    # table.width = pct(95),          # Occupe toute la largeur proprement
+    table.background.color = "transparent" # S'intègre au fond de ton thème
+  )
+```
 
 
 ------------------------------------------------------------------------
