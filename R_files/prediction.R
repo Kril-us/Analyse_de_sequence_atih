@@ -17,7 +17,8 @@ cc <- Hippo %>%
     curage,
     mastectomie,
     tumorectomie,
-    top_chimio_neo_adjuvante
+    top_chimio_neo_adjuvante,
+    distance
   )) |>
   mutate(
     macro_region = case_when(
@@ -53,9 +54,18 @@ cc <- Hippo %>%
       age > 69 ~ "> 69"
     ),
     tps_min = case_when(
-      tps_min < 20 ~ "court",
-      tps_min >= 20 & tps_min < 40 ~ "moyen",
-      tps_min >= 40 ~ "long"
+      tps_min < 20 ~ "court(<20)",
+      tps_min >= 20 & tps_min < 40 ~ "moyen(20-40)",
+      tps_min >= 40 ~ "long(>40)"
+    ),
+    tps_min_2 = case_when(
+      tps_min_2 < 20 ~ "<40 minutes",
+      tps_min_2 >= 40 ~ ">40 minutes"
+    ),
+    distance = case_when(
+      distance < 20 ~ "<8km",
+      distance >= 20 & distance < 40 ~ "moyen(20-40)",
+      distance >= 40 ~ "long(>40)"
     ),
     type_chirurgie = case_when(
       tumorectomie == 1 & mastectomie == 1 ~ "Les deux",
@@ -105,8 +115,8 @@ modele_complet <- glmer(
     categ_pmsi +
     age +
     tps_min +
-    # type_cancer +
-    curage +
+    type_cancer +
+    # curage + -> trop de curage pour qu'il y ait 
     type_chirurgie +
     top_chimio_neo_adjuvante +
     # indice d'accès au soin
@@ -140,8 +150,8 @@ tableau <- tbl_regression(
     age ~ "Classe d'âge",
     tps_min ~ "Temps de trajet",
     type_cancer ~ "Type de cancer",
-    curage ~ "Curage ganglionnaire",
-    type_chirurgie ~ "Chirurgie"
+    type_chirurgie ~ "Chirurgie",
+    top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante"
   )
 ) |>
   bold_p(t = 0.05) |>          # Met en gras les p-values significatives

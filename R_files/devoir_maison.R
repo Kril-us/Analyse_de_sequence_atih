@@ -26,9 +26,12 @@
 #     .by = anonyme
 #   )  %>%
 #   # On associe à chaque Hôpital et chaque patiente à sa région
-#   mutate(
-#     semestre_incidence = factor(paste0(year(date_incidence), "-S", semester(date_incidence)), ordered = TRUE)
-#   ) %>%  mutate(
+#     mutate(
+  #   semestre_incidence = factor(
+  #     paste0(year(date_incidence), "-S", semester(date_incidence)),
+  #     levels = ordre_semestre
+  #   )
+  # ) %>%  mutate(
 #     dep =  substr(finessGeoDP, 1, 2),
 #     dep_patiente =  substr(codeGeo, 1, 2),
 #     region_patiente = ref_table$ind[match(dep_patiente,ref_table$values)],
@@ -56,11 +59,7 @@
 #     .by = anonyme)
 
 # Extraction Hippo
-Hippo <- read.csv("Data/Hippo.csv", sep = ";")
-
-# Data set de stat desc
-
-Hippo <- Hippo %>%
+Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   filter_out(finess == "670020098" & annee_incidence < 2022) %>%
   filter_out(ghm2 %in% c("28Z10Z", "17K081", "17K082", "17K091", "17K092")) |>
   mutate(
@@ -70,7 +69,7 @@ Hippo <- Hippo %>%
   mutate(
     semestre_incidence = factor(
       paste0(year(date_incidence), "-S", semester(date_incidence)),
-      ordered = TRUE
+      levels = ordre_semestre
     )
   ) %>%
   mutate(
@@ -243,16 +242,16 @@ incidence_reg_semestre <- Hippo %>%
 # On essaie d'approximer l'incidence par la chirurgie
 
 proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
-  distinct(anonyme, .keep_all = TRUE) %>%
+  distinct(anonyme, .keep_all = TRUE) %>% 
   # On associe à chaque Hôpital et chaque patiente à sa région
   mutate(
     semestre_incidence = factor(
-      paste0(year(date_incidence), "-S", semester(date_incidence)),
-      ordered = TRUE
+      paste0(year(premiere_chirurgie), "-S", semester(premiere_chirurgie)),
+      levels = ordre_semestre
     ),
     date_entree = as.Date(date_entree, format = "%d/%m/%Y"),
     date_sortie = as.Date(date_entree, format = "%d/%m/%Y"),
-    date_incidence = as.Date(date_incidence, format = "%Y-%m-%d")
+    premiere_chirurgie = as.Date(premiere_chirurgie, format = "%Y-%m-%d")
   ) %>%
   mutate(
     dep = substr(finessGeoDP, 1, 2),

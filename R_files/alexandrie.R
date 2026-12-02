@@ -34,6 +34,8 @@ library(sjPlot)
 
 # Autres objets
 
+ordre_semestre = c("2018-S1", "2018-S2","2019-S1", "2019-S2","2020-S1", "2020-S2","2021-S1", "2021-S2","2022-S1", "2022-S2","2023-S1", "2023-S2","2024-S1", "2024-S2","2025-S1", "2025-S2","2026-S1", "2026-S2","2027-S1", "2027-S2")
+
 # palette de couleur pour les groupes de fractions
 couleurs_groupes_court <- c(
   "ultra (0-12)" = "#d62728",

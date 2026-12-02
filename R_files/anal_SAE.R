@@ -9,11 +9,14 @@
 
 extraction_SAE = function(
   file = "Data/CANCERO_2025r.csv", 
-  sep = ";"
+  sep = ";",
+  annee = 2022
   # select = c(CANCERO_A4,CANCERO_A2, CANCERO_A14,CANCERO_A15,CANCERO_A12,CANCERO_D19,CANCERO_E19,FI,FI_EJ),
   # rename = c(nb_sejour_cancer, Etab_RT, nb_traitement_rt,nb_seance_rt,nb_accelerateur,nb_rtpeute,nb_rtpeute_liberal),
   # filtre = 
   ){
+  
+  if(annee>2022){
   SAE = read.csv(file, sep = sep) |>
   select(
     AN,
@@ -42,23 +45,46 @@ extraction_SAE = function(
     nb_rtpeute = replace_na(nb_rtpeute, 0),
     nb_rtpeute_liberal = replace_na(nb_rtpeute_liberal, 0)
   )
+}
+  else{
+    SAE = read.csv(file, sep = sep) |>
+  select(
+    AN,
+    CANCERO_A4,
+    CANCERO_A2,
+    CANCERO_A14,
+    CANCERO_A15,
+    CANCERO_A12,
+    FI,
+    FI_EJ
+  ) |>
+  filter(CANCERO_A2 == 1 & CANCERO_A14 > 0) |>
+  rename(
+    annee = AN,
+    nb_accelerateur = CANCERO_A12,
+    nb_seance_rt = CANCERO_A15,
+    nb_traitement_rt = CANCERO_A14,
+    nb_sejour_cancer = CANCERO_A4,
+    Etab_RT = CANCERO_A2
+   )
   }
+}
 
-SAE_2025 = extraction_SAE(file = "Data/CANCERO_2025r.csv")
+SAE_2025 = extraction_SAE(file = "Data/CANCERO_2025r.csv", annee = 2025)
 
-SAE_2024 = extraction_SAE(file = "Data/CANCERO_2024.csv")
+SAE_2024 = extraction_SAE(file = "Data/CANCERO_2024.csv", annee = 2024)
 
-SAE_2023 = extraction_SAE(file = "Data/CANCERO_2023r.csv")
+SAE_2023 = extraction_SAE(file = "Data/CANCERO_2023r.csv", annee = 2023)
 
-SAE_2022 = extraction_SAE(file = "Data/CANCERO_2022r.csv")
+SAE_2022 = extraction_SAE(file = "Data/CANCERO_2022r.csv", annee = 2022)
 
-SAE_2021 = extraction_SAE(file = "Data/CANCERO_2021r.csv")
+SAE_2021 = extraction_SAE(file = "Data/CANCERO_2021r.csv", annee = 2021)
 
-SAE_2020 = extraction_SAE(file = "Data/CANCERO_2020r.csv")
+SAE_2020 = extraction_SAE(file = "Data/CANCERO_2020r.csv", annee = 2020)
 
-SAE_2019 = extraction_SAE(file = "Data/CANCERO_2019r.csv")
+SAE_2019 = extraction_SAE(file = "Data/CANCERO_2019r.csv", annee = 2019)
 
-SAE_2018 = extraction_SAE(file = "Data/CANCERO_2018r.csv")
+SAE_2018 = extraction_SAE(file = "Data/CANCERO_2018r.csv", annee = 2018)
 
 SAE_18_25 = bind_rows(SAE_2018,SAE_2019,SAE_2020,SAE_2021,SAE_2022,SAE_2023,SAE_2024,SAE_2025)
 
@@ -124,6 +150,8 @@ part_public <- SAE_finess |>
     .by = c(region_ancienne,annee)
   )
 
+
+
 # 1. Passage au format long
 part_public_long <- part_public |>
   pivot_longer(
@@ -164,6 +192,59 @@ SAE_part_publique = ggplot(part_public_long, aes(x = annee, y = valeur, color = 
 ggsave(
   "rapport_evo_schema/graph/desc/SAE_part_publique.png",
   plot = SAE_part_publique,
+  width = 12,
+  height = 10,
+  dpi = 300
+)
+
+
+part_public_fr <- SAE_finess |>
+  summarise(
+    part_rt_public = sum(nb_seance_rt[public_prive == "public"]) /sum(nb_seance_rt),
+    part_traitement_public = sum(nb_traitement_rt[public_prive == "public"]) / sum(nb_traitement_rt),
+    part_rtpeute_public = sum(nb_rtpeute)/sum(nb_rtpeute_liberal + nb_rtpeute),
+    .by = c(annee)
+  )
+
+# 1. Passage au format long
+part_public_fr_long <- part_public_fr |>
+  pivot_longer(
+    cols = starts_with("part_"), # ou c(part_rt_public, part_traitement_public, part_rtpeute_public)
+    names_to = "indicateur",
+    values_to = "valeur"
+  )
+
+# 2. Création du graphique
+SAE_part_publique_fr = ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 1.5) + 
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) + # Met l'axe y en pourcentage
+  scale_color_manual(
+    values = c("#1f77b4", "#ff7f0e", "#2ca02c"), # Couleurs personnalisées (optionnel)
+    labels = c(
+      "part_rt_public" = "Séances RT",
+      "part_rtpeute_public" = "Radiothérapeutes",
+      "part_traitement_public" = "Traitements"
+    )
+  ) +
+  labs(
+    title = "Évolution de la part du secteur public par région",
+    subtitle = "Le nombre de radiothérapeute est en équivalent temps plein dans le publique",
+    x = "Année",
+    y = "Part du public",
+    color = "Indicateur"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_text(angle = 45, hjust = 1) # Incline les années si elles se chevauchent
+  )
+
+
+
+ggsave(
+  "rapport_evo_schema/graph/desc/SAE_part_publique_fr.png",
+  plot = SAE_part_publique_fr,
   width = 12,
   height = 10,
   dpi = 300
