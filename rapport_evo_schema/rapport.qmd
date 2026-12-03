@@ -2,7 +2,7 @@
 title: "Évolution des schémas de radiothérapie adjuvante dans le cancer du sein en France (2018–2025)"
 
 author:
-  - name: "Cyril Houdaille avec la collaboration de Aldéric Fraslin et Julia Bonastre"
+  - name: "Cyril Houdaille avec la collaboration de Aldéric Fraslin, Julia Bonastre et Sofia Rivera"
 date: "2026-10-06"
 format:
   typst:
@@ -41,7 +41,7 @@ Les critères d'inclusion de ces essais ont directement impacté les recommandat
 
 - **Profil standard pour l'ultra-hypofractionnement (**$26\text{ Gy}$ en 5 fractions) : patientes d'âge égal ou supérieur à 50 ans (ou statut ménopausique confirmé), traitées par chirurgie conservatrice pour une lésion unifocale classée pT1-T2, pN0 (ganglion sentinelle négatif ou absence d'envahissement ganglionnaire), avec marges d'exérèse saines en tissu sain ($\ge 2\text{ mm}$), sans indication d'irradiation des aires ganglionnaires régionales ni de chimiothérapie néo-adjuvante.
 
-- **Profil standard pour l'hypofractionnement modéré (**$40\text{ Gy}$ en 15 fractions $\pm$ surimpression) : patientes ne répondant pas aux critères stricts de l'ultra-court, incluant les femmes plus jeunes ($< 50$ ans), les chirurgies par mastectomie totale, les indications avec surimpression du lit tumoral (*boost* séquentiel ou concomitant), ainsi que les atteintes ganglionnaires régionales validées par les données de l'essai HypoG-01.
+- **Profil standard pour l'hypofractionnement modéré (**$40\text{ Gy}$ en 15 fractions $\pm$ surimpression) : patientes ne répondant pas aux critères stricts de l'ultra-court, incluant les femmes plus jeunes ($< 50$ ans), les chirurgies par mastectomie totale, les indications avec surimpression du lit tumoral (*boost* séquentiel ou intégré), ainsi que les atteintes ganglionnaires régionales validées par les données de l'essai HypoG-01.
 
 Malgré un consensus scientifique et médico-économique unanime en faveur de ces régimes raccourcis, la transposition de ces preuves dans les pratiques de soins courantes demeure soumise à des disparités d'appropriation technologique et institutionnelle.
 
@@ -127,11 +127,11 @@ L'attribution du schéma de fractionnement pour chaque patiente a été formalis
 
 2.  **Hypofractionné modéré sans boost (14 à 16 séances)** : Cette catégorie capture le schéma standard délivrant $40\text{ à }42,5\text{ Gy}$ en 15 fractions de $2,67\text{ Gy}$, administré sur trois semaines sans surimpression du lit tumoral, conformément aux données des essais START et HypoG-01.
 
-3.  **Hypofractionné modéré avec boost (17 à 24 séances)** : Ce schéma associe une irradiation hypofractionnée du volume mammaire ou ganglionnaire (15 fractions) à une surimpression focale du lit tumoral délivrée de manière séquentielle (typiquement 3 à 5 fractions supplémentaires de $2\text{ Gy}$, soit 18 à 20 séances cumulées) ou concomitante.
+3.  **Hypofractionné modéré avec boost (17 à 24 séances)** : Ce schéma associe une irradiation hypofractionnée du volume mammaire ou ganglionnaire (15 fractions) à une surimpression focale du lit tumoral délivrée de manière séquentielle (typiquement 5 à 8 fractions supplémentaires de $2\text{ Gy}$, soit 18 à 20 séances cumulées) ou partiellement intégré (toujours 5 à 8 fractions suppémentaires dont 3 ou 5 sont intégrées aux séances du schéma).
 
 4.  **Normo-fractionné conventionnel sans boost (25 à 27 séances)** : Ce protocole correspond au standard historique d'irradiation mammaire exclusive délivrant $50\text{ Gy}$ en 25 fractions de $2\text{ Gy}$ sur cinq semaines.
 
-5.  **Normo-fractionné conventionnel avec boost (28 à 34 séances)** : Ce schéma associe l'irradiation conventionnelle de 25 séances à un boost séquentiel de 5 à 8 fractions au lit tumoral (délivrant $10\text{ à }16\text{ Gy}$ additionnels), portant la durée totale du traitement de 6 à 7 semaines (pic observé à 33 fractions).
+5.  **Normo-fractionné conventionnel avec boost (28 à 34 séances)** : Ce schéma associe l'irradiation conventionnelle de 25 séances à un boost séquentiel ou intégré de 5 à 8 fractions au lit tumoral (délivrant $10\text{ à }16\text{ Gy}$ additionnels), portant la durée totale du traitement de 6 à 7 semaines (pic observé à 33 fractions).
 
 6.  **Schémas atypiques** :
 
@@ -268,6 +268,8 @@ library(gt)
 readRDS("tableau/desc_general.rds")
 ```
 
+{{< pagebreak >}}
+
 ## Inclusion et caractéristiques de la cohorte
 
 
@@ -306,6 +308,7 @@ La distribution empirique globale du nombre total de séances de radiothérapie 
 - Chute du nombre global ($-40\%$) de séances délivrées en France (de plus de 250 000 séances/semestre en 2018 à moins de 150 000 en 2025).
 - Remplacement du normofractionné conventionnel au profit de l'hypofractionnement modéré à partir de 2020.
 - Essor de l'ultra-hypofractionnement (5 séances) à compter de 2022–2023.
+- Effondrement du nombre de boosts visibles sur les graphique
 
 L'analyse longitudinale semestrielle révèle une transformation nette de l'activité de radiothérapie en France entre le premier semestre 2018 (2018-S1) et le premier semestre 2025 (2025-S1).
 
@@ -313,40 +316,52 @@ En premier lieu, le volume semestriel d'actes de radiothérapie délivrés pour 
 
 ![Nombre de séances de radiothérapie et cancer du sein entre 2018 et juin 2025](graph/desc/trend_rt_france.png)
 
-En second lieu, la répartition relative des schémas de fractionnement met en évidence une bascule en deux phases successives :
+En second lieu, la répartition relative des schémas de fractionnement met en évidence une bascule en trois phases successives :
 
-- 1\. **La transition du normofractionné vers l'hypofractionnement modéré (2018–2021)** : En 2018-S1, les schémas normo-fractionnés longs (25–27 séances et 28–34 séances avec boost) constituaient la pratique hégémonique, représentant plus de 71 % des patientes traitées (dont 47 % pour le seul schéma long avec boost). Dès le second semestre 2020, une inversion de tendance majeure s'opère : l'hypofractionnement modéré (14–16 et 17–24 séances) franchit la barre des 50 % de parts relatives. Au premier semestre 2022, l'hypofractionnement modéré sans boost devient le premier schéma national (plus de 45 % des patientes).
+- 1\. **Utilisation croissante des boosts intégrés simultanés au schéma (2018-2025)** : Alors que 70% des schémas en 2018 étaient appliqués avec un boost séquentiel ou semi-intégré, ils semblent représenter que 20% en 2025 avec . Le fait est que les boosts n'ont pas disparu mais sont maintenant complètement intégrés pour la majorité. Plusieurs essais randomisés de phase III ont démontré la faisabilité et la non-infériorité du boost intégré simultané (Simultaneous Integrated Boost, SIB) par rapport au boost séquentiel classique, confirmant l'adoption croissante de cette approche pour raccourcir la durée globale de la radiothérapie du cancer du sein sans compromettre le contrôle local ni la tolérance (Hörner-Rieber et al., 2021[^Hörner] ; Vicini et al., 2022[^Vicini] ; Coles et al., 2023[^Coles]).
 
-- 2\. **L'essor de l'ultra-hypofractionnement (2022–2025)** : Quasi inexistant avant 2021 ($< 1\,\%$), le protocole ultra-court en 5 fractions enregistre une diffusion en nette hausse à partir du second semestre 2022. Dès 2024, le schéma en 5 fractions représente plus de 10 % de la file active nationale, pour atteindre environ 18 % au premier semestre 2025. Concomitamment, la part des protocoles conventionnels normo-fractionnés (28–34 séances) est résiduelle en 2025-S1 ($< 5\,\%$), signant l'obsolescence quasi complète des schémas longs en France.
+- 2\. **La transition du normofractionné vers l'hypofractionnement modéré (2018–2021)** : En 2018-S1, les schémas normo-fractionnés longs (25–27 séances et 28–34 séances avec boost) constituaient la pratique hégémonique, représentant plus de 71 % des patientes traitées (dont 47 % pour le seul schéma long avec boost). Dès le second semestre 2020, une inversion de tendance majeure s'opère : l'hypofractionnement modéré (14–16 et 17–24 séances) franchit la barre des 50 % de parts relatives. Au premier semestre 2022, l'hypofractionnement modéré sans boost devient le premier schéma national (plus de 45 % des patientes).
+
+
+
+- 3\. **L'essor de l'ultra-hypofractionnement (2022–2025)** : Quasi inexistant avant 2021 ($< 1\,\%$), le protocole ultra-court en 5 fractions enregistre une diffusion en nette hausse à partir du second semestre 2022. Dès 2024, le schéma en 5 fractions représente plus de 10 % de la file active nationale, pour atteindre environ 18 % au premier semestre 2025. Concomitamment, la part des protocoles conventionnels normo-fractionnés (28–34 séances) est résiduelle en 2025-S1 ($< 5\,\%$), signant l'obsolescence quasi complète des schémas longs en France.
+
+
+
+[^Coles]: Coles CE, Haviland JS, Kirby AM, et al. Dose-escalated simultaneous integrated boost radiotherapy in early breast cancer (IMPORT HIGH): a multicentre, phase 3, non-inferiority, open-label, randomised controlled trial. The Lancet. 2023;401(10394):2124-2137. doi:10.1016/S0140-6736(23)00619-0
+[^Vicini]: Vicini FA, Winter K, Freedman GM, et al. NRG RTOG 1005: A Phase III Trial of Hypo Fractionated Whole Breast Irradiation with Concurrent Boost vs. Conventional Whole Breast Irradiation Plus Sequential Boost Following Lumpectomy for High Risk Early-Stage Breast Cancer. Int J Radiat Oncol Biol Phys. 2022;114(3):S1.    doi:10.1016/j.ijrobp.2022.07.2320
+[^Hörner]: Hörner-Rieber J, Forster T, Hommertgen A, et al. Intensity modulated radiation therapy (IMRT) with simultaneously integrated boost shortens treatment time and is noninferior to conventional radiation therapy followed by sequential boost in adjuvant breast cancer treatment: results of a large randomized phase III trial (IMRT-MC2 trial). Int J Radiat Oncol Biol Phys. 2021;109(5):1311-1324.    doi:10.1016/j.ijrobp.2020.12.005
+
+{{< pagebreak >}}
 
 ## Impact du statut et du volume d'activité des établissements
 
 - Typologie par statut : rôle moteur des Centres de Lutte Contre le Cancer (CLCC) dans l'adoption précoce des schémas ultra-courts dès 2021.
 - Typologie par volume de patientes : inertie relative des structures à faible flux (\< 50 patientes/semestre) comparativement aux centres à fort volume ($\ge 240$ patientes/semestre).
 
-La vitesse d'implémentation des schémas hypofractionnés et ultra-courts s'avère profondément hétérogène selon le statut juridique et la volumétrie des établissements de santé.
+La vitesse d'implémentation des schémas hypofractionnés et ultra-courts s'avère hétérogène selon le statut juridique et la volumétrie des établissements de santé.
 
-L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer \[CLCC\], Établissements de Santé Privés d'Intérêt Collectif \[ESPIC\] et Autres établissements \[centres hospitaliers universitaires, centres hospitaliers généraux et cliniques privées\]) démontre le rôle précurseur des structures spécialisées :
+L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer \[CLCC\], Établissements privé et/ou à but non lucratif \[PSPH/EBNL\], Centre Hospitalier \[CH\] et Centres Hospitaliers Régionaux Universitaires \[CHR/U\]) démontre le rôle précurseur des structures spécialisées :
 
 - Dans les **CLCC**, la transition vers l'hypofractionnement modéré a été le plus précoce, ce schéma devenant majoritaire dès 2019-S2. Dès le second semestre 2022, les CLCC engagent une adoption massive du schéma ultra-hypofractionné en 5 séances, qui dépasse 20 % des prescriptions dès 2024 et atteint plus de 25 % en 2025-S1.
 
-- Dans la catégorie **Autre** (secteur public non spécialisé et secteur privé), la substitution du normofractionné a accusé un décalage d'au moins 18 mois, l'hypofractionnement modéré n'y devenant dominant qu'au cours de l'année 2021. La diffusion de l'ultra-court y est également plus tardive et contenue (\~10 % en 2025-S1).
-
-- Chez les **ESPIC**, l'analyse brute mettait en évidence une perturbation majeure entre 2019 et 2021 avec un pic artificiel de séjours dits « trop courts » (0–4 séances). L'audit ciblé de cet artefact a identifié le regroupement d'activité au sein du GCS ICANS (Strasbourg) où 475 patientes avaient été codées à fraction unique. Une fois cet artefact écarté, la cinétique des ESPIC s'aligne étroitement sur celle des CLCC, avec une transition accélérée vers l'ultra-court à partir de 2023.
+- Dans les autres catégories(PSPH/EBNL, CH et CHR/U), la substitution du normofractionné a accusé un décalage d'au moins 18 mois, l'hypofractionnement modéré n'y devenant dominant qu'au cours de l'année 2021. La diffusion de l'ultra-court y est également plus tardive et contenue (\~10 % en 2025-S1) sauf dans les établissements privés qui s'alignent étroitement avec les CLCC, avec une transition accélérée vers l'ultra-court à partir de 2023.
 
 ![Analyse des schémas par type d'établissement (2018 - juin 2025)](graph/desc/part_rt_type_etab.png)
 
-L'analyse selon le volume d'activité semestriel des centres (répartis en très petits centres $< 50$ patientes, petits centres 50–150, centres moyens 150–240, et gros centres $\ge 240$ patientes/semestre) souligne un gradient direct d'adoption :
+L'analyse selon le volume d'activité semestriel des centres (répartis en Petits centres <150, Centres moyens 150–240, et Gros centres $\ge 240$ patientes/semestre) souligne un gradient direct d'adoption :
 
 - Les **gros centres** ($\ge 240$ patientes/semestre, incluant les sites de référence tels que l'Institut Curie, le CLCC René Huguenin, l'Institut Paoli-Calmettes ou l'Oncopole Claudius Regaud) abandonnent le normofractionné de manière abrupte dès 2020 et affichent l'adoption de l'ultra-hypofractionnement la plus rapide, franchissant le seuil des 20 % de prescriptions dès 2024.
 
-- À l'inverse, les **très petits centres** ($< 50$ patientes/semestre) présentent une persistance prolongée des schémas conventionnels de 25 à 34 séances jusqu'en 2022-S1, ainsi qu'une diffusion nettement ralentie des protocoles ultra-courts, n'atteignant qu'un plateau inférieur à 12 % au premier semestre 2025.
+- À l'inverse, les **Petits centres et Moyens centres** ($< 240$ patientes/semestre) présentent une persistance prolongée des schémas conventionnels de 25 à 34 séances jusqu'en 2022-S1, ainsi qu'une diffusion nettement ralentie des protocoles ultra-courts, n'atteignant qu'un plateau autour des 10 % au premier semestre 2025.
 
 ![Analyse des schémas par volumétrie d'établissement (2018 - juin 2025)](graph/desc/part_rt_taille_etab.png)
 
+{{< pagebreak >}}
+
 ## Disparités géographiques et évolutions techniques
 
-L'analyse des pratiques à l'échelle régionale met en évidence une transition dosimétrique globale sur l'ensemble du territoire métropolitain et ultra-marin, tout en révélant une propagation à des rythmes différenciés selon la région, le type et la volumétrie des établissemFents.
+L'analyse des pratiques à l'échelle régionale met en évidence une transition dosimétrique globale sur l'ensemble du territoire métropolitain et ultra-marin, tout en révélant une propagation à des rythmes différenciés selon la région, le type et la volumétrie des établissements.
 
 ### La bascule générale du normofractionné vers l'hypofractionnement modéré
 

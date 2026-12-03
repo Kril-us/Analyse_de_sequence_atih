@@ -578,7 +578,6 @@ ggsave(
 
 ## par taille d'etablissement ----
 
-# --- 1. Pipeline d'agrégation ---
 # La taille d'un centre (petit, moyen gros) sont faites d'après les tailles d'un centre de RT en général rapporté
 # à 30% pour avoir approximativement la proportion de RT de cancer du sein
 
@@ -662,8 +661,7 @@ part_rt_taille_etab <- df_taille_proportions %>%
   scale_y_continuous(labels = label_number(big.mark = " ")) +
   scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
   labs(
-    title = "Evolution du type de fraction utilisé en radiothérapie dans le cancer du sein",
-    subtitle = "Par région",
+    title = "Evolution du schéma de RT en fonction de la volumétrie de l'établissement",
     x = "Semestre",
     y = "Pourcentage de patientes",
     fill = "Type de fraction"
@@ -671,14 +669,15 @@ part_rt_taille_etab <- df_taille_proportions %>%
   theme_minimal() +
   theme(
     strip.text = element_text(face = "bold"),
-    axis.text.x = element_text(angle = 45, hjust = 1)
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "bottom"
   )
 
 ggsave(
   "rapport_evo_schema/graph/desc/part_rt_taille_etab.png",
   plot = part_rt_taille_etab,
-  width = 7.5,
-  height = 6,
+  width = 9,
+  height = 5,
   dpi = 300
 )
 
@@ -1751,15 +1750,15 @@ tab2 <- Hippo_tab %>%
     missing = "ifany",
     missing_text = "Manquant",
     label = list(
-      schema_RT     ~ "Schéma de radiothérapie",
-      age_cat       ~ "Âge au diagnostic",
+      schema_RT     ~ "Schéma de RT",
+      age_cat       ~ "Âge",
       type_cancer   ~ "Type de cancer",
-      chirurgie     ~ "Chirurgie mammaire",
+      chirurgie     ~ "Chirurgie",
       curage_cat    ~ "Curage ganglionnaire",
-      tech_RT       ~ "Technique de radiothérapie",
-      categ_pmsi    ~ "Statut de l'établissement",
+      tech_RT       ~ "Technique de RT",
+      categ_pmsi    ~ "Statut établissement",
       taille_centre ~ "Volume d'activité du centre",
-      tps_min       ~ "Temps de trajet (min), médiane (IQR)"
+      tps_min       ~ "Médiane du temps de trajet"
     )
   ) %>%
   # Ajouter la colonne Total en premier (comme sur l'image)
@@ -1873,15 +1872,15 @@ tab_ggl <- Hippo_tab_ggl %>%
     missing = "ifany",
     missing_text = "Manquant",
     label = list(
-      schema_RT     ~ "Schéma de radiothérapie",
-      age_cat       ~ "Âge au diagnostic",
+      schema_RT     ~ "Schéma de RT",
+      age_cat       ~ "Âge",
       type_cancer   ~ "Type de cancer",
-      chirurgie     ~ "Chirurgie mammaire",
+      chirurgie     ~ "Chirurgie",
       curage_cat    ~ "Curage ganglionnaire",
-      tech_RT       ~ "Technique de radiothérapie",
-      categ_pmsi    ~ "Statut de l'établissement",
-      taille_centre ~ "Volume d'activité du centre",
-      tps_min       ~ "Temps de trajet (min), médiane (IQR)"
+      tech_RT       ~ "Technique de RT",
+      categ_pmsi    ~ "Statut établissement",
+      taille_centre ~ "Volume d'activité",
+      tps_min       ~ "Médiane de temps de trajet"
     )
   ) %>%
   # Ajouter la colonne Total en premier (comme sur l'image)

@@ -64,8 +64,8 @@ cc <- Hippo %>%
     ),
     distance = case_when(
       distance < 20 ~ "<8km",
-      distance >= 20 & distance < 40 ~ "moyen(20-40)",
-      distance >= 40 ~ "long(>40)"
+      distance >= 20 & distance < 40 ~ "20-40km",
+      distance >= 40 ~ ">40km"
     ),
     type_chirurgie = case_when(
       tumorectomie == 1 & mastectomie == 1 ~ "Les deux",
