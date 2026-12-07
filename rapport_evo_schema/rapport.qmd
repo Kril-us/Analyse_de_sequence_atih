@@ -341,6 +341,14 @@ En second lieu, la répartition relative des schémas de fractionnement met en �
 
 La vitesse d'implémentation des schémas hypofractionnés et ultra-courts s'avère hétérogène selon le statut juridique et la volumétrie des établissements de santé.
 
+L'analyse selon le volume d'activité semestriel des centres (répartis en Petits centres <150, Centres moyens 150–240, et Gros centres $\ge 240$ patientes/semestre) souligne un gradient direct d'adoption :
+
+- Les **gros centres** ($\ge 240$ patientes/semestre, incluant les sites de référence tels que l'Institut Curie, le CLCC René Huguenin, l'Institut Paoli-Calmettes ou l'Oncopole Claudius Regaud) abandonnent le normofractionné de manière abrupte dès 2020 et affichent l'adoption de l'ultra-hypofractionnement la plus rapide, franchissant le seuil des 20 % de prescriptions dès 2024.
+
+- À l'inverse, les **Petits centres et Moyens centres** ($< 240$ patientes/semestre) présentent une persistance prolongée des schémas conventionnels de 25 à 34 séances jusqu'en 2022-S1, ainsi qu'une diffusion nettement ralentie des protocoles ultra-courts, n'atteignant qu'un plateau autour des 10 % au premier semestre 2025.
+
+![Analyse des schémas par volumétrie d'établissement (2018 - juin 2025)](graph/desc/part_rt_taille_etab.png)
+
 L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer \[CLCC\], Établissements privé et/ou à but non lucratif \[PSPH/EBNL\], Centre Hospitalier \[CH\] et Centres Hospitaliers Régionaux Universitaires \[CHR/U\]) démontre le rôle précurseur des structures spécialisées :
 
 - Dans les **CLCC**, la transition vers l'hypofractionnement modéré a été le plus précoce, ce schéma devenant majoritaire dès 2019-S2. Dès le second semestre 2022, les CLCC engagent une adoption massive du schéma ultra-hypofractionné en 5 séances, qui dépasse 20 % des prescriptions dès 2024 et atteint plus de 25 % en 2025-S1.
@@ -349,13 +357,7 @@ L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer
 
 ![Analyse des schémas par type d'établissement (2018 - juin 2025)](graph/desc/part_rt_type_etab.png)
 
-L'analyse selon le volume d'activité semestriel des centres (répartis en Petits centres <150, Centres moyens 150–240, et Gros centres $\ge 240$ patientes/semestre) souligne un gradient direct d'adoption :
 
-- Les **gros centres** ($\ge 240$ patientes/semestre, incluant les sites de référence tels que l'Institut Curie, le CLCC René Huguenin, l'Institut Paoli-Calmettes ou l'Oncopole Claudius Regaud) abandonnent le normofractionné de manière abrupte dès 2020 et affichent l'adoption de l'ultra-hypofractionnement la plus rapide, franchissant le seuil des 20 % de prescriptions dès 2024.
-
-- À l'inverse, les **Petits centres et Moyens centres** ($< 240$ patientes/semestre) présentent une persistance prolongée des schémas conventionnels de 25 à 34 séances jusqu'en 2022-S1, ainsi qu'une diffusion nettement ralentie des protocoles ultra-courts, n'atteignant qu'un plateau autour des 10 % au premier semestre 2025.
-
-![Analyse des schémas par volumétrie d'établissement (2018 - juin 2025)](graph/desc/part_rt_taille_etab.png)
 
 {{< pagebreak >}}
 
@@ -380,12 +382,6 @@ L'apparition du régime ultra-court (0–12 séances, dominé par le schéma en 
 - **Concentration dans les grands bassins hospitaliers** : L'évolution vers l'ultra-court est particulièrement visible à partir de 2022-S2 en Île-de-France (dépassant 500 patientes par semestre en 2025-S1), en Auvergne-Rhône-Alpes (atteignant près de 300 patientes semestrielles) et dans le Grand Est (près de 400 patientes en 2025-S1). Dans ces régions, les graphiques montre une hausse substantielle entre 20 % et 30 % au premier semestre 2025.
 - **Diffusion contenue ou retardée ailleurs** : Dans des régions telles que la Bretagne, la Nouvelle-Aquitaine, l'Occitanie, la Normandie ou les Pays de la Loire, la progression de l'ultra-court est mesurée et plus tardive (ne décollant réellement qu'en 2023-2024 pour se situer entre 50 et 100 patientes par semestre). En Corse, l'ultra-court demeure anecdotique ($< 5$ patientes par semestre), tandis que dans les Hauts-de-France ou en Centre-Val de Loire, il progresse de façon modéré sans franchir le cap des 10 % de parts de traitement en 2025.
 
-### Profil de délivrance du boost : intégré ou séquentiel
-
-La décomposition fine de l'hypofractionnement modéré permet de distinguer la part sans surimpression de la part avec surimpression :
-
-- Dans toutes les régions, le schéma en 15 fractions sans boost constitue le pilier de la pratique hospitalière à partir de 2021.
-- Cependant, la part du surcroît de dose par boost associé à l'hypofractionné (17–24 séances) reste importante dans plusieurs territoires (Île-de-France, Grand Est, Auvergne-Rhône-Alpes, PACA), où elle représente de 20 % à 30 % des prescriptions en 2024–2025.
 
 ### Evolution technique
 
@@ -399,9 +395,21 @@ Conjointement à la bascule des fractionnements, l'analyse des techniques de dé
 
 ![Analyse des techniques par région (2018 - juin 2025)](graph/desc/area_tech_rt_region.png)
 
-### Inégalités territoriales d'accès et couverture de l'offre hospitalière publique 
+### Inégalités territoriales d'accès et couverture de l'offre hospitalière en radiothérapie
 
-L'interprétation des dynamiques territoriales de radiothérapie ne peut être dissociée des inégalités structurelles d'accès aux soins déjà documentées et connues à l'échelle nationale (accessibilité géographique, temps d'accès aux soin). Afin d'observer la charge des établissements publics et d'intérêt collectif au regard du besoin chirurgical réel de chaque région, on confronte le volume de radiothérapies adjuvantes délivrées (axe gauche, bleu continu) au volume de chirurgies carcinologiques d'exérèse mammaire réalisées (axe droit, orange discontinu), qui met en évidence les différences d'accès au soins en établissement public ou en ESPIC :
+#### Couverture de l'offre hospitalière publique en radiothérapie
+
+L'interprétation des dynamiques territoriales de radiothérapie ne peut être dissociée des inégalités structurelles d'accès aux soins déjà documentées et connues à l'échelle nationale (accessibilité géographique, temps d'accès aux soin). Afin d'analyser la couverture de l'offre hospitalière de radiothérapie en France deux approches ont été construites.
+L'une avec seulement les données PMSI et l'autre avec les données de l'enquête SAE (Statistique annuelle des établissements de santé). Chaque approche comporte ses limites que nous reverrons à chaque analyse.
+
+
+Avec les Données PMSI on ne peut pas accéder aux séances de radiothérapie dans le privé à but lucratif car la séance n'est pas considérée comme une hospitalisation dans le privé.
+Ainsi pour approximmer les nombre de traitements par radiothérapie adjuvante nous nous réfèrreront au nombre de patientes avec une exérèse du sein dans le cadre d'un cancer du sein. On sait que dans 95% des cas une radiothérapie suit ce genre de chirurgie
+
+<!--![flowchart proxy RT sein national]()-->
+
+ Donc, afin d'observer la couverture radiothérapeutique des établissements publics et d'intérêt collectif en France, on confronte le volume de traitements de radiothérapie délivrées (axe gauche, bleu continu) au volume de chirurgies d'exérèse mammaire réalisées (axe droit, orange discontinu), qui met en évidence les différences d'accès au soins dans chaque région en établissement public ou dans le privé d'intérêt collectif.
+Pour bien comprendre ce graphique il faut savoir que au niveau national, l'offre de radiothérapie est 50/50 entre le privé et le public. Avec les données des chirurgies nous trouvons 40% d'offre publique ce qui veut dire que l'on voit à la baisse tous les chiffre régionaux de l'offre publique.
 
 - Régions où les trajectoires concordes (Île-de-France, Auvergne-Rhône-Alpes, Normandie, PACA) : Dans ces territoires à forte densité de structures académiques (CLCC et CHU), les courbes de chirurgie et de radiothérapie concordent sur toute la période 2018–2025. La saisonnalité et le choc d'activité lié à la première vague de COVID-19 au premier semestre 2020 (un creux prononcé en 2020-S1) causent les mêmes fluctuations sur les deux axes (sauf en Ile de France au S1 2020). Cette concordance atteste d'une filière hospitalière publique intégrée, où une partie équilibrée et stable des patientes opérées dans le secteur public ou d'intérêt collectif réalisent leur radiothérapie adjuvante au sein du même réseau institutionnel.
 
@@ -414,7 +422,14 @@ L'interprétation des dynamiques territoriales de radiothérapie ne peut être d
 ![Comparaison entre les chirurgies d'exérèse et les patientes avec une RT adjuvante pour un cancer du sein](graph/desc/adju_vs_chir.png)
 
 
-![Données SAE](graph/desc/SAE_part_publique.png)
+Dans un deuxième temps, les données fournies par la SAE nous donne une vue d'ensemble de la radiothérapie en France mais pas spécialisement dans le cancer du sein.
+
+![Part du publique par région](graph/desc/SAE_part_publique.png)
+![Part du publique en France](graph/desc/SAE_part_publique_fr.png){width = "300"}
+
+
+#### Couverture de l'offre hospitalière en radiothérapie (en nombre de radiothérapeutes par femmes)
+
 
 {{< pagebreak >}}
 

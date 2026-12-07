@@ -4,6 +4,8 @@
 
 ## Autres fonction utiles ----
 
+# short.plot = function(data, geom = "area",  by = c(semestre_incidence,region),  patiente_ou_rt = "patiente",  title = "Evolution de la RT",  subtitle = "2018-2025",  legend.position = "auto",  complete = F,  fill = GROUPE_NB_RTsein_court,  color_manual = F,  facet_wrap = F,)
+
 seq_save <- function(
   couleurs = c("#f0a855", "#f0e555", "#4DAF4A", "#984EA3", "#377EB8","#E41A1C"),
   file_name = "rapport_evo_schema/graph/seq/seqplot.png",

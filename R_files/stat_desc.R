@@ -1303,6 +1303,20 @@ ggsave(
   dpi = 300
 )
 
+## Age ----
+
+Age = Hippo |>
+  ggplot(aes(x = age)) +
+  geom_histogram(binwidth = 1)
+
+ggsave(
+  "rapport_evo_schema/graph/desc/age_plot.png",
+  plot = Age,
+  width = 9,
+  height = 10,
+  dpi = 300
+)
+
 ## Distance de trajet ----
 
 tps_trajet_km = Hippo |>
@@ -1793,6 +1807,101 @@ tab2_gt <- tab2 %>%
 tab2_gt
 
 saveRDS(tab2_gt, file = "rapport_evo_schema/tableau/desc_general_par_an.rds")
+
+
+
+
+## Tableau descriptif des établissements en fonction des années ----
+
+
+# 1. Préparation des variables pour le tableau descriptif
+Hippo_tab_etab <- Hippo %>%
+  mutate(
+  # Création des groupes de séances
+    GROUPE_NB_RTsein_ = cut(
+      NB_RT_Ksein,
+      breaks = c(0,4,5, 13, 24, 34, 100),
+      include.lowest = TRUE, # Pour inclure le chiffre 1 dans le premier groupe
+      labels = c(
+        "exceptions (<5,6-13,>34)",
+        "ultra (5)",
+        "exceptions (<5,6-13,>34)",
+        "hypo modéré (14-24)",
+        "normo (25-34)",
+        "exceptions (<5,6-13,>34)"
+      )),
+    # Réordonner les groupes de séances pour mettre "exceptions" à la fin 
+    schema_RT = factor(
+      GROUPE_NB_RTsein_,
+      levels = c(
+        "ultra (5)",
+        "hypo modéré (14-24)",
+        "normo (25-34)",
+        "exceptions (<5,6-13,>34)"
+      )
+    ),
+    annee_cat = factor(annee_incidence)
+  )
+
+# 2. Thème compact (idéal pour Quarto PDF / HTML / Revealjs)
+theme_gtsummary_compact()
+
+# 3. Construction du tableau
+tab_etab <- Hippo_tab_etab %>%
+  select(
+    annee_cat,
+    categ_pmsi,
+    taille_centre
+  ) %>%
+  tbl_summary(
+    by = annee_cat,
+    statistic = list(
+      all_categorical() ~ "{n} ({p})",
+      all_continuous() ~ "{median} ({p25}–{p75})"
+    ),
+    digits = list(
+      all_categorical() ~ c(0, 1),
+      all_continuous() ~ 1
+    ),
+    missing = "ifany",
+    missing_text = "Manquant",
+    label = list(
+      categ_pmsi    ~ "Statut établissement",
+      taille_centre ~ "Volume d'activité du centre"
+    )
+  ) %>%
+  # Ajouter la colonne Total en premier (comme sur l'image)
+  add_overall(last = FALSE, col_label = "**Total**  \nN = {N}") %>%
+  # Mettre les noms de variables en italique 
+  bold_labels() %>%
+  # Nettoyer l'en-tête de la première colonne
+  modify_header(label = "") %>%
+  modify_footnote(all_stat_cols() ~ "n (%) ou Médiane (IQR)")
+
+# 4. Mise en forme publication via {gt}
+tab_etab_gt <- tab_etab %>%
+  as_gt() %>%
+  tab_header(
+    title = md("Table descriptive des centres de radiothérapie public ou d'intérêt collectif (2018–2025)")
+  ) %>%
+  opt_align_table_header(align = "left") %>%
+  tab_options(
+    table.font.size = px(12),
+    heading.title.font.size = px(13),
+    table.border.top.color = "black",
+    table.border.top.width = px(1.5),
+    table.border.bottom.color = "black",
+    table.border.bottom.width = px(1.5),
+    column_labels.border.bottom.color = "black",
+    column_labels.border.bottom.width = px(1),
+    table_body.hlines.style = "none", # Supprime les lignes horizontales internes
+    data_row.padding = px(2)          # Espacement serré
+  )
+
+# Affichage dans Quarto
+tab_etab_gt
+
+saveRDS(tab_etab_gt, file = "rapport_evo_schema/tableau/desc_etab_par_an.rds")
 
 
 

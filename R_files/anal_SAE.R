@@ -138,8 +138,31 @@ SAE_finess <- SAE_18_25 |>
     )
   )
 
+## BDD de la pop total par dep, reg ou fr et mm chose pour les femmes ou les hommes seulement
+Population_total <- read.csv2("Data_open/DS_ESTIMATION_POPULATION_data.csv") |> 
+  filter((((TIME_PERIOD>2017 & TIME_PERIOD<2024 & OBS_STATUS_FR == "D") | (TIME_PERIOD %in% c(2024,2025)) & OBS_STATUS_FR == "PROV"))
+    & AGE == '_T' &  UNIT_MEASURE == "PS" & REF_PERIOD == "_Z")
 
+Pop_region_ancienne = Population_total |> filter(GEO_OBJECT=="DEP" & SEX == '_T') |> # filtre sur les departement et la pop totale du dep
+  mutate(
+    region_ancienne = ref_table_ancienne$ind[match(GEO, ref_table_ancienne$values)]
+  ) |> 
+    summarise(
+    Pop_region_ancienne = sum(as.integer(OBS_VALUE) ),
+    .by = c(TIME_PERIOD, region_ancienne)
+  )
 
+Pop_region_ancienne_femme = Population_total |> filter(GEO_OBJECT=="DEP" & SEX == 'F') |> # filtre sur les departements et la pop totale de femme du dep
+  mutate(
+    region_ancienne = ref_table_ancienne$ind[match(GEO, ref_table_ancienne$values)]
+  ) |> 
+    summarise(
+    Pop_region_ancienne = sum(as.integer(OBS_VALUE) ),
+    .by = c(TIME_PERIOD, region_ancienne)
+  )
+
+## Nb de RTpeute par femme dans les anciennes régions
+RTpeute_par_femme = 
 
 
 part_public <- SAE_finess |>
@@ -228,7 +251,7 @@ SAE_part_publique_fr = ggplot(part_public_long, aes(x = annee, y = valeur, color
     )
   ) +
   labs(
-    title = "Évolution de la part du secteur public par région",
+    title = "Évolution de la part du secteur public en France",
     subtitle = "Le nombre de radiothérapeute est en équivalent temps plein dans le publique",
     x = "Année",
     y = "Part du public",

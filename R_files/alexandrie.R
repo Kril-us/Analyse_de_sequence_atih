@@ -174,7 +174,7 @@ regions_departements_anciennes <- list(
   "Poitou_Charentes" = c("16", "17", "79", "86"),
   "PACA" = c("04", "05", "06", "13", "83", "84"),
   "Rhone_Alpes" = c("01", "07", "26", "38", "42", "69", "73", "74"),
-  "DROM_COM" = c("97", "98")
+  "DROM_COM" = c("97", "98","971","972","973","974","976")
 )
 
 ref_table_ancienne <- stack(regions_departements_anciennes)
