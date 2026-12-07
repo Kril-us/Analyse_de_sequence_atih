@@ -6,6 +6,69 @@
 
 # short.plot = function(data, geom = "area",  by = c(semestre_incidence,region),  patiente_ou_rt = "patiente",  title = "Evolution de la RT",  subtitle = "2018-2025",  legend.position = "auto",  complete = F,  fill = GROUPE_NB_RTsein_court,  color_manual = F,  facet_wrap = F,)
 
+extraction_SAE = function(
+  file = "Data/CANCERO_2025r.csv", 
+  sep = ";",
+  annee = 2022
+  # select = c(CANCERO_A4,CANCERO_A2, CANCERO_A14,CANCERO_A15,CANCERO_A12,CANCERO_D19,CANCERO_E19,FI,FI_EJ),
+  # rename = c(nb_sejour_cancer, Etab_RT, nb_traitement_rt,nb_seance_rt,nb_accelerateur,nb_rtpeute,nb_rtpeute_liberal),
+  # filtre = 
+  ){
+  
+  if(annee>2022){
+  SAE = read.csv(file, sep = sep) |>
+  select(
+    AN,
+    CANCERO_A4,
+    CANCERO_A2,
+    CANCERO_A14,
+    CANCERO_A15,
+    CANCERO_A12,
+    CANCERO_D19,
+    CANCERO_E19,
+    FI,
+    FI_EJ
+  ) |>
+  filter(CANCERO_A2 == 1 & CANCERO_A14 > 0) |>
+  rename(
+    annee = AN,
+    nb_rtpeute = CANCERO_D19,
+    nb_rtpeute_liberal = CANCERO_E19,
+    nb_accelerateur = CANCERO_A12,
+    nb_seance_rt = CANCERO_A15,
+    nb_traitement_rt = CANCERO_A14,
+    nb_sejour_cancer = CANCERO_A4,
+    Etab_RT = CANCERO_A2
+   ) |>
+  mutate(
+    nb_rtpeute = replace_na(nb_rtpeute, 0),
+    nb_rtpeute_liberal = replace_na(nb_rtpeute_liberal, 0)
+  )
+}
+  else{
+    SAE = read.csv(file, sep = sep) |>
+  select(
+    AN,
+    CANCERO_A4,
+    CANCERO_A2,
+    CANCERO_A14,
+    CANCERO_A15,
+    CANCERO_A12,
+    FI,
+    FI_EJ
+  ) |>
+  filter(CANCERO_A2 == 1 & CANCERO_A14 > 0) |>
+  rename(
+    annee = AN,
+    nb_accelerateur = CANCERO_A12,
+    nb_seance_rt = CANCERO_A15,
+    nb_traitement_rt = CANCERO_A14,
+    nb_sejour_cancer = CANCERO_A4,
+    Etab_RT = CANCERO_A2
+   )
+  }
+}
+
 seq_save <- function(
   couleurs = c("#f0a855", "#f0e555", "#4DAF4A", "#984EA3", "#377EB8","#E41A1C"),
   file_name = "rapport_evo_schema/graph/seq/seqplot.png",
@@ -179,10 +242,9 @@ compter_actes_seance <- function(df, liste_actes, col_name = "nb_actes_cibles") 
 
 
 prep_hippocampe <- function(data = Hippocampe,
-                            t0_type = c("prep", "1st_rt", "chirurgie","incidence"),
+                            t0_type = c("prep", "1st_rt", "chirurgie","incidence","auto"), # auto donne la comme début le premier traitment entre RT, chimio et chir
                             keep_breast_cancer_only = TRUE,
-                            filter_dp = c("Z5100", "Z5101","Z511"),
-                            weekend_out = FALSE) {
+                            filter_dp = c("Z5100", "Z5101","Z511")) {
   
   t0_type <- match.arg(t0_type)
   
@@ -205,16 +267,15 @@ prep_hippocampe <- function(data = Hippocampe,
       )
   }
   
-  if(weekend_out == TRUE){
-    res <- res |> filter(!(weekdays(as.Date(date_entree)) %in% c('Saturday','Sunday')))
-  }
   
   # 3. Identification dynamique de t0 par patiente
   res <- res |> 
     group_by(anonyme) |> 
     mutate(
       NB_RT_Ksein = first(NB_RT_Ksein),
-      t0_date = if (first(t0_type) == "prep") {
+      t0_date = if (first(t0_type) == "auto"){
+        min(date_entree[dp == "Z5100" | dp ==  "Z5101" | chirurgie > 0], na.rm = TRUE)
+      } else if (first(t0_type) == "prep") {
         min(date_entree[dp == "Z5100"], na.rm = TRUE)
       } else if (first(t0_type) == "1st_rt") {
         min(date_entree[dp == "Z5101"], na.rm = TRUE)

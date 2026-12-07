@@ -5,7 +5,7 @@
 
 #### 2018 ----
 session_trans_2018 <- Hippo_2018 |> filter( mois_incidence == "2018-2" & NB_RT_Ksein <40) %>% 
-    prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
+    prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
         run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 9, seq_distance ="OMstran", otto = 0.5)
 
@@ -35,7 +35,7 @@ ggsave("rapport_evo_schema/graph/seq/seance/18_rt_count.png", plot = session_tra
 
 #### 2025 ----
 session_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2" & NB_RT_Ksein <40) %>% 
-    prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
+    prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
         run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 7, seq_distance ="OMstran", otto = 0.5)
 

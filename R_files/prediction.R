@@ -18,30 +18,9 @@ cc <- Hippo %>%
     mastectomie,
     tumorectomie,
     top_chimio_neo_adjuvante,
-    distance
+    distance,
+    region_ancienne
   )) |>
-  mutate(
-    macro_region = case_when(
-      region %in% c("Ile_de_France") ~ "Ile-de-France",
-      region %in%
-        c(
-          "Bretagne",
-          "Normandie",
-          "Pays_Loire",
-          "Centre_Val_Loire"
-        ) ~ "Nord-Ouest",
-      region %in%
-        c(
-          "Hauts_de_France",
-          "Grand_Est",
-          "Bourgogne_Franche_Comte"
-        ) ~ "Nord-Est",
-      region %in% c("Nouvelle_Aquitaine", "Occitanie") ~ "Sud-Ouest",
-      region %in% c("PACA", "Corse", "Auvergne_Rhone_Alpes") ~ "Sud-Est",
-      region %in% c("DROM_COM") ~ "DROM-COM",
-      TRUE ~ "Autre"
-    )
-  ) |>
   mutate(
     tech_RT = if_else(
       tech_RT == "Autre / Non spécifique" | tech_RT =="Non classé",
@@ -53,14 +32,14 @@ cc <- Hippo %>%
       age > 50 & age < 70 ~ "50 - 70",
       age > 69 ~ "> 69"
     ),
-    tps_min = case_when(
+    tps_min_1 = case_when(
       tps_min < 20 ~ "court(<20)",
       tps_min >= 20 & tps_min < 40 ~ "moyen(20-40)",
       tps_min >= 40 ~ "long(>40)"
     ),
     tps_min_2 = case_when(
-      tps_min_2 < 20 ~ "<40 minutes",
-      tps_min_2 >= 40 ~ ">40 minutes"
+      tps_min < 40 ~ "<40 minutes",
+      tps_min >= 40 ~ ">40 minutes"
     ),
     distance = case_when(
       distance < 20 ~ "<8km",
@@ -93,8 +72,14 @@ cc <- Hippo %>%
   ) |>
   mutate(
     prt = if_else(NB_RT_Ksein < 25, 1, 0)
+  ) |>
+  merge(donnees_carte[c("region_ancienne","densite_rt")], by.x = "region_ancienne", by.y = "region_ancienne") |> 
+  mutate(
+    densite_rt_label = case_when(
+      densite_rt<1.5 ~ "<1.5 radiothérapeutes/100k femmes", 
+      densite_rt>1.5 ~ ">1.5 radiothérapeutes/100k femmes"
+    ) 
   )
-
 
 # modele_nul <- glmer(
 #   prt ~ (1 | finessGeoDP),
@@ -112,9 +97,11 @@ cc <- Hippo %>%
 
 modele_complet <- glmer(
   prt ~ tech_RT +
+    densite_rt_label +
     categ_pmsi +
     age +
-    tps_min +
+    distance +
+    #tps_min_2 +
     type_cancer +
     # curage + -> trop de curage pour qu'il y ait 
     type_chirurgie +

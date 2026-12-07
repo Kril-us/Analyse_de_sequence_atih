@@ -223,7 +223,7 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
       ganglions == 0 & insitu == 1 ~ "in situ",
       TRUE ~ "Autre"
     ),
-    categ_pmsi = if_else(categ_pmsi == "Priv\xe9", "PSPH/EBNL", categ_pmsi),
+    categ_pmsi = if_else(categ_pmsi == "Priv\xe9" | categ_pmsi == "PSPH/EBNL", "Privé", categ_pmsi),
     tps_period = hms(tps_trajet),
     tps_sec = period_to_seconds(tps_period),
     tps_min = tps_sec / 60
