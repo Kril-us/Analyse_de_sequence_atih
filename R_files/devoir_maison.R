@@ -245,15 +245,13 @@ proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
   distinct(anonyme, .keep_all = TRUE) %>% 
   # On associe à chaque Hôpital et chaque patiente à sa région
   mutate(
+    # date_incidence = as.Date(date_incidence, format = "%d/%m/%Y") ,
+    date_entree = as.Date(date_entree, format = "%d/%m/%Y"),
+    date_sortie = as.Date(date_entree, format = "%d/%m/%Y") ,
     semestre_incidence = factor(
-      paste0(year(premiere_chirurgie), "-S", semester(premiere_chirurgie)),
+      paste0(year(date_incidence), "-S", semester(date_incidence)),
       levels = ordre_semestre
     ),
-    date_entree = as.Date(date_entree, format = "%d/%m/%Y"),
-    date_sortie = as.Date(date_entree, format = "%d/%m/%Y"),
-    premiere_chirurgie = as.Date(premiere_chirurgie, format = "%Y-%m-%d")
-  ) %>%
-  mutate(
     dep = substr(finessGeoDP, 1, 2),
     # dep_patiente = substr(codeGeo, 1, 2),
     # region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],

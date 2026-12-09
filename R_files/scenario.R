@@ -37,7 +37,7 @@ ggsave("rapport_evo_schema/graph/seq/seance/18_rt_count.png", plot = session_tra
 session_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2" & NB_RT_Ksein <40) %>% 
     prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
-        run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 7, seq_distance ="OMstran", otto = 0.5)
+        run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 7, seq_distance ="OMstran", otto = 0.5,missing = F)
 
 print(session_trans_2025$plots$seq)
 print(session_trans_2025$plots$rt_count)
@@ -45,12 +45,22 @@ print(session_trans_2025$plots$sil)
 plot(as.dendrogram(session_trans_2025$plots$dendo), leaflab="none")
 plot(sort(session_trans_2025$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xlab="nb de classes", ylab="inertie")
 
-
+seqplot(
+  type = "I",
+  session_trans_2025$seq_obj,
+  group = session_trans_2025$clusters$cluster,
+  sortv = session_trans_2025$mds#,
+  # main = paste0("Trajectoires individuelles par cluster (",intervalle,")"),
+  # xlab = paste0("Position dans la séquence (",granularite,")"),
+  # ylab = "Séquences individuelles",
+  # with.legend = position_legend,
+  # cex.legend = taille_legend
+)
 
 ### enregistrement seqplot ###
 seq_save(
-  c("#4DAF4A","#E41A1C", "#984EA3", "#377EB8", "#f0e555"),
-  "rapport_evo_schema/graph/seq/seance/25_seqii.png",
+  c("#4DAF4A","#E41A1C", "#984EA3","#47bec7" ,"#377EB8", "#f5ea50"),
+  "rapport_evo_schema/graph/seq/test/25_seqii.png",
   session_trans_2025,
   "séance",
   "2025-S1",
@@ -292,8 +302,8 @@ plot(sort(week_ham_2025$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xl
 
 ### enregistrement seqplot ###
 seq_save(
-  c("#4DAF4A", "#E41A1C", "#984EA3", "#377EB8", "#f0a855","#f0e555"),
-  "rapport_evo_schema/graph/seq/week/ham_25_seqd.png",
+  c("#4DAF4A", "#E41A1C", "#984EA3","#47bec7", "#377EB8", "#f0a855","#f0e555"),
+  "rapport_evo_schema/graph/seq/test/ham_25_seqd.png",
   week_ham_2025,
   "semaine",
   "2025-S1",
@@ -310,7 +320,7 @@ week_CHI2_2025 <- Hippo_2025 |>
   filter(mois_incidence == "2018-2" & NB_RT_Ksein < 40) |>
   prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "week", max_time = 700, state_absence = 'repos') |> 
-  run_sequence_analysis(cost_method = "CONSTANT", nb_cluster = 10, seq_distance ="CHI2", missing = T, step = 5)
+  run_sequence_analysis(cost_method = "CONSTANT", nb_cluster = 10, seq_distance ="CHI2", missing = F, step = 5)
 
 print(week_CHI2_2025$plots$seq)
 print(week_CHI2_2025$plots$rt_count)
@@ -319,7 +329,7 @@ plot(sort(week_CHI2_2025$plots$dendo$height, decreasing=TRUE)[1:15], type="s", x
 
 ### enregistrement seqplot ###
 seq_save(
-  c("#4DAF4A", "#E41A1C", "#984EA3", "#377EB8", "#f0a855","#f0e555"),
+  c("#4DAF4A", "#E41A1C", "#984EA3","#47bec7", "#377EB8", "#f0a855","#f0e555"),
   "rapport_evo_schema/graph/seq/week/chi2_25_seqii.png",
   week_CHI2_2025,
   "semaine",

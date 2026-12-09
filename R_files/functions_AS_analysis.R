@@ -70,7 +70,7 @@ extraction_SAE = function(
 }
 
 seq_save <- function(
-  couleurs = c("#f0a855", "#f0e555", "#4DAF4A", "#984EA3", "#377EB8","#E41A1C"),
+  couleurs = c("#f0a855", "#f0e555", "#4DAF4A", "#984EA3", "#377EB8","#E41A1C","#1101019c"),
   file_name = "rapport_evo_schema/graph/seq/seqplot.png",
   scenario = session_trans_2018,
   granularite = "séance",
@@ -204,11 +204,16 @@ data_management <- function(data){
       dp_mot = case_when(
         dp == "Z5101" ~ "Radiothérapie",
         dp == "Z5100" ~ "Séance de préparation à la RT",
-        dp == "Z511" ~ "Chimio",
+        dp == "Z511" & flag_immuno ==1 ~ "Immunothérapie" ,
+        dp == "Z511"  ~ "Chimio" ,
         chirurgie > 0 ~ "Chirurgie",
-        .default = "Autre" 
+        TRUE ~ "Autre" 
       )
-    )
+    ) 
+  # |> 
+  #   mutate(
+  #     dp_mot = if_else(dp == "Z511" & flag_immuno ==1,"Immunothérapie",dp_mot)
+  #   )
 
 }
   
@@ -274,7 +279,7 @@ prep_hippocampe <- function(data = Hippocampe,
     mutate(
       NB_RT_Ksein = first(NB_RT_Ksein),
       t0_date = if (first(t0_type) == "auto"){
-        min(date_entree[dp == "Z5100" | dp ==  "Z5101" | chirurgie > 0], na.rm = TRUE)
+        min(date_entree[dp == "Z5100" | dp ==  "Z5101" | dp ==  "Z511" | chirurgie > 0], na.rm = TRUE)
       } else if (first(t0_type) == "prep") {
         min(date_entree[dp == "Z5100"], na.rm = TRUE)
       } else if (first(t0_type) == "1st_rt") {
@@ -321,7 +326,7 @@ make_sequence_matrix <- function(prep_data,
   
   # 1. Combinaison des événements le même jour (Co-occurrences)   ###  daily_data <- prep_data |> summarise(State = if ("Z5101" %in% dp){"Z5101"} else {paste(sort(unique(dp)), collapse = "-")},.by = c(anonyme, day_rel))
   # Définition d'un ordre de priorité décroissant
-priority_order <- c( "Radiothérapie", "Chirurgie", "Chimio","Séance de préparation à la RT", "Autre", "repos")
+priority_order <- c( "Radiothérapie", "Chirurgie", "Immunothérapie","Chimio","Séance de préparation à la RT", "Autre", "repos")
 
 
 daily_data <- prep_data |> 
@@ -468,6 +473,7 @@ run_sequence_analysis <- function(seq_data,
       group = res_df$cluster,
       sortv = mds,
       ) + 
+      scale_color_manual(values = couleurs_etats) +
       labs(
         main = paste0("Séquences (", seq_distance,", Costs: ", cost_method, ", Indel: ", indel, ")")
     )

@@ -93,6 +93,8 @@ Pop_region_ancienne_femme = Population_total |> filter(GEO_OBJECT=="DEP" & SEX =
     .by = c(TIME_PERIOD, region_ancienne)
   )
 
+
+
 SAE_region_anc <- SAE_finess |>
   summarise(
     nb_rt_public = sum(nb_seance_rt[public_prive == "public"]),
@@ -109,158 +111,9 @@ RTpeute_par_femme = SAE_region_anc |>
   merge(Pop_region_ancienne_femme, by.x = c("region_ancienne","annee"), by.y =  c("region_ancienne","TIME_PERIOD"))
 
 
-part_public <- SAE_finess |>
-  summarise(
-    part_rt_public = sum(nb_seance_rt[public_prive == "public"]) /sum(nb_seance_rt),
-    part_traitement_public = sum(nb_traitement_rt[public_prive == "public"]) / sum(nb_traitement_rt),
-    part_rtpeute_public = sum(nb_rtpeute)/sum(nb_rtpeute_liberal + nb_rtpeute),
-    .by = c(region_ancienne,annee)
-  )
-
-
-
-# 1. Passage au format long
-part_public_long <- part_public |>
-  pivot_longer(
-    cols = starts_with("part_"), # ou c(part_rt_public, part_traitement_public, part_rtpeute_public)
-    names_to = "indicateur",
-    values_to = "valeur"
-  )
-
-# 2. Création du graphique
-SAE_part_publique = ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 1.5) + # Optionnel : ajoute des points sur les années pour plus de lisibilité
-  facet_wrap(~ region_ancienne) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) + # Met l'axe y en pourcentage
-  scale_color_manual(
-    values = c("#1f77b4", "#ff7f0e", "#2ca02c"), # Couleurs personnalisées (optionnel)
-    labels = c(
-      "part_rt_public" = "Séances RT",
-      "part_rtpeute_public" = "Radiothérapeutes",
-      "part_traitement_public" = "Traitements"
-    )
-  ) +
-  labs(
-    title = "Évolution de la part du secteur public par région",
-    subtitle = "Le nombre de radiothérapeute est en équivalent temps plein dans le publique",
-    x = "Année",
-    y = "Part du public",
-    color = "Indicateur"
-  ) +
-  theme_minimal() +
-  theme(
-    legend.position = "bottom",
-    axis.text.x = element_text(angle = 45, hjust = 1) # Incline les années si elles se chevauchent
-  )
-
-
-
-ggsave(
-  "rapport_evo_schema/graph/desc/SAE_part_publique.png",
-  plot = SAE_part_publique,
-  width = 12,
-  height = 10,
-  dpi = 300
-)
-
-
-part_public_fr <- SAE_finess |>
-  summarise(
-    part_rt_public = sum(nb_seance_rt[public_prive == "public"]) /sum(nb_seance_rt),
-    part_traitement_public = sum(nb_traitement_rt[public_prive == "public"]) / sum(nb_traitement_rt),
-    part_rtpeute_public = sum(nb_rtpeute)/sum(nb_rtpeute_liberal + nb_rtpeute),
-    .by = c(annee)
-  )
-
-# 1. Passage au format long
-part_public_fr_long <- part_public_fr |>
-  pivot_longer(
-    cols = starts_with("part_"), # ou c(part_rt_public, part_traitement_public, part_rtpeute_public)
-    names_to = "indicateur",
-    values_to = "valeur"
-  )
-
-# 2. Création du graphique
-SAE_part_publique_fr = ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 1.5) + 
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) + # Met l'axe y en pourcentage
-  scale_color_manual(
-    values = c("#1f77b4", "#ff7f0e", "#2ca02c"), # Couleurs personnalisées (optionnel)
-    labels = c(
-      "part_rt_public" = "Séances RT",
-      "part_rtpeute_public" = "Radiothérapeutes",
-      "part_traitement_public" = "Traitements"
-    )
-  ) +
-  labs(
-    title = "Évolution de la part du secteur public en France",
-    subtitle = "Le nombre de radiothérapeute est en équivalent temps plein dans le publique",
-    x = "Année",
-    y = "Part du public",
-    color = "Indicateur"
-  ) +
-  theme_minimal() +
-  theme(
-    legend.position = "bottom",
-    axis.text.x = element_text(angle = 45, hjust = 1) # Incline les années si elles se chevauchent
-  )
-
-
-
-ggsave(
-  "rapport_evo_schema/graph/desc/SAE_part_publique_fr.png",
-  plot = SAE_part_publique_fr,
-  width = 12,
-  height = 10,
-  dpi = 300
-)
-
-
-
 
 
 ## Map radiothérapeute pour 100 000 femmes
-
-# Chargement des packages nécessaires
-library(dplyr)
-library(sf)
-library(leaflet)
-library(htmltools)
-
-# Récupération des données spatiales (anciennes régions)
-url_geojson <- "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/regions-avant-redecoupage-2015.geojson"
-regions_sf <- st_read(url_geojson, quiet = TRUE) |> 
-  mutate(
-    nom = case_when(
-      code == "25" ~ "Basse_Normandie",
-      code == "21" ~ "Champagne_Ardenne",
-      code == "43" ~ "Franche_Comte",
-      code == "23" ~ "Haute_Normandie",
-      code =="91" ~ "Languedoc_Roussillon",
-      code =="73" ~ "Midi_Pyrenees",
-      code == "31" ~ "Nord_Pas_de_Calais",
-      code == "52" ~ "Pays_de_la_Loire",
-      code == "54" ~ "Poitou_Charentes",
-      code == "93" ~ "PACA",
-      code == "82" ~ "Rhone_Alpes",
-      code == "11" ~ "Ile_de_France",
-      code =="42" ~ "Alsace",
-      code == "72" ~ "Aquitaine",
-      code == "83" ~ "Auvergne",
-      code == "26" ~ "Bourgogne",
-      code == "53" ~ "Bretagne",
-      code == "24" ~ "Centre",
-      code == "94" ~ "Corse",
-      code == "74" ~ "Limousin",
-      code == "41" ~ "Lorraine",
-      code == "22" ~ "Picardie"
-    )
-  )
-
-
-        
 # Jointure et calcul du taux pour 100 000 femmes
 donnees_carte <- RTpeute_par_femme |>
   filter(annee == 2025) |>  
@@ -269,54 +122,3 @@ donnees_carte <- RTpeute_par_femme |>
     densite_rt = (nb_rtpeute_public / Pop_region_ancienne) * 100000
   )
 
-
-
-#  Jointure avec les polygones spatiaux
-# Attention : il manque les drom com
-map_data <- regions_sf |>
-  left_join(donnees_carte, by = c("nom" = "region_ancienne"))
-
-# 5. Création de la palette de couleurs (type YlOrRd)
-pal <- colorNumeric(
-  palette = "YlOrRd", 
-  domain = map_data$densite_rt,
-  na.color = "transparent"
-)
-
-# 6. Préparation du texte de l'infobulle (survol de la souris)
-labels <- sprintf(
-  "<strong>Région : %s</strong><br/>Densité : %g pour 100 000 femmes<br/>Effectif : %g radiothérapeutes",
-  map_data$nom, 
-  round(map_data$densite_rt, 2),
-  map_data$nb_rtpeute
-) |> lapply(htmltools::HTML)
-
-# 7. Affichage de la carte interactive
-leaflet(map_data) |>
-  addProviderTiles(providers$CartoDB.Positron) |> # Fond de carte clair et épuré
-  addPolygons(
-    fillColor = ~pal(densite_rt),
-    weight = 1,
-    opacity = 1,
-    color = "white", # Bordures blanches entre les régions
-    fillOpacity = 0.8,
-    highlightOptions = highlightOptions(
-      weight = 3,
-      color = "#666",
-      fillOpacity = 1,
-      bringToFront = TRUE
-    ),
-    label = labels,
-    labelOptions = labelOptions(
-      style = list("font-weight" = "normal", padding = "3px 8px"),
-      textsize = "14px",
-      direction = "auto"
-    )
-  ) |>
-  addLegend(
-    pal = pal, 
-    values = ~densite_rt, 
-    opacity = 0.8, 
-    title = "Radiothérapeutes<br>pour 100k femmes",
-    position = "bottomright"
-  )

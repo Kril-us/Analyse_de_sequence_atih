@@ -18,6 +18,12 @@ library(broom.mixed)
 library(lme4)
 library(sjPlot)
 
+# graph données SAE
+library(sf)
+library(leaflet)
+library(htmltools)
+
+
 ## Plus gros centre de RT france
 # 750160012
 # 920000460
@@ -35,6 +41,18 @@ library(sjPlot)
 # Autres objets
 
 ordre_semestre = c("2018-S1", "2018-S2","2019-S1", "2019-S2","2020-S1", "2020-S2","2021-S1", "2021-S2","2022-S1", "2022-S2","2023-S1", "2023-S2","2024-S1", "2024-S2","2025-S1", "2025-S2","2026-S1", "2026-S2","2027-S1", "2027-S2")
+
+# palette de couleur pour les états de l'analyse de séquence
+
+couleurs_etats= c(
+  "repos" = "#f0a855",
+  "Autre" ="#4DAF4A",
+  "Chimio" = "#E41A1C",
+  "Chirurgie" = "#984EA3", 
+  "Radiothérapie" = "#377EB8", 
+  "Séance de préparation à la RT" = "#f0e555",
+  "Immunothérapie" = "#1101019c"
+)
 
 # palette de couleur pour les groupes de fractions
 couleurs_groupes_court <- c(
@@ -179,6 +197,36 @@ regions_departements_anciennes <- list(
 
 ref_table_ancienne <- stack(regions_departements_anciennes)
 
+# Récupération des données spatiales (anciennes régions)
+url_geojson <- "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/regions-avant-redecoupage-2015.geojson"
+regions_sf <- st_read(url_geojson, quiet = TRUE) |> 
+  mutate(
+    nom = case_when(
+      code == "25" ~ "Basse_Normandie",
+      code == "21" ~ "Champagne_Ardenne",
+      code == "43" ~ "Franche_Comte",
+      code == "23" ~ "Haute_Normandie",
+      code =="91" ~ "Languedoc_Roussillon",
+      code =="73" ~ "Midi_Pyrenees",
+      code == "31" ~ "Nord_Pas_de_Calais",
+      code == "52" ~ "Pays_de_la_Loire",
+      code == "54" ~ "Poitou_Charentes",
+      code == "93" ~ "PACA",
+      code == "82" ~ "Rhone_Alpes",
+      code == "11" ~ "Ile_de_France",
+      code =="42" ~ "Alsace",
+      code == "72" ~ "Aquitaine",
+      code == "83" ~ "Auvergne",
+      code == "26" ~ "Bourgogne",
+      code == "53" ~ "Bretagne",
+      code == "24" ~ "Centre",
+      code == "94" ~ "Corse",
+      code == "74" ~ "Limousin",
+      code == "41" ~ "Lorraine",
+      code == "22" ~ "Picardie"
+    )
+  )
+
 # Populations des régions en vigueur au 1er janvier 2026 (en habitant)
 
 population <- data.frame(
@@ -216,6 +264,7 @@ population <- data.frame(
     1828465
   )
 )
+
 
 
 # FINESS Géographiques
