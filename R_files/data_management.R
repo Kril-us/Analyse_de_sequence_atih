@@ -69,7 +69,8 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   mutate(
     semestre_incidence = factor(
       paste0(year(date_incidence), "-S", semester(date_incidence)),
-      levels = ordre_semestre
+      levels = ordre_semestre,
+      ordered = T
     )
   ) %>%
   mutate(
@@ -130,13 +131,15 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   mutate(
     GROUPE_NB_RTsein_court = cut(
       NB_RT_Ksein,
-      breaks = c(0, 12, 24, 34, 100),
+      breaks = c(0, 4, 5, 13, 24, 34, 100),
       include.lowest = TRUE, # Pour inclure le chiffre 1 dans le premier groupe
       labels = c(
-        "ultra (0-12)",
+        "exceptions (<5,6-13,>34)",
+        "ultra (5)",
+        "exceptions (<5,6-13,>34)",
         "hypo modéré (13-24)",
         "normo (25-34)",
-        "trop long (>34)"
+        "exceptions (<5,6-13,>34)"
       )
     ),
     GROUPE_NB_RTsein_moyen = cut(
@@ -170,7 +173,7 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
     taille_centre = factor(
       taille_centre,
       levels = c(
-        "Petit centre (50 - 150)",
+        "Petit centre (<150)",
         "Centre moyen (150 - 240)",
         "Gros centre (>= 240)"
       )
