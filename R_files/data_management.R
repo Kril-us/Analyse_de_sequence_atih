@@ -65,14 +65,13 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   mutate(
     date_incidence = as.Date(date_incidence, format = "%Y-%m-%d")
   ) |>
-  # On associe à chaque Hôpital et chaque patiente à sa région
-  mutate(
-    semestre_incidence = factor(
-      paste0(year(date_incidence), "-S", semester(date_incidence)),
-      levels = ordre_semestre,
-      ordered = T
-    )
-  ) %>%
+    mutate(
+  semestre_incidence = factor(
+    paste0(year(date_incidence), "-S", semester(date_incidence)),
+    levels = ordre_semestre
+  )
+) %>%
+    # On associe à chaque Hôpital et chaque patiente à sa région
   mutate(
     dep = substr(finessGeoDP, 1, 2),
     dep_patiente = substr(codeGeo, 1, 2),
@@ -261,7 +260,6 @@ proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
     region = ref_table$ind[match(dep, ref_table$values)],
     region_ancienne = ref_table_ancienne$ind[match(dep, ref_table_ancienne$values)]
   )
-
 
 chir_incidence_reg <- proxy_incidence %>%
   select(semestre_incidence, region_ancienne) %>%

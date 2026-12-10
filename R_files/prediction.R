@@ -100,19 +100,19 @@ cc <- Hippo %>%
 
 
 modele_complet <- glmer(
-  prt ~ tech_RT +
-    densite_rt_label +
-    categ_pmsi +
-    age +
-    distance +
+  prt ~ 
+    # densite_rt_label + # indice d'accès au soin
     # immuno +
     # HER2plus +
     #tps_min_2 +
-    type_cancer +
     # curage + -> trop de curage pour qu'il y ait 
+    tech_RT +
+    categ_pmsi +
+    age +
+    distance +
+    type_cancer +
     type_chirurgie +
     top_chimio_neo_adjuvante +
-    # indice d'accès au soin
     (1 | finessGeoDP),
   data = cc,
   family = binomial(link = "logit"),
@@ -140,8 +140,9 @@ tableau <- tbl_regression(
   label = list(
     tech_RT ~ "Technique de RT",
     categ_pmsi ~ "Statut de l'établissement",
-    age ~ "Classe d'âge",
-    tps_min ~ "Temps de trajet",
+    age ~ "Age",
+    distance ~ "distance (km)",
+    # tps_min ~ "Temps de trajet",
     type_cancer ~ "Type de cancer",
     type_chirurgie ~ "Chirurgie",
     top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante"
@@ -164,15 +165,9 @@ tableau <- tbl_regression(
     )
   )
 
-# Afficher dans RStudio
-tableau
 
 saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique.rds")
 
-# 3. Exportation pour ta présentation (choisis l'une des deux options)
-# Option A : Tableau PowerPoint natif et modifiable (recommandé)
-as_flex_table(tableau) |>
-  flextable::save_as_pptx(path = "rapport_evo_schema/tableau/reg_hierarchique.png")
 
 
 
@@ -202,44 +197,3 @@ as_flex_table(tableau) |>
 
 
 
-
-
-## log regression ----
-
-
-
-log_etab_ultra <- log_etab |>
-  filter(
-    semestre_incidence == "2025-S1" &
-      GROUPE_NB_RTsein_moyen %in% c("normo (25-27)", "normo + boost (28-34)")
-  )
-# 3. Ajustement de la régression logistique
-modele_log <- glm(
-  bin_seuil ~ type_etab + taille_centre,
-  data = log_etab_ultra,
-  family = binomial(link = "logit")
-)
-
-# 4. Diagnostic : Vérification de la colinéarité (VIF)
-# Une valeur > 5 (ou 10) alerte sur une forte redondance entre covariables
-vif(modele_log)
-
-# 5. Extraction rapide des Odds Ratios et p-values (format tableau brut)
-resultats_or <- tidy(modele_log, exponentiate = TRUE, conf.int = TRUE)
-print(resultats_or)
-
-# 6. Tableau prêt pour publication / rapport médical avec gtsummary
-tableau_final <- tbl_regression(modele_log, exponentiate = TRUE) %>%
-  add_global_p() %>% # p-value globale pour chaque variable catégorielle
-  bold_p(t = 0.05) %>% # met en gras les résultats significatifs
-  bold_labels()
-
-tableau_final
-
-
-# Régression simple ou multiple
-modele <- lm(NB_RT_Ksein ~ region + taille_centre + type_etab, data = Hippo)
-summary(modele)
-
-modele_log <- glm(NB_RT_Ksein ~ region + type_etab, data = Hippo)
-summary(modele_log)
