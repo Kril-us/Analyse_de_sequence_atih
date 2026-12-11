@@ -13,8 +13,6 @@ source("R_files/data_management.R")
 # Données SAE
 source("R_files/anal_SAE.R")
 
-# Prediction régression hiérarchique
-source("R_files/prediction.R")
 
 
 #  checks
@@ -26,6 +24,8 @@ FINI
 \n=======================================================================")
 beep("shotgun")
 
+# Prediction régression hiérarchique
+source("R_files/prediction.R")
 
 
 # graphiques

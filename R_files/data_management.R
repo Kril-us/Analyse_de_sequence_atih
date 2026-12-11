@@ -195,16 +195,7 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
       ghm2 == "28Z11Z" ~ "Techniques spéciales",
 
       # Résiduels, hospitalisations générales et erreurs de groupage
-      ghm2 %in%
-        c(
-          "17K041",
-          "17K042",
-          "17K043",
-          "17K044",
-          "28Z25Z",
-          "90Z02Z",
-          "17C082"
-        ) ~ "Autre / Non spécifique",
+      ghm2 %in% c("17K041","17K042","17K043","17K044","28Z25Z","90Z02Z","17C082") ~ "Autre / Non spécifique",
 
       TRUE ~ "Non classé"
     ),

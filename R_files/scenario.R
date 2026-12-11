@@ -46,7 +46,7 @@ plot(as.dendrogram(session_trans_2025$plots$dendo), leaflab="none")
 plot(sort(session_trans_2025$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xlab="nb de classes", ylab="inertie")
 
 seqplot(
-  type = "I",
+  type = "d",
   session_trans_2025$seq_obj,
   group = session_trans_2025$clusters$cluster,
   sortv = session_trans_2025$mds#,
@@ -55,7 +55,7 @@ seqplot(
   # ylab = "Séquences individuelles",
   # with.legend = position_legend,
   # cex.legend = taille_legend
-)
+) + scale_color_manual(values = couleurs_etats)
 
 ### enregistrement seqplot ###
 seq_save(
@@ -302,12 +302,12 @@ plot(sort(week_ham_2025$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xl
 
 ### enregistrement seqplot ###
 seq_save(
-  c("#4DAF4A", "#E41A1C", "#984EA3","#47bec7", "#377EB8", "#f0a855","#f0e555"),
-  "rapport_evo_schema/graph/seq/test/ham_25_seqd.png",
+  c("#4DAF4A", "#E41A1C", "#984EA3","#f0e555", "#377EB8", "#f0a855","#47bec7"),
+  "rapport_evo_schema/graph/seq/test/ham_25_seqii.png",
   week_ham_2025,
   "semaine",
   "2025-S1",
-  "d",
+  "I",
   "auto",
   20, 14,
   2

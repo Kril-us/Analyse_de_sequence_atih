@@ -562,6 +562,8 @@ ggsave(
 #   )
 
 
+
+
 ## Par type de technique de RT----
 
 tech_rt_line <- Hippo %>%
@@ -701,6 +703,51 @@ ggsave(
   dpi = 300
 )
 
+
+area_tech_rt_fr <- Hippo %>%
+  summarise(
+    total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE),
+    .by = c(semestre_incidence, tech_RT)
+  ) %>%
+  complete( semestre_incidence, tech_RT, fill = list(total_rt = 0)) %>%
+  mutate(
+    pourcent = total_rt / sum(total_rt),
+    .by = c(semestre_incidence)
+  ) %>%
+  filter_out(
+    tech_RT %in% c("Curiethérapie",  "Non classé")
+  ) %>%
+  ggplot(aes(
+    x = semestre_incidence,
+    y = pourcent,
+    fill = tech_RT,
+    group = tech_RT
+  )) + 
+  # Ligne propre à la région
+  geom_area(color = "black", linewidth = 0.2) +
+  # facet_wrap(~region, scales = "free_y") +
+  scale_y_continuous(labels = label_number(big.mark = " ")) +
+  scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
+  scale_fill_manual(values = couleur_tech_rt) +
+  labs(
+    title = "Evolution de la technique utilisé en radiothérapie dans le cancer du sein",
+    x = "Semestre",
+    y = "Pourcentage de patientes",
+    fill = "Type de technique"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+ggsave(
+  "rapport_evo_schema/graph/desc/area_tech_rt_fr.png",
+  plot = area_tech_rt_fr,
+  width = 9,
+  height = 10,
+  dpi = 300
+)
 
 
 
