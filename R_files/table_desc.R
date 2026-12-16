@@ -61,7 +61,8 @@ tab1 <- Hippo_tab %>%
     tech_RT,
     categ_pmsi,
     taille_centre,
-    tps_min
+    tps_min,
+    HER2plus
   ) %>%
   tbl_summary(
     by = schema_RT,
@@ -84,7 +85,8 @@ tab1 <- Hippo_tab %>%
       tech_RT       ~ "Technique de radiothérapie",
       categ_pmsi    ~ "Statut de l'établissement",
       taille_centre ~ "Volume d'activité du centre",
-      tps_min       ~ "Temps de trajet (min), médiane (IQR)"
+      tps_min       ~ "Temps de trajet (min), médiane (IQR)",
+      HER2plus ~ "HER2plus"
     )
   ) %>%
   # Ajouter la colonne Total en premier (comme sur l'image)
@@ -129,6 +131,7 @@ saveRDS(tab1_gt, file = "rapport_evo_schema/tableau/desc_general.rds")
 # 1. Préparation des variables pour le tableau descriptif
 Hippo_tab <- Hippo %>%
   mutate(
+    HER2plus = if_else(HER2plus ==1,"HER2+","absence", missing="absence"),
   # Création des groupes de séances
     GROUPE_NB_RTsein_ = cut(
       NB_RT_Ksein,
@@ -184,7 +187,8 @@ tab2 <- Hippo_tab %>%
     tech_RT,
     categ_pmsi,
     taille_centre,
-    tps_min
+    tps_min,
+    HER2plus
   ) %>%
   tbl_summary(
     by = annee_cat,
@@ -207,7 +211,8 @@ tab2 <- Hippo_tab %>%
       tech_RT       ~ "Technique de RT",
       categ_pmsi    ~ "Statut établissement",
       taille_centre ~ "Volume d'activité du centre",
-      tps_min       ~ "Médiane du temps de trajet"
+      tps_min       ~ "Médiane du temps de trajet",
+      HER2plus ~ "HER2plus"
     )
   ) %>%
   # Ajouter la colonne Total en premier (comme sur l'image)

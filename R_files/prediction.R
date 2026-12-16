@@ -24,8 +24,8 @@ cc <- Hippo %>%
     HER2plus
   )) |>
   mutate(
-    immuno = if_else(immuno ==1,"Immuno","absence"),
-    HER2plus = if_else(HER2plus ==1,"HER2+","absence"),
+    immuno = if_else(immuno ==1,"Immuno","absence", missing="absence"),
+    HER2plus = if_else(HER2plus ==1,"HER2+","absence", missing="absence"),
     tech_RT = if_else(
       tech_RT == "Autre / Non spécifique" | tech_RT =="Non classé",
       "RT 3D",
@@ -102,8 +102,8 @@ cc <- Hippo %>%
 modele_complet <- glmer(
   prt ~ 
     # densite_rt_label + # indice d'accès au soin
-    # immuno +
-    # HER2plus +
+    immuno +
+    HER2plus +
     #tps_min_2 +
     # curage + -> trop de curage pour qu'il y ait 
     tech_RT +

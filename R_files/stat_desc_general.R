@@ -27,8 +27,7 @@ p <- Hippo %>%
   #  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis")
   scale_color_manual(values = couleurs_groupes_court) +
   labs(
-    title = "Évolution des schémas de radiothérapie par région et par type de fraction",
-    subtitle = "Les traitements de plus de 34 RT ne sont pas comptés (<1%)",
+    title = "Évolution nombre de patientes par schémas de radiothérapie et par région",
     x = "Semestre",
     y = "Nombre de patientes",
     color = "Groupe de fraction"
@@ -212,7 +211,7 @@ part_rt_taille_etab <- Hippo %>%
   scale_y_continuous(labels = label_number(big.mark = " ")) +
   scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
   labs(
-    title = "Evolution du schéma de RT en fonction de la volumétrie de l'établissement",
+    title = "Evolution du schéma de radiothérapie en fonction de la volumétrie de l'établissement",
     x = "Semestre",
     y = "Pourcentage de patientes",
     fill = "Type de fraction"
@@ -273,7 +272,7 @@ ggsave(
   "rapport_evo_schema/graph/desc/line_rt_taille_etab.png",
   plot = line_rt_taille_etab,
   width = 9,
-  height = 7.5,
+  height = 5,
   dpi = 300
 )
 
@@ -304,7 +303,7 @@ rt_typ_etab <- Hippo %>%
   scale_x_discrete(breaks = function(x) x[seq(1, length(x), by = 2)]) +
   scale_color_manual(values = couleurs_groupes_court) +
   labs(
-    title = "Évolution des schémas de radiothérapie par type d'hôpital'",
+    title = "Évolution des schémas de radiothérapie par type d'hôpital",
     x = "Année",
     y = "Nombre de patientes",
     color = "Groupe de fraction"
@@ -319,8 +318,8 @@ rt_typ_etab <- Hippo %>%
 ggsave(
   "rapport_evo_schema/graph/desc/rt_typ_etab.png",
   plot = rt_typ_etab,
-  width = 8,
-  height = 4,
+  width = 8.5,
+  height = 7,
   dpi = 300
 )
 
@@ -349,7 +348,7 @@ part_rt_categ_pmsi <- Hippo %>%
   facet_wrap(~categ_pmsi, scales = "free_y") +
   labs(
     title = "Nombre de séances de radiothérapie par échelle d'établissement",
-    subtitle = "Le nombre de patientes passées en RT définie la taille de l'etablissement",
+    subtitle = "Le nombre de patientes passées en radiothérapie définie la taille de l'etablissement",
     x = "Année",
     y = "Nombre de patientes",
     fill = "Type de fraction"
@@ -744,8 +743,8 @@ area_tech_rt_fr <- Hippo %>%
 ggsave(
   "rapport_evo_schema/graph/desc/area_tech_rt_fr.png",
   plot = area_tech_rt_fr,
-  width = 9,
-  height = 10,
+  width = 10,
+  height = 8,
   dpi = 300
 )
 
@@ -872,8 +871,7 @@ tech_speciales_line <- Hippo %>% filter(ghm2 == "28Z11Z") |>
   #  scale_color_brewer(palette = "Set1") + # Palette contrastée (ou "Dark2", "Viridis")
   scale_color_manual(values = couleurs_groupes_moyen) +
   labs(
-    title = "Évolution des schémas de radiothérapie par région et par type de fraction",
-    subtitle = "Les traitements de plus de 34 RT ne sont pas comptés (<1%)",
+    title = "Évolution du nombre de patientes par schémas de radiothérapie et par région",
     x = "Semestre",
     y = "Nombre de patientes",
     color = "Groupe de fraction"

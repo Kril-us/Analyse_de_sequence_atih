@@ -205,6 +205,7 @@ data_management <- function(data){
         dp == "Z5101" ~ "Radiothérapie",
         dp == "Z5100" ~ "Séance de préparation à la RT",
         dp == "Z511" & flag_immuno ==1 ~ "Immunothérapie" ,
+        dp == "Z511" & (flag_Trastu ==1 | flag_Pertu) ~ "Autre" ,
         dp == "Z511"  ~ "Chimio" ,
         chirurgie > 0 ~ "Chirurgie",
         TRUE ~ "Autre" 
@@ -473,8 +474,9 @@ run_sequence_analysis <- function(seq_data,
       group = res_df$cluster,
       sortv = mds,
       ) + 
-      scale_color_manual(values = couleurs_etats) +
+      # scale_color_manual(values = couleurs_etats) +
       labs(
+        title = paste0(nb_cluster," cluster"),
         main = paste0("Séquences (", seq_distance,", Costs: ", cost_method, ", Indel: ", indel, ")")
     )
     

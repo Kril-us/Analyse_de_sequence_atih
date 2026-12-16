@@ -168,3 +168,5 @@ leaflet(map_data) |>
     title = "Radiothérapeutes<br>pour 100k femmes",
     position = "bottomright"
   )
+
+saveRDS(map_data, file = "rapport_evo_schema/tableau/map_data_rt_2025.rds")
