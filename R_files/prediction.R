@@ -21,69 +21,63 @@ cc <- Hippo %>%
     distance,
     region_ancienne,
     immuno,
-    HER2plus
+    Trastu
   )) |>
   mutate(
     immuno = if_else(immuno ==1,"Immuno","absence", missing="absence"),
-    HER2plus = if_else(HER2plus ==1,"HER2+","absence", missing="absence"),
-    tech_RT = if_else(
-      tech_RT == "Autre / Non spécifique" | tech_RT =="Non classé",
-      "RT 3D",
-      tech_RT
-    ),
+    Trastu = if_else(Trastu ==1,"HER2+","absence", missing="absence"),
+    tech_RT = if_else(tech_RT == "Autre / Non spécifique" | tech_RT =="Non classé","RT 3D",tech_RT, missing = "RT 3D"),
     age = case_when(
       age <= 50 ~ "<51",
       age > 50 & age < 70 ~ "50 - 70",
-      age > 69 ~ "> 69"
+      age > 69 ~ "> 69",
+      TRUE ~ "50 - 70"
     ),
     tps_min_1 = case_when(
       tps_min < 20 ~ "court(<20)",
       tps_min >= 20 & tps_min < 40 ~ "moyen(20-40)",
-      tps_min >= 40 ~ "long(>40)"
+      tps_min >= 40 ~ "long(>40)",
+      TRUE ~ "court(<20)"
     ),
     tps_min_2 = case_when(
       tps_min < 40 ~ "<40 minutes",
-      tps_min >= 40 ~ ">40 minutes"
+      tps_min >= 40 ~ ">40 minutes",
+      TRUE ~ "<40 minutes"
     ),
     distance = case_when(
       distance < 20 ~ "<8km",
       distance >= 20 & distance < 40 ~ "20-40km",
-      distance >= 40 ~ ">40km"
+      distance >= 40 ~ ">40km",
+      TRUE ~ "20-40km"
     ),
     type_chirurgie = case_when(
       tumorectomie == 1 & mastectomie == 1 ~ "Les deux",
       tumorectomie == 0 & mastectomie == 1 ~ "Mastectomie",
       tumorectomie == 1 & mastectomie == 0 ~ "Tumorectomie",
-      tumorectomie == 0 & mastectomie == 0 ~ "Aucune"
+      tumorectomie == 0 & mastectomie == 0 ~ "Aucune",
+      TRUE ~ "Aucune"
     ),
-    type_chirurgie = factor(
-      type_chirurgie, levels = c(
-        "Tumorectomie","Mastectomie", "Les deux", "Aucune"
-      )
-    ),
+    type_chirurgie = factor(type_chirurgie, levels = c("Tumorectomie","Mastectomie", "Les deux", "Aucune" )),
     curage = case_when(
       curage == 0 ~ "Absence",
-      curage == 1 ~ "curage"
+      curage == 1 ~ "curage",
+      TRUE ~ "Absence"
     ),
     top_chimio_neo_adjuvante = case_when(
       top_chimio_neo_adjuvante == 1 ~ "oui",
       top_chimio_neo_adjuvante == 0 ~ "non"
     )
   ) |>
-  filter(
-    (semestre_incidence == "2025-S1" | semestre_incidence == "2024-S2") &
-      tech_RT != "Curiethérapie"
-  ) |>
-  mutate(
-    prt = if_else(NB_RT_Ksein < 25, 1, 0)
-  ) |>
-  merge(donnees_carte[c("region_ancienne","densite_rt")], by.x = "region_ancienne", by.y = "region_ancienne") |> 
-  mutate(
-    densite_rt_label = case_when(
-      densite_rt<1.5 ~ "<1.5 radiothérapeutes/100k femmes", 
-      densite_rt>1.5 ~ ">1.5 radiothérapeutes/100k femmes"
-    ) 
-  )
+  filter((semestre_incidence == "2025-S1" | semestre_incidence == "2024-S2") &tech_RT != "Curiethérapie") |>
+  mutate(prt = if_else(NB_RT_Ksein < 25, 1, 0)) 
+# |>
+#   merge(donnees_carte[c("region_ancienne","densite_rt")], by.x = "region_ancienne", by.y = "region_ancienne") |> 
+#   mutate(
+#     densite_rt_label = case_when(
+#       densite_rt<1.5 ~ "<1.5 radiothérapeutes/100k femmes", 
+#       densite_rt>1.5 ~ ">1.5 radiothérapeutes/100k femmes"
+#     ) 
+#   )
 
 # modele_nul <- glmer(
 #   prt ~ (1 | finessGeoDP),
@@ -103,7 +97,7 @@ modele_complet <- glmer(
   prt ~ 
     # densite_rt_label + # indice d'accès au soin
     immuno +
-    HER2plus +
+    Trastu +
     #tps_min_2 +
     # curage + -> trop de curage pour qu'il y ait 
     tech_RT +

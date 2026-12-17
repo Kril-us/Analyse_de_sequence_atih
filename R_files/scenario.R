@@ -4,7 +4,7 @@
 
 #### 2018 ---- 
 # 9 clusters
-session_trans_2018 <- Hippo_2018 |> filter(semestre_incidence == "2018-S1" & NB_RT_Ksein <40) %>% 
+session_trans_2018 <- Hippo_2018 |> filter(semestre_incidence == "2018-S1" ) %>% 
     prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
         run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 9, seq_distance ="OMstran", otto = 0.5)
@@ -14,7 +14,7 @@ session_trans_2018 <- Hippo_2018 |> filter(semestre_incidence == "2018-S1" & NB_
 
 #### 2025 ----
 # 7 clusters
-session_trans_2025 <- Hippo_2025 |> filter(semestre_incidence == "2025-S1" & NB_RT_Ksein <40) %>% 
+session_trans_2025 <- Hippo_2025 |> filter(semestre_incidence == "2025-S1") %>% 
     prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
         run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 9, seq_distance ="OMstran", otto = 0.5,missing = F)
@@ -24,8 +24,8 @@ session_trans_2025 <- Hippo_2025 |> filter(semestre_incidence == "2025-S1" & NB_
 ### jour HAM ----
 # 10 clusters
 jour_ham_2018 <- Hippo_2018 |> 
-  filter(semestre_incidence == "2018-S1" & NB_RT_Ksein < 40) |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  filter(semestre_incidence == "2018-S1" ) |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "day", max_time = 365, state_absence = "repos") |> 
   run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 10, seq_distance = "HAM")
 
@@ -33,8 +33,8 @@ jour_ham_2018 <- Hippo_2018 |>
 
 # 10 clusters
 jour_ham_2025 <- Hippo_2025 |> 
-  filter(semestre_incidence == "2025-S1" & NB_RT_Ksein < 40) |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  filter(semestre_incidence == "2025-S1") |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "day", max_time = 400, state_absence = "repos") |> 
   run_sequence_analysis(cost_method = "CONSTANT",  cval = 2, nb_cluster = 10, seq_distance = "HAM")
 
@@ -43,8 +43,8 @@ jour_ham_2025 <- Hippo_2025 |>
 ##### HAM----
 # 8 clusters
 WEEK_ham_2018 <- Hippo_2018 |> 
-  filter(semestre_incidence == "2018-S1" & NB_RT_Ksein < 40) |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  filter(semestre_incidence == "2018-S1") |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "week", max_time = 365, state_absence = "repos") |>  
   run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 8, seq_distance = "HAM")
 
@@ -52,7 +52,7 @@ WEEK_ham_2018 <- Hippo_2018 |>
 # 8 clusters
 week_ham_2025 <- Hippo_2025 |> 
   filter(semestre_incidence == "2025-S1") |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "week", max_time = 365, state_absence = "repos") |> 
   run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 8, seq_distance = "HAM")
 
@@ -70,10 +70,10 @@ week_ham_2025 <- Hippo_2025 |>
 
 #### 2018 ---- 
 # 9 clusters
-session_trans_2018 <- Hippo_2018 |> filter( semestre_incidence == "2018-S1" & NB_RT_Ksein <40) %>% 
+session_trans_2018 <- Hippo_2018 |> filter( mois_incidence == "2018-2" ) %>% 
     prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
-        run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 9, seq_distance ="OMstran", otto = 0.5)
+        run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 7, seq_distance ="OMstran", otto = 0.5)
 
 print(session_trans_2018$plots$seq)
 print(session_trans_2018$plots$rt_count)
@@ -96,15 +96,37 @@ seq_save(
 ggsave("rapport_evo_schema/graph/seq/seance/18_rt_count.png", plot = session_trans_2018$plots$rt_count, width = 7.5, height = 6, dpi = 300)
 
 
+seqplot(
+  type = "d",
+  session_trans_2018$seq_obj,
+  group = session_trans_2018$clusters$cluster,
+  sortv = session_trans_2018$mds#,
+  # main = paste0("Trajectoires individuelles par cluster (",intervalle,")"),
+  # xlab = paste0("Position dans la séquence (",granularite,")"),
+  # ylab = "Séquences individuelles",
+  # with.legend = position_legend,
+  # cex.legend = taille_legend
+) + scale_color_manual(values = couleurs_etats)
 
-
+Hippo_2025 = Hippo_2025 |> 
+    mutate(
+      dp_mot = case_when(
+        dp == "Z5101" ~ "Radiothérapie",
+        dp == "Z5100" ~ "Séance de préparation à la RT",
+        dp == "Z511" & flag_immuno ==1 ~ "Immunothérapie" ,
+        dp == "Z511" & (flag_Trastu ==1 ) ~ "Trastuzumab" ,
+        dp == "Z511"  ~ "Chimio" ,
+        chirurgie > 0 ~ "Chirurgie",
+        TRUE ~ "Autre" 
+      )
+    ) 
 
 #### 2025 ----
 # 7 clusters
-session_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2" & NB_RT_Ksein <40) %>% 
-    prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = F, filter_dp = c("Z5101","Z5100", "Z511")) |> 
+session_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2") %>% 
+    prep_hippocampe(label_clean = dp_mot_long, t0_type = "auto", keep_breast_cancer_only = T, filter_dp = c("Z5101","Z5100", "Z511"), filter_out = c("Autre"), chimio_adju_RT = F) |> 
       make_sequence_matrix(granularity = "session", max_time = 60, state_absence = FALSE) |> 
-        run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 9, seq_distance ="OMstran", otto = 0.5,missing = F)
+        run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 7, seq_distance ="OMstran", otto = 0.5,missing = F)
 
 print(session_trans_2025$plots$seq)
 print(session_trans_2025$plots$rt_count)
@@ -200,26 +222,20 @@ ggsave("rapport_evo_schema/graph/seq/jour/trans_25_rt_count.png", plot = jour_tr
 ### jour HAM ----
 # 10 clusters
 jour_ham_2018 <- Hippo_2018 |> 
-  filter(mois_incidence == "2018-2" & NB_RT_Ksein < 40) |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  filter(mois_incidence == "2018-2" ) |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "day", max_time = 365, state_absence = "repos") |> 
-  run_sequence_analysis(
-    cost_method = "CONSTANT", 
-    cval = 2, 
-    nb_cluster = 10, 
-    seq_distance = "HAM"
-  )
+  run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 10, seq_distance = "HAM")
 
 print(jour_ham_2018$plots$seq)
 print(jour_ham_2018$plots$rt_count)
 plot(as.dendrogram(jour_ham_2018$plots$dendo), leaflab="none")
 plot(sort(jour_ham_2018$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xlab="nb de classes", ylab="inertie")
 
-seqplot(
-  type = "d",
+ggseqdplot(
   jour_ham_2018$seq_obj,
   group = jour_ham_2018$clusters$cluster,
-  sortv = jour_ham_2018$mds#,
+  # sortv = jour_ham_2018$mds#,
   # main = paste0("Trajectoires individuelles par cluster (",intervalle,")"),
   # xlab = paste0("Position dans la séquence (",granularite,")"),
   # ylab = "Séquences individuelles",
@@ -244,21 +260,17 @@ ggsave("rapport_evo_schema/graph/seq/jour/ham_18_rt_count.png", plot = jour_ham_
 
 # 10 clusters
 jour_ham_2025 <- Hippo_2025 |> 
-  filter(mois_incidence == "2025-2" & NB_RT_Ksein < 40) |> 
+  filter(mois_incidence == "2025-2" ) |> 
   prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "day", max_time = 400, state_absence = "repos") |> 
-  run_sequence_analysis(
-    cost_method = "CONSTANT", 
-    cval = 2, 
-    nb_cluster = 10, 
-    seq_distance = "HAM"
-  )
+  run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 10, seq_distance = "HAM")
+
 print(jour_ham_2025$plots$seq)
 print(jour_ham_2025$plots$rt_count)
 plot(as.dendrogram(jour_ham_2025$plots$dendo), leaflab="none")
 plot(sort(jour_ham_2025$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xlab="nb de classes", ylab="inertie")
 
-ggseqiplot(
+ggseqdplot(
   jour_ham_2025$seq_obj,
   group = jour_ham_2025$clusters$cluster,
   # sortv = jour_ham_2025$mds#,
@@ -314,10 +326,10 @@ ggsave("rapport_evo_schema/graph/seq/week/trans_18_rt_count.png", plot = week_tr
 
 
 #### 2025 ----
-week_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2" & NB_RT_Ksein <40) |> 
+week_trans_2025 <- Hippo_2025 |> filter( mois_incidence == "2025-2") |> 
   prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = F) |> 
   make_sequence_matrix(granularity = "week", max_time = 700, state_absence = 'repos') |> 
-  run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 11, seq_distance ="OMstran", missing = F, step = 1, otto = 0.5)
+  run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 4, seq_distance ="OMstran", missing = F, step = 1, otto = 0.5)
 
 print(week_trans_2025$plots$seq)
 print(week_trans_2025$plots$rt_count)
@@ -344,14 +356,9 @@ ggsave("rapport_evo_schema/graph/seq/week/trans_25_rt_count.png", plot = week_tr
 # 8 clusters
 WEEK_ham_2018 <- Hippo_2018 |> 
   filter(mois_incidence == "2018-2" & NB_RT_Ksein < 40) |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "week", max_time = 365, state_absence = "repos") |> 
-  run_sequence_analysis(
-    cost_method = "CONSTANT", 
-    cval = 2, 
-    nb_cluster = 8, 
-    seq_distance = "HAM"
-  )
+  run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 9, seq_distance = "HAM")
 
 print(WEEK_ham_2018$plots$seq)
 print(WEEK_ham_2018$plots$rt_count)
@@ -387,14 +394,10 @@ ggsave("rapport_evo_schema/graph/seq/week/ham_18_rt_count.png", plot = WEEK_ham_
 # 8 clusters
 week_ham_2025 <- Hippo_2025 |> 
   filter(mois_incidence == "2025-2" ) |> 
-  prep_hippocampe(t0_type = "chirurgie", keep_breast_cancer_only = FALSE) |> 
+  prep_hippocampe(t0_type = "auto", keep_breast_cancer_only = FALSE) |> 
   make_sequence_matrix(granularity = "week", max_time = 365, state_absence = "repos") |> 
-  run_sequence_analysis(
-    cost_method = "CONSTANT", 
-    cval = 2, 
-    nb_cluster = 8, 
-    seq_distance = "HAM"
-  )
+  run_sequence_analysis(cost_method = "CONSTANT", cval = 2, nb_cluster = 8, seq_distance = "HAM")
+
 print(week_ham_2025$plots$seq)
 print(week_ham_2025$plots$rt_count)
 plot(as.dendrogram(week_ham_2025$plots$dendo), leaflab="none")
@@ -409,7 +412,9 @@ ggseqdplot(
   # ylab = "Séquences individuelles",
   # with.legend = position_legend,
   # cex.legend = taille_legend
-) + scale_color_manual(values = couleurs_etats)
+) 
+
++ scale_color_manual(values = couleurs_etats)
 
 ### enregistrement seqplot ###
 seq_save(

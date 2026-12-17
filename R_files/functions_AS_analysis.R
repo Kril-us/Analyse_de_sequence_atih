@@ -204,18 +204,21 @@ data_management <- function(data){
       dp_mot = case_when(
         dp == "Z5101" ~ "Radiothérapie",
         dp == "Z5100" ~ "Séance de préparation à la RT",
+        dp == "Z511"  ~ "Chimiothérapie" ,
+        chirurgie > 0 ~ "Chirurgie",
+        TRUE ~ "Autre" 
+      ),
+      dp_mot_long = case_when(
+        dp == "Z5101" ~ "Radiothérapie",
+        dp == "Z5100" ~ "Séance de préparation à la RT",
         dp == "Z511" & flag_immuno ==1 ~ "Immunothérapie" ,
-        dp == "Z511" & (flag_Trastu ==1 | flag_Pertu) ~ "Autre" ,
-        dp == "Z511"  ~ "Chimio" ,
+        dp == "Z511" & ( flag_Pertu==1) ~ "Autre" ,
+        dp == "Z511" &  flag_Trastu ==1 ~ "Trastuzumab",
+        dp == "Z511"  ~ "Chimiothérapie" ,
         chirurgie > 0 ~ "Chirurgie",
         TRUE ~ "Autre" 
       )
     ) 
-  # |> 
-  #   mutate(
-  #     dp_mot = if_else(dp == "Z511" & flag_immuno ==1,"Immunothérapie",dp_mot)
-  #   )
-
 }
   
   
@@ -247,15 +250,24 @@ compter_actes_seance <- function(df, liste_actes, col_name = "nb_actes_cibles") 
 ## PREP Hippocampe ----
 
 
-prep_hippocampe <- function(data = Hippocampe,
-                            t0_type = c("prep", "1st_rt", "chirurgie","incidence","auto"), # auto donne la comme début le premier traitment entre RT, chimio et chir
-                            keep_breast_cancer_only = TRUE,
-                            filter_dp = c("Z5100", "Z5101","Z511")) {
+prep_hippocampe <- function(
+                      data = Hippocampe,
+                      t0_type = c("prep", "1st_rt", "chirurgie","incidence","auto"), # auto donne la comme début le premier traitment entre RT, chimio et chir
+                      keep_breast_cancer_only = TRUE,
+                      filter_dp = c("Z5100", "Z5101","Z511"),
+                      filter_out = NULL,
+                      chimio_adju_RT = F,
+                      label_clean = dp_mot_long
+) {
   
   t0_type <- match.arg(t0_type)
-  
+
   res <- data |> 
-    mutate(date_entree = as.Date(date_entree))
+  mutate(
+    date_entree = as.Date(date_entree),
+    label_clean = {{ label_clean }}
+  )
+  
   
   # 1. Filtrage sur Cancer du Sein (C50) si demandé
   if (keep_breast_cancer_only) {
@@ -271,6 +283,30 @@ prep_hippocampe <- function(data = Hippocampe,
         dp = if_else(dp %in% filter_dp | chirurgie > 0, dp, "Autre"),
         dp = if_else(chirurgie > 0, "chirurgie", dp)
       )
+  }
+
+  if (chimio_adju_RT){
+    res <- res |>
+      # 1. Calculer la date de la 1ère radiothérapie par patiente
+  mutate(
+    date_1ere_radio = if (any(dp == "Z5101", na.rm = TRUE)) {
+      min(date_entree[dp == "Z5101"], na.rm = TRUE)
+    } else {
+      as.Date(NA)
+    },
+    .by = anonyme
+  ) %>%
+  # 2. Exclure les chimios (Z511) faites après cette date
+  filter(
+    !(dp %in% "Z511" & !is.na(date_1ere_radio) & coalesce(date_entree > date_1ere_radio, FALSE))
+  ) %>%
+  # 3. (Optionnel) Retirer la colonne temporaire
+  select(-date_1ere_radio)
+  }
+
+  if(!is.null(filter_out)){
+    res <- res |> 
+      filter_out(label_clean %in% filter_out)
   }
   
   
@@ -327,18 +363,18 @@ make_sequence_matrix <- function(prep_data,
   
   # 1. Combinaison des événements le même jour (Co-occurrences)   ###  daily_data <- prep_data |> summarise(State = if ("Z5101" %in% dp){"Z5101"} else {paste(sort(unique(dp)), collapse = "-")},.by = c(anonyme, day_rel))
   # Définition d'un ordre de priorité décroissant
-priority_order <- c( "Radiothérapie", "Chirurgie", "Immunothérapie","Chimio","Séance de préparation à la RT", "Autre", "repos")
+priority_order <- c( "Radiothérapie", "Chirurgie", "Immunothérapie","Chimiothérapie","Séance de préparation à la RT", "Autre", "repos")
 
 
 daily_data <- prep_data |> 
   summarise(
     State = {
       # Récupère l'élément présent qui apparaît le plus tôt dans la liste de priorité
-      match_idx <- match(priority_order, dp_mot)
+      match_idx <- match(priority_order, label_clean)
       best <- priority_order[!is.na(match_idx)][1]
       
       # Si aucun état prioritaire n'est trouvé, repli sur le premier ou concaténation
-      if (!is.na(best)) best else paste(sort(unique(dp_mot)), collapse = "-")
+      if (!is.na(best)) best else paste(sort(unique(label_clean)), collapse = "-")
     },
     .by = c(anonyme, day_rel)
   )
