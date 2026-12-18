@@ -67,7 +67,7 @@ D'autre part, la transition d’un schéma de radiothérapie à un autre se heur
 - **Objectifs secondaires** :
   - Reconstruire les parcours longitudinaux de soins par analyse de séquences.
   - Evaluer les déterminants institutionnels et territoriaux d'adoption
-  - Evaluer les caractéristiques des patientes pour les schémas courts
+  - Comprendre les caractéristiques des patientes pour les schémas courts
 
 ------------------------------------------------------------------------
 
@@ -83,15 +83,19 @@ L'étude repose sur l'exploitation des données du Programme de Médicalisation 
 
 ### Sélection de la population d'étude
 
-La population source a été constituée par le repérage de l'ensemble des patientes incidentes présentant un diagnostic de néoplasie mammaire maligne invasive ou in situ documenté entre le 1er janvier 2018 et le 30 juin 2025. L'identification reposait sur la présence d'au moins un séjour hospitalier comportant l'un des codes de la 10e révision de la Classification Internationale des Maladies (CIM-10) suivants, enregistrés en Diagnostic Principal (DP) ou en Diagnostic Relié (DR) : C50 (tumeur maligne du sein), D05 (carcinome in situ du sein) ou C77 (tumeur maligne des ganglions lymphatiques loco-régionaux). Afin d'attester de la prise en charge initiale du cancer du sein, la survenue d'une chirurgie d'exérèse carcinologique a été identifiée par la détection des actes opératoires correspondants de la Classification Commune des Actes Médicaux (CCAM) : chirurgie conservatrice (tumorectomies QEFA004, QEFA001 ; mastectomies partielles QEFA017, QEFA008), mastectomies totales (QEFA019, QEFA020, QEFA005, QEFA003, QEFA010, QEFA012, QEFA013, QEFA015), exérèse du conduit lactifère (QEFA016) et gestes d'évaluation ganglionnaire axillaire (biopsies du ganglion sentinelle ou curages axillaires FCFA021, FCFA029, FCFA018). 
+La population source a été constituée par le repérage de l'ensemble des patientes incidentes présentant un diagnostic de néoplasie mammaire maligne invasive ou in situ documenté entre le 1er janvier 2018 et le 30 juin 2025. L'identification reposait sur la présence d'au moins un séjour hospitalier comportant l'un des codes de la 10e révision de la Classification Internationale des Maladies (CIM-10) suivants, enregistrés en Diagnostic Principal (DP) ou en Diagnostic Relié (DR) : C50 (tumeur maligne du sein), D05 (carcinome in situ du sein) ou C773 (Tumeur maligne secondaire et non précisée des ganglions lymphatiques de l'aisselle et du membre supérieur). Afin d'attester de la prise en charge initiale du cancer du sein, la survenue d'une chirurgie d'exérèse carcinologique a été identifiée par la détection des actes opératoires correspondants de la Classification Commune des Actes Médicaux (CCAM) : chirurgie conservatrice (tumorectomies QEFA004, QEFA001 ; mastectomies partielles QEFA017, QEFA008), mastectomies totales (QEFA019, QEFA020, QEFA005, QEFA003, QEFA010, QEFA012, QEFA013, QEFA015) et exérèse du conduit lactifère (QEFA016). 
+Les gestes d'évaluation ganglionnaire axillaire (biopsies du ganglion sentinelle ou curages axillaires FCFA021, FCFA029, FCFA018) sont considérés comme des actes de chirurgie fait en deuxième intention, ils ne seront donc pas pris en compte lors de la sélection de la population. 
 
+Le choix des codes CIM-10 et CCAM du cancer du sein s'est basé sur la classification d'Elise Dumas[^Edumas].
 
+[^Edumas]: Elise Dumas. Analysis of the impact of comedications on breast cancer relapse free survival using SNDS data.
+Human health and pathology. Université Paris-Saclay, 2022. English. ⟨NNT : 2022UPASL083⟩. ⟨tel-04521109⟩
 
-Pour être incluses dans la cohorte d'analyse, les patientes devaient satisfaire aux critères d'éligibilité suivants :
+Pour être incluses dans la cohorte d'analyse, les patientes devaient satisfaire les critères d'éligibilité suivants :
 
 - Avoir un premier diagnostique de cancer du sein (code CIM-10 : C50_), ou avec un carcinome in situ du sein (D05). Environs 77 000 patientes par an correspondent à ce filtre. Ce qui semble être une surestimation de l'incidence réelle de 60 000 cancers du sein incidents par an d'après l'Inca
 
-- Avoir initié une première série de radiothérapie externe adjuvante entre le 1er janvier 2018 et le 30 juin 2025, matérialisée par un premier séjour hospitalier comportant le code CIM-10 Z5101 (séance d'irradiation). On s'attend à ce que la majorité des patientes fassent de la radiothéraie mais seulement 27 000 patientes correspondent à ce filtre car le privé prend en charge la moitié de ces séances d'irradiation.
+- Avoir initié une première série de radiothérapie externe adjuvante entre le 1er janvier 2018 et le 30 juin 2025, matérialisée par au moins un séjour hospitalier comportant le code CIM-10 Z5101 sans les codes GHM d'une irradiation interne (GHM : 28Z10Z, 17K081, 17K082, 17K091, 17K092). On s'attend à ce que la majorité des patientes fassent de la radiothéraie mais seulement 27 000 patientes correspondent à ce filtre car le privé prend en charge la moitié de ces séances d'irradiation.
 
 - Avoir bénéficié de l'intervention chirurgicale carcinologique d'exérèse mammaire dans une fenêtre temporelle stricte de 18 mois précédant le premier diagnostique de cancer du sein. Environ 60 000 patientes par an reçoivent une chirurgie d'exérèse. Comme environ 90% <!-- à check mais pas trouvé directement sur internet --> des patientes atteintes du cancer du sein subissent une chirurgie d'exérèse c'est un bon moyen d'approximer l'incidence.
 
@@ -101,7 +105,7 @@ Afin de garantir l'homogénéité de la cohorte et d'isoler exclusivement les s�
 
 <!-- - L'administration d'une chimiothérapie néo-adjuvante, repérée par l'enregistrement d'une séance de chimiothérapie pour tumeur maligne (code CIM-10 Z511) dont la date de réalisation précédait chronologiquement la chirurgie d'exérèse mammaire, ces indications répondant à des logiques thérapeutiques et des volumes cibles distincts. pk on enlève la chimio néo-adjuvante déjà ?-->
 
-- La mise en évidence d'une maladie métastatique d'emblée ou synchrone, définie par la présence de codes diagnostics de localisations secondaires (codes CIM-10 C78 à C80, C773 et C776) à tout moment pendant un traitement de radiothérapie ou de chimiothérapie.
+- La mise en évidence d'une maladie métastatique d'emblée ou synchrone, définie par la présence de codes diagnostics de localisations secondaires (codes CIM-10 C78 à C80, C770, C771, C772, C774, C775, C777 et C778 et C779) à tout moment pendant un traitement de radiothérapie ou de chimiothérapie.
 
 ![Flowchart d'extraction PMSI](image/flowchart_rt_adjuvante_standard.png){width="606"}
 
@@ -167,7 +171,21 @@ L'analyse de séquences (*Sequence Analysis*) a été utilisée afin d'identifie
 
 ### Espace d'états d'une patiente atteinte de cancer du sein
 
-Afin de retracer la de prise en charge post-opératoire, l'origine temporelle ($t_0$) de chaque séquence a été calée sur la date de réalisation du premier traitement (chirurgie, radiothérapie ou chimiothérapie néoadjuvante), puisque c'est la première date claire identifiée dans les données. L'espace d'états $\mathcal{S}$ a été structuré autour de sept modalités cliniques :
+Afin de retracer la de prise en charge, l'origine temporelle ($t_0$) de chaque séquence a été calée sur la date de réalisation du premier traitement (chirurgie, radiothérapie ou chimiothérapie néoadjuvante), puisque c'est la première date claire identifiée dans les données. L'espace d'états $\mathcal{S}$ a été structuré autour de cinq modalités cliniques afin de mettre en avant la radiothérapie :
+
+- **Chirurgie** : Chirurgie d'exérèse du sein (tumorectomie, mastectomie et/ou geste ganglionnaire axillaire) repérée en amont avec les code CCAM de chirurgie d'exérèse[^ccam] .
+
+[^ccam]: Code CCAM de la chirurgie d'exérèse choisis : QEFA004, QEFA017, QEFA001, QEFA008, QEFA019, QEFA020, QEFA005,QEFA003, QEFA010, QEFA012, QEFA013, QEFA015, QEFA016 QEFA007, FCFA021, FCFA029, FCFA018
+
+- **Radiothérapie** : séance d'irradiation externe en hôpital public ou à intérêt collectif identifiée par le code CIM-10 `Z5101` en Diagnostic Principal (DP) et un cancer du sein en Diagnostique Relié (DR) avec les code CIM-10 C50, C77 ou D05.
+- **Séance de préparation à la RT** : étape préalable de repérage, de simulation ou de dosimétrie (code CIM-10 `Z5100` en DP).
+- **Chimiothérapie** : code CIM-10 `Z511` en DP et les code CIM-10 C50, C77 ou D05 en DR.
+- **Repos / Absence de prise en charge hospitalière** : intervalle de temps sans qu'une séance en hôpital ne soit déclarée.
+
+
+
+
+Cependant, afin de retracer la de prise en charge de manière plus fine nous avons pu utiliser un espace d'états $\mathcal{S}$ structuré autour de huit modalités cliniques :
 
 - **Chirurgie** : Chirurgie d'exérèse du sein (tumorectomie, mastectomie et/ou geste ganglionnaire axillaire) repéré en amont avec les code CCAM de chirurgie d'exérèse[^ccam] .
 
@@ -176,13 +194,15 @@ Afin de retracer la de prise en charge post-opératoire, l'origine temporelle ($
 - **Radiothérapie** : séance d'irradiation externe en hôpital public ou à intérêt collectif identifiée par le code CIM-10 `Z5101` en Diagnostic Principal (DP) et un cancer du sein en Diagnostique Relié (DR) avec les code CIM-10 C50, C77 ou D05.
 - **Séance de préparation à la RT** : étape préalable de repérage, de simulation ou de dosimétrie (code CIM-10 `Z5100` en DP).
 - **Chimiothérapie** : code CIM-10 `Z511` en DP et les code CIM-10 C50, C77 ou D05 en DR.
-- **Immunothérapie** : code CIM-10 `Z511` en DP et un code ATC d'immunothérapie[^immuno] dans la liste en sus du PMSI
+- **Immunothérapie (± chimiothérapie)** : code CIM-10 `Z511` en DP et un code ATC d'immunothérapie[^immuno] dans la liste en sus du PMSI. On ne peut pas savoir s'il y a aussi eu une chimiothérapie pendant la séance.
+- **Prise de Trastuzumab (± chimiothérapie)** : code CIM-10 `Z511` en DP et un code ATC de Trastuzumab [^trastu] potentiellement associé au Pertuzumab, dans la liste en sus du PMSI. On ne peut pas savoir s'il y a aussi eu une chimiothérapie pendant la séance.
 - **Repos / Absence de prise en charge hospitalière** : intervalle de temps sans qu'une séance en hôpital ne soit déclarée.
 - **Autre prise en charge (Autre)** : hospitalisation avec un DP sans trace des codes de chirurgie, RT, chimio ou de préparation à une RT avec un DR de cancer du sein. Beaucoup de séance marqué "Autre" dans la trajectoire peut être un indicateur de complication autre qu'une rechute métastasique (déjà exclue de la base de données).
 
 [^immuno]: Code ATC pour un traitement d'immunothérapie dans la liste en sus : L01XC, L01XC17, L01XC18, L01XC28, L01FF03
+[^trastu]: Code ATC pour du Trastuzumab dans la liste en sus : L01XC03, L01XC14, L01XY02
 
-Pendant l'intervalle temporel considéré, plusieurs séances peuvent arriver. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Immunothérapie > Chimio > Séance de préparation à la RT > Autre > repos.
+Pendant l'intervalle temporel considéré et peut importe le nombre d'états pris en compte, plusieurs séances peuvent arriver. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Immunothérapie > Trastuzumab > Chimiothérapie > Séance de préparation à la RT > Autre > repos.
 Dans les modélisations à granularité par séance, l'état d'inactivité hospitalière (`repos`) est par définition neutralisé, la séquence se concentrant exclusivement sur la succession des actes réalisés.
 
 
@@ -299,11 +319,11 @@ La sélection de la cohorte trace l'application séquentielle des filtres d'incl
 
 [^incidence]: L'incidence est calculé en identifiant le premier diagnostique principal ou relié avec un code CIM-10 `D05` ou `C50`. Il ne s'agit pas forcément de l'incidence réelle
 
-Le ciblage sur la chirurgie d'exérèse mammaire (codes CCAM[^ccam]) a permis de retenir 515 396 patientes (environ 68 000 opérées par an). Parmi celles-ci, l'identification d'une prise en charge par radiothérapie (codes CIM-10 `Z5101` en DP, et `C770`, `C771`, `C772`, `C774`, `C775`, `C777`, `C778`, `C779`,`D05` ou `C50` en DR) initiée dans un délai maximal de 18 mois après le premier diagnostique de cancer du sein a isolé 195 078 patientes (~26 000 patientes par an).
+Le ciblage sur la chirurgie d'exérèse mammaire (codes CCAM[^ccam]) a permis de retenir 515 396 patientes (environ 68 000 opérées par an). Parmi celles-ci, l'identification d'une prise en charge par radiothérapie (codes CIM-10 `Z5101` en DP, et `C773`,`D05` ou `C50` en DR) initiée dans un délai maximal de 18 mois après le premier diagnostique de cancer du sein a isolé 195 078 patientes (~26 000 patientes par an).
 
 L'application des critères d'exclusion a ensuite écarté en amont les patientes présentant des métastases  au cours d'une séance de radiothérapie ou de chimiothérape ($n = 44 639$ patientes, soit environ 5 900 patientes par an écartées pour codes autre que ceux du cancer du sein[^cancer_sein] voulu en DR et DAS).
 
-[^cancer_sein]: `C770`, `C771`, `C772`, `C774`, `C775`, `C777`, `C778`, `C779`,`D05` ou `C50`
+[^cancer_sein]: `C773`,`D05` ou `C50`
 
 <!-- - 2\. Les patientes ayant reçu une chimiothérapie néo-adjuvante ($n = 33\,629$ patientes, soit environ 4 400 patientes par an caractérisées par un code `Z511` antérieur à la chirurgie d'exérèse). -->
 
