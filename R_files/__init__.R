@@ -1,5 +1,5 @@
 # librairies
-
+install.packages(c("tidyverse","TraMineR", "cluster", "beepr", "scales", "gt", "ggseqplot", "gtsummary", "car", "broom", "broom.mixed", "lme4","sjPlot","sjPlot"))
 library(tidyverse)
 library("TraMineR")
 #library(factoextra)

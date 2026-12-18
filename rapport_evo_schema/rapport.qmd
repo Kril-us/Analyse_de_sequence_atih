@@ -1,5 +1,5 @@
 ---
-title: "Évolution des schémas de radiothérapie adjuvante dans le cancer du sein en France (2018–2025)"
+title: "Évolution des schémas de radiothérapie adjuvante des établissements publics pour le cancer du sein en France (2018–2025)"
 
 author:
   - name: "Cyril Houdaille avec la collaboration de Aldéric Fraslin, Julia Bonastre et Sofia Rivera"
@@ -47,7 +47,7 @@ Les critères d'inclusion de ces essais ont directement impacté les recommandat
 
 Malgré un consensus scientifique et médico-économique unanime en faveur de ces régimes raccourcis, la transposition de ces preuves dans les pratiques de soins courantes demeure soumise à des disparités d'appropriation technologique et institutionnelle.
 
-## Données de santé en vie réelle et inertie de diffusion
+## Données de santé en vie réelle et inertie de diffusion dans les établissements publics
 
 Si les essais cliniques randomisés démontrent l'efficacité théorique d'un schéma au sein de populations sélectionnées, leur validité externe reste intrinsèquement limitée. Ils ne disent rien du mouvement réelle d'adoption des nouveaux standards par les équipes de soins. Comme l'ont théorisé Greenhalgh et al. (2004) [^1], l'assimilation d'une pratique clinique dépend moins du seul niveau de preuve que de la réceptivité des équipes, des routines préexistantes et des contraintes organisationnelles locales. En pratique courante, la diffusion d'une innovation thérapeutique après la publication d'un essai de phase III est donc progressive et hétérogène.
 
@@ -57,17 +57,17 @@ En radiothérapie pour le cancer du sein, avec l'abandon du schéma normo-fracti
 
 Nous pourrons donc voir comment les innovations se propages à des rythmes différenciés selon la région, le type et la volumétrie des établissements.
 
-D'autre part, la transition d’un schéma de radiothérapie à un autre se heurte frontalement au modèle économique historique de valorisation hospitalière. En France, le financement de la radiothérapie dans le cadre de la Tarification à l'Activité (T2A) a longtemps reposé sur un remboursement à la séance d'irradiation. Avec cette tarification, diviser le nombre de séances par trois (passage de 15 fractions à 5) ou par cinq (passage de 25-33 fractions à 5) produit forcément une baisse des recettes budgétaires immédiates des établissements de santé, en l'absence d'une adaptation simultanée des forfaits médico-économiques. <!--forfait fait ou pas ? -->Ces disparités d'incitations financières sont susceptibles d'engendrer des fractures profondes entre structures à but non lucratif et universitaires (CLCC, CHU) et établissements à lucrativité directe ou cliniques privées, ainsi qu'entre métropoles dotées de centres d'excellence et bassins de soins périphériques.
+D'autre part, la transition d’un schéma de radiothérapie à un autre se heurte frontalement au modèle économique historique de valorisation hospitalière même dans les établissements publique. En France, le financement de la radiothérapie dans le cadre de la Tarification à l'Activité (T2A) a longtemps reposé sur un remboursement à la séance d'irradiation. Avec cette tarification, diviser le nombre de séances par trois (passage de 15 fractions à 5) ou par cinq (passage de 25-33 fractions à 5) produit forcément une baisse des recettes budgétaires immédiates des établissements de santé, en l'absence d'une adaptation simultanée des forfaits médico-économiques. Ces disparités d'incitations financières sont susceptibles d'engendrer des fractures profondes entre structures à but non lucratif et universitaires (CLCC, CHU) et établissements à lucrativité directe ou cliniques privées, ainsi qu'entre métropoles dotées de centres d'excellence et bassins de soins périphériques.
 
 Évaluer les pratiques réelles nécessite donc des données exhaustives à l'échelle nationale ou au moins représentatives de la France, afin d'éviter les biais de sélection. Pour cela, nous utiliserons les bases de données médico-administratives nationales, et tout particulièrement le Programme de Médicalisation des Systèmes d'Information (PMSI). Couvrant la totalité des séjours hospitaliers publics ou privés non lucratifs sur le territoire national, le PMSI permet de capturer la réalité de la pratique oncologique de routine dans le secteur public sur plusieurs années. L'exploitation de cet entrepôt de données offre ainsi l'opportunité d'auditer l'équité d'accès aux innovations dosimétriques, de documenter les décalages d'adoption entre typologies de centres, et d'analyser la trajectoire des patientes tout au long de leur parcours de soins après une chirurgie d’exérèse.
 
 ## Objectifs de l'étude
 
-- **Objectif principal** : Quantifier la dynamique nationale de transition des schémas de RT adjuvante entre 2018 et 2025 dans le cancer du sein.
+- **Objectif principal** : Quantifier la dynamique de transition des schémas de RT adjuvante dans les <u>établissements publiques</u> entre 2018 et 2025 dans le cancer du sein.
 - **Objectifs secondaires** :
   - Reconstruire les parcours longitudinaux de soins par analyse de séquences.
   - Evaluer les déterminants institutionnels et territoriaux d'adoption
-  - Evaluer les caracté
+  - Evaluer les caractéristiques des patientes pour les schémas courts
 
 ------------------------------------------------------------------------
 

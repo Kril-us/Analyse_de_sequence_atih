@@ -61,7 +61,7 @@
 # Extraction Hippo
 Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   filter_out(finess == "670020098" & annee_incidence < 2022) %>%
-  filter_out(ghm2 %in% c("28Z10Z", "17K081", "17K082", "17K091", "17K092")) |>
+  # filter_out(ghm2 %in% c("28Z10Z", "17K081", "17K082", "17K091", "17K092")) |>
   mutate(
     date_incidence = as.Date(date_incidence, format = "%Y-%m-%d")
   ) |>
@@ -197,7 +197,7 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
       # Résiduels, hospitalisations générales et erreurs de groupage
       ghm2 %in% c("17K041","17K042","17K043","17K044","28Z25Z","90Z02Z","17C082") ~ "Autre / Non spécifique",
 
-      TRUE ~ "Non classé"
+      TRUE ~ "Autre / Non spécifique"
     ),
 
     tech_RT = factor(
@@ -205,10 +205,9 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
       levels = c(
         "RT 3D",
         "IMRT / RCMI",
-        "Curiethérapie",
+        # "Curiethérapie",
         "Techniques spéciales",
-        "Autre / Non spécifique",
-        "Non classé"
+        "Autre / Non spécifique"
       )
     ),
     type_cancer = case_when(

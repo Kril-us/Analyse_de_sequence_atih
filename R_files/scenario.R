@@ -5,7 +5,7 @@
 
 #### 2018 ---- 
 # 9 clusters
-session_trans_2018 <- Hippo_2018 |> filter(semestre_incidence == "2018-S1" ) %>% 
+session_trans_2018_court <- Hippo_2018 |> filter(semestre_incidence == "2018-S1" ) %>% 
     prep_hippocampe(label_clean = dp_mot, t0_type = "auto", keep_breast_cancer_only = T, 
       filter_dp = c("Z5101","Z5100", "Z511"), filter_out = c("Autre"), chimio_adju_RT = T) |> 
   
@@ -13,11 +13,27 @@ session_trans_2018 <- Hippo_2018 |> filter(semestre_incidence == "2018-S1" ) %>%
         run_sequence_analysis(cost_method = "CONSTANT", indel = 1, nb_cluster = 8, seq_distance ="OMstran", otto = 0.5)
 
 
+print(session_trans_2018_court$plots$seq)
+print(session_trans_2018_court$plots$rt_count)
+print(session_trans_2018_court$plots$sil)
+plot(as.dendrogram(session_trans_2018_court$plots$dendo), leaflab="none")
+plot(sort(session_trans_2018_court$plots$dendo$height, decreasing=TRUE)[1:15], type="s", xlab="nb de classes", ylab="inertie")
+
+ggseqdplot(
+  session_trans_2018_court$seq_obj,
+  group = session_trans_2018_court$clusters$cluster,
+  # sortv = session_trans_2025$mds#,
+  # main = paste0("Trajectoires individuelles par cluster (",intervalle,")"),
+  # xlab = paste0("Position dans la séquence (",granularite,")"),
+  # ylab = "Séquences individuelles",
+  # with.legend = position_legend,
+  # cex.legend = taille_legend
+) + scale_color_manual(values = couleurs_etats)
 
 
 #### 2025 ----
 # 7 clusters
-session_trans_2025 <- Hippo_2025 |> filter(semestre_incidence == "2025-S1") %>%  
+session_trans_2025_court <- Hippo_2025 |> filter(semestre_incidence == "2025-S1") %>%  
     prep_hippocampe(label_clean = dp_mot, t0_type = "auto", keep_breast_cancer_only = T, 
       filter_dp = c("Z5101","Z5100", "Z511"), filter_out = c("Autre"), chimio_adju_RT = T) |> 
   
@@ -49,7 +65,7 @@ jour_ham_2025 <- Hippo_2025 |> filter(semestre_incidence == "2025-S1") |>
 
 ##### HAM----
 # 8 clusters
-WEEK_ham_2018 <- Hippo_2018 |> 
+WEEK_ham_2018_court <- Hippo_2018 |> 
   filter(semestre_incidence == "2018-S1") |>  
     prep_hippocampe(label_clean = dp_mot, t0_type = "auto", keep_breast_cancer_only = T, 
       filter_dp = c("Z5101","Z5100", "Z511"), filter_out = c("Autre"), chimio_adju_RT = T) |> 
@@ -59,7 +75,7 @@ WEEK_ham_2018 <- Hippo_2018 |>
 
 
 # 8 clusters
-week_ham_2025 <- Hippo_2025 |> 
+week_ham_2025_court <- Hippo_2025 |> 
   filter(semestre_incidence == "2025-S1") |>  
     prep_hippocampe(label_clean = dp_mot, t0_type = "auto", keep_breast_cancer_only = T, 
       filter_dp = c("Z5101","Z5100", "Z511"), filter_out = c("Autre"), chimio_adju_RT = T) |> 
