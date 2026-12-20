@@ -4,6 +4,7 @@ title: "Évolution des schémas de radiothérapie adjuvante des établissements 
 author:
   - name: "Cyril Houdaille avec la collaboration de Aldéric Fraslin, Julia Bonastre et Sofia Rivera"
 date: "2026-10-06"
+lang: fr
 format:
   typst:
     lof: true
@@ -296,8 +297,8 @@ $$u_j \sim \mathcal{N}(0, \sigma_u^2)$$
 
 ```{r}
 #| echo: false
+#| label: tbl-desc_general_par_an
 library(gt)
-
 readRDS("tableau/desc_general_par_an.rds")
 ```
 
@@ -305,6 +306,8 @@ readRDS("tableau/desc_general_par_an.rds")
 
 ```{r}
 #| echo: false
+#| label: tbl-desc_general_
+#| tbl-cap: "Tableau descriptif de population par shéma de radiothérapie"
 library(gt)
 
 readRDS("tableau/desc_general.rds")
@@ -341,9 +344,11 @@ La distribution empirique globale du nombre total de séances de radiothérapie 
 
 - Les volumes de séances atypiques (inférieurs à 5 ou supérieurs à 34 fractions) demeurent marginaux ($< 1\,\%$ de la population totale), attestant de l'excellente complétude thérapeutique de la cohorte après nettoyage.
 
-![Nombre de séances de radiothérapie par patiente (2018 et 2024)](graph/desc/bar_nb_rt.png)
+![Nombre de séances de radiothérapie par patiente (2018 et 2024)](graph/desc/bar_nb_rt.png){width="450"}
 
-![Part des schémas de radiothérapie en France (2018 à juin 2025)](graph/desc/evo_type_rt_fr.png){width="580"}
+![Part des schémas de radiothérapie en France (2018 à juin 2025)](graph/desc/evo_type_rt_fr.png){width="450"}
+
+{{< pagebreak >}}
 
 ## Evolution nationale des schémas de radiothérapie (2018–2025)
 
@@ -385,6 +390,8 @@ Chaque ligne vertical représente la proportion de patiente du groupe dans un de
 
 ![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_25_seqd.png){width="780"}
 
+{{< pagebreak >}}
+
 Les deux graphiques suivants représentent respectivement les 8 trajectoires de soins les plus fréquentes en 2018 et 2025 selon la métrique OMstran.
 Chaque ligne vertical représente la proportion de patiente du groupe dans un des 6 états du traitement.
 
@@ -407,8 +414,8 @@ L'analyse selon le volume d'activité semestriel des centres (répartis en Petit
 
 - À l'inverse, les **Petits centres et Moyens centres** ($< 240$ patientes/semestre) présentent une persistance prolongée des schémas conventionnels de 25 à 34 séances jusqu'en 2022-S1, ainsi qu'une diffusion nettement ralentie des protocoles ultra-courts, n'atteignant qu'un plateau autour des 10 % au premier semestre 2025.
 
-![Analyse de la part des schémas par volumétrie d'établissement (2018 - juin 2025)](graph/desc/part_rt_taille_etab.png)
-![Analyse du nombre de patientes par schémas et par volumétrie d'établissement (2018 - juin 2025)](graph/desc/line_rt_taille_etab.png)
+![Analyse de la part des schémas par volumétrie d'établissement (2018 - juin 2025)](graph/desc/part_rt_taille_etab.png){width="550"}
+![Analyse du nombre de patientes par schémas et par volumétrie d'établissement (2018 - juin 2025)](graph/desc/line_rt_taille_etab.png){width="550"}
 
 L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer \[CLCC\], Établissements privé et/ou à but non lucratif \[PSPH/EBNL\], Centre Hospitalier \[CH\] et Centres Hospitaliers Régionaux Universitaires \[CHR/U\]) démontre le rôle précurseur des structures spécialisées :
 
@@ -416,8 +423,8 @@ L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer
 
 - Dans les autres catégories(PSPH/EBNL, CH et CHR/U), la substitution du normofractionné a accusé un décalage d'au moins 18 mois, l'hypofractionnement modéré n'y devenant dominant qu'au cours de l'année 2021. La diffusion de l'ultra-court y est également plus tardive et contenue (\~10 % en 2025-S1) sauf dans les établissements privés qui s'alignent étroitement avec les CLCC, avec une transition accélérée vers l'ultra-court à partir de 2023.
 
-![Analyse de la part des schémas par type d'établissement (2018 - juin 2025)](graph/desc/part_rt_type_etab.png){width="300"}
-![Analyse du nombre de patientes par schémas et par type d'établissement (2018 - juin 2025)](graph/desc/rt_typ_etab.png){width="300"}
+![Analyse de la part des schémas par type d'établissement (2018 - juin 2025)](graph/desc/part_rt_type_etab.png){width="450"}
+![Analyse du nombre de patientes par schémas et par type d'établissement (2018 - juin 2025)](graph/desc/rt_typ_etab.png){width="450"}
 
 
 
@@ -457,14 +464,15 @@ Conjointement à la bascule des fractionnements, l'analyse des techniques de dé
 
 - Seules quelques régions (Corse, Centre-Val de Loire) maintiennent un recours substantiel à la RT 3D conventionnelle au terme de la période d'étude, témoignant d'une hétérogénéité d'équipement des parcs d'accélérateurs et de déploiement des protocoles techniques complexes.
 
-![Analyse de la part des techniques de RT utilisées par région (2018 - juin 2025)](graph/desc/area_tech_rt_region.png){width="300"}
-![Analyse du nombre techniques utilisées par région (2018 - juin 2025)](graph/desc/tech_rt_reg_line.png){width="300"}
+![Analyse de la part des techniques de RT utilisées par région (2018 - juin 2025)](graph/desc/area_tech_rt_region.png){width="600"}
+![Analyse du nombre techniques utilisées par région (2018 - juin 2025)](graph/desc/tech_rt_reg_line.png){width="600"}
 
 *Remarque* : Les techniques spéciales prennent de façon surprenante de plus en plus de place dans les techniques de radiothérapie. En 2025, la part des traitements fait à l'aide de techniques spéciales dépasse les 7,5%.
 Les critères de codage d'une séance de radiothérapie d'un schéma d'ultra-hypofractionnement correspond à ceux des `Technique spéciales d'irradiation externe` (code ghm 28Z11Z). Selon le GHS de la séance, une séance en *technique spéciale* peut rapporter jusqu'à 1400€ contre 450€ pour une séance d'irradiation en RCMI. Cela explique ce surcroît de code d'innovation, les établissements pour passer à un schéma plus court profitent de cet avantage pour gagner autant d'argent avec un schéma plus court.
+
 <!-- regarder code ghs -->
-![Analyse du nombre techniques utilisées en France (2018 - juin 2025)](graph/desc/area_tech_rt_fr.png){width="300"}
-![Zoom sur les techniques spéciales de radiothérapie par schéma (2018 - juin 2025)](graph/desc/tech_speciales_line.png){width="300"}
+![Analyse du nombre techniques utilisées en France (2018 - juin 2025)](graph/desc/area_tech_rt_fr.png){width="450"}
+![Zoom sur les techniques spéciales de radiothérapie par schéma (2018 - juin 2025)](graph/desc/tech_speciales_line.png){width="450"}
 
 
 ### Inégalités territoriales d'accès et couverture de l'offre hospitalière en radiothérapie
@@ -492,7 +500,7 @@ Pour bien comprendre ce graphique il faut savoir que au niveau national, l'offre
 
 - Particularités et dynamique des Pays de la Loire : Enfin, dans les territoires insulaires (Corse) ou ultramarins (DROM-COM), les faibles volumes absolus (entre 30 et 130 patientes par semestre) rendent les séries sensibles aux moindres variations d'origine locale, ce qui montre la vulnérabilité de l'accès aux soins en périphérie.
 
-![Comparaison entre les chirurgies d'exérèse et les patientes avec une RT adjuvante pour un cancer du sein](graph/desc/adju_vs_chir.png)
+![Comparaison entre les chirurgies d'exérèse et les patientes avec une RT adjuvante pour un cancer du sein](graph/desc/adju_vs_chir.png){width="750"}
 
 
 Dans un deuxième temps, les données fournies par la SAE nous donne une vue d'ensemble de la radiothérapie en France mais pas spécialisée dans le cancer du sein.
@@ -506,20 +514,62 @@ Cela peut s'expliquer de plusieur manière. Premièrement, dans les établisseme
 
 
 ![Part du publique par région](graph/desc/SAE_part_publique.png)
-![Part du publique en France](graph/desc/SAE_part_publique_fr.png){width="300"}
+![Part du publique en France](graph/desc/SAE_part_publique_fr.png){width="450"}
 
 
 #### Couverture de l'offre hospitalière en radiothérapie (en nombre de radiothérapeutes par femmes)
 
-<!-- ```{r}
+```{r}
 #| echo: false
+#| warning: false
+#| message: false
+#| fig-width: 7
+#| fig-height: 6
+#| label: tbl-densite_rtpeute
+#| tbl-cap: "Densité de radiothérapeute en France"
+
 library(sf)
-library(leaflet)
-library(htmltools)
+library(ggplot2)
 
-readRDS("data/map_data_rt_2025.rds")
+map_data <- readRDS("tableau/map_data_rt_2025.rds")
 
-``` -->
+ggplot(map_data) +
+  # Polygones colorés selon la densité
+  geom_sf(aes(fill = densite_rt), color = "white", linewidth = 0.3) +
+  
+  # Valeur de la densité affichée dans chaque région (format virgule française)
+  geom_sf_text(
+    aes(label = ifelse(is.na(densite_rt), "", format(round(densite_rt, 2), decimal.mark = ","))),
+    size = 3,
+    fontface = "bold",
+    color = "black"
+  ) +
+  
+  # Palette de couleurs similaire à votre exemple (jaune -> orange -> rouge)
+  scale_fill_distiller(
+    palette = "YlOrRd",
+    direction = 1,
+    na.value = "grey90",
+    name = "Radiothérapeutes\npour 100k femmes"
+  ) +
+  
+  # Projection Lambert-93 (évite d'écraser la France métropolitaine)
+  coord_sf(crs = 2154) +
+  
+  # Titre et thème épuré sans axes ni grille
+  labs(
+    title = "Densité de radiothérapeutes par ancienne région (2025)",
+    subtitle = "Nombre de radiothérapeutes pour 100 000 femmes"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5, size = 13),
+    plot.subtitle = element_text(hjust = 0.5, size = 10, color = "grey30"),
+    legend.position = "right"
+  )
+
+
+```
 
 
 {{< pagebreak >}}
@@ -556,9 +606,11 @@ Garder en tête que des séance de chimiothérapie ou de préparation peuvent ê
 
 L'histogramme de comptage RT associé démontre une classification presque parfaite des schémas de RT en prenant en compte la chimiothérapie : chaque pic de séance (15, 25, 33 séances) est composé de barres homogènes (3 couleurs maximum), séparant le profil sans chimiothérapie (Cluster 1, 5 ou 6) de son homologue avec chimiothérapie (Cluster 2, 3, 7, 8 ou 9).
 
+{{< pagebreak >}}
+
 ![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
 
-![Comptage RT par cluster - Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="500"}
+![Comptage RT par cluster - Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="400"}
 
 {{< pagebreak >}}
 
@@ -574,11 +626,11 @@ Au premier semestre de 2025, les clusters montre le basculement vers les traitem
   - **Cluster 3** est sans chimiothérapie
   - **Cluster 4** prend en compte les traitement en ultra-hypofractionnement avec chimiothérapie et aussi les traitements interrompus ou incomplets (1-12 séances).
 
-
+{{< pagebreak >}}
 
 ![Trajectoires individuelles par cluster - Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="780"}
 
-![Comptage RT par cluster - Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png)
+![Comptage RT par cluster - Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png){width="400"}
 
 {{< pagebreak >}}
 
@@ -678,6 +730,8 @@ Cette différence confirme l'intérêt de combiner les deux approches :
 
 ```{r}
 #| echo: false
+#| label: tbl-reg_hierarchique
+#| tbl-cap: "Regression hiérarchique"
 library(gtsummary)
 library(gt)
 
