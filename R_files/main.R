@@ -1,4 +1,18 @@
 
+# Extraction  ATTENTION, à ne faire qu'une fois dans les serveurs de l'ATIH pour éviter de surcharger !!!
+# Ou à récupérer dans le dossier Data
+source("Extraction_PMSI_cancer_sein/__init__.R")
+
+source("Extraction_PMSI_cancer_sein/fonctions.R")
+
+source("Extraction_PMSI_cancer_sein/Extraction.R")
+
+
+cat("======================================================================= \n 
+Extraction PMSI FINIE
+\n=======================================================================")
+beep("shotgun")
+
 
 
 # librairies et objets

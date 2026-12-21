@@ -7,7 +7,7 @@ cc <- Hippo %>%
     NB_RT_Ksein,
     GROUPE_NB_RTsein_moyen,
     semestre_incidence,
-    finessGeoDP,
+    finessgeodp,
     anonyme,
     tech_RT,
     age,
@@ -80,7 +80,7 @@ cc <- Hippo %>%
 #   )
 
 # modele_nul <- glmer(
-#   prt ~ (1 | finessGeoDP),
+#   prt ~ (1 | finessgeodp),
 #   data = cc,
 #   family = binomial(link = "logit")
 # )
@@ -107,7 +107,7 @@ modele_complet <- glmer(
     type_cancer +
     type_chirurgie +
     top_chimio_neo_adjuvante +
-    (1 | finessGeoDP),
+    (1 | finessgeodp),
   data = cc,
   family = binomial(link = "logit"),
   control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))

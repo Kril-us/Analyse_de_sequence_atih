@@ -297,7 +297,7 @@ $$u_j \sim \mathcal{N}(0, \sigma_u^2)$$
 
 ```{r}
 #| echo: false
-#| label: tbl-desc_general_par_an
+##| label: tbl-desc_general_par_an
 library(gt)
 readRDS("tableau/desc_general_par_an.rds")
 ```

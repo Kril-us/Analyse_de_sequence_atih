@@ -113,10 +113,10 @@ add_business_days <- function(start_date, n) {
 data_management <- function(data){
   data |> 
   filter_out(finess == "670020098" & annee_incidence<2022) |> 
-  filter(any(nbSeance < 2 & dp =="Z5101"), .by = anonyme) |>
+  filter(any(nbseance < 2 & dp =="Z5101"), .by = anonyme) |>
   mutate(
     NB_RT_Ksein = sum(
-      if_else(dp == "Z5101" & grepl('C50|C77|D05', dr), pmax(nbSeance,1), 0),
+      if_else(dp == "Z5101" & grepl('C50|C77|D05', dr), pmax(nbseance,1), 0),
       na.rm = TRUE
     ),
     .by = anonyme
@@ -124,18 +124,18 @@ data_management <- function(data){
   mutate(
     mois_incidence = factor(paste0(year(date_incidence), "-", month(date_incidence)), ordered = TRUE),
     semestre_incidence = factor(paste0(year(date_incidence), "-S", semester(date_incidence)), ordered = TRUE),
-    date_entree =  as.Date(date_entree, format = "%d/%m/%Y"),
-    date_sortie = as.Date(date_entree, format = "%d/%m/%Y"),
+    date_entree =  as.Date(date_entree),
+    date_sortie = as.Date(date_sortie),
     date_incidence = as.Date(date_incidence, format = "%Y-%m-%d")
   ) %>%  mutate(
-    dep =  substr(finessGeoDP, 1, 2),
-    dep_patiente =  substr(codeGeo, 1, 2),
+    dep =  substr(finessgeodp, 1, 2),
+    dep_patiente =  substr(codegeo, 1, 2),
     region_patiente = ref_table$ind[match(dep_patiente,ref_table$values)],
     region = ref_table$ind[match(dep,ref_table$values)]
   ) |> mutate(chirurgie = replace_na(chirurgie, 0))|> 
   group_by(anonyme) |> 
     # Déplier les lignes Z5101 selon leur volume de séances déclaré
-  # uncount(weights = if_else(dp == "Z5101", nbSeance, 1L), .remove = FALSE) |>
+  # uncount(weights = if_else(dp == "Z5101", nbseance, 1L), .remove = FALSE) |>
   arrange(date_entree, .by_group = TRUE) |> 
   group_modify(~ {
     d <- .x
@@ -145,10 +145,10 @@ data_management <- function(data){
     has_duplicates <- length(rt_idx) > 1 && any(table(d$date_entree[rt_idx]) > 1)
 
     # Repérage : au moins 2 Séance sur la même ligne de RT
-    # has_nbSeance <- any(d$dp == "Z5101" & d$nbSeance >1)
+    # has_nbseance <- any(d$dp == "Z5101" & d$nbseance >1)
 
-    # Si la patiente a au moins une ligne groupée avec nbSeance > 1
-    # if (has_nbSeance) {
+    # Si la patiente a au moins une ligne groupée avec nbseance > 1
+    # if (has_nbseance) {
       
       # Récupération du volume total de RT et de la première date connue
       # n_rt <- first(d$NB_RT_Ksein)
@@ -172,7 +172,7 @@ data_management <- function(data){
       #   slice(rep(1, n_rt)) |> 
       #   mutate(
       #     date_entree = rt_dates,
-      #     nbSeance = 1L
+      #     nbseance = 1L
       #   )
       
       # # On retire toutes les anciennes lignes de RT et on insère les nouvelles
@@ -272,7 +272,7 @@ prep_hippocampe <- function(
   # 1. Filtrage sur Cancer du Sein (C50) si demandé
   if (keep_breast_cancer_only) {
     res <- res |> 
-      filter(grepl('^C50', dr) | grepl("^C50", dp))
+      filter((grepl('^C50', dr) | grepl("^C50", dp)) | chirurgie<1)
   }
   
   # 2. Filtrage des DP d'intérêt
@@ -316,7 +316,7 @@ prep_hippocampe <- function(
     mutate(
       NB_RT_Ksein = first(NB_RT_Ksein),
       t0_date = if (first(t0_type) == "auto"){
-        min(date_entree[dp == "Z5100" | dp ==  "Z5101" | dp ==  "Z511" | chirurgie > 0], na.rm = TRUE)
+        min(date_entree[dp %in% c("Z5100","Z5101","Z511") | chirurgie > 0], na.rm = TRUE)
       } else if (first(t0_type) == "prep") {
         min(date_entree[dp == "Z5100"], na.rm = TRUE)
       } else if (first(t0_type) == "1st_rt") {
@@ -363,7 +363,7 @@ make_sequence_matrix <- function(prep_data,
   
   # 1. Combinaison des événements le même jour (Co-occurrences)   ###  daily_data <- prep_data |> summarise(State = if ("Z5101" %in% dp){"Z5101"} else {paste(sort(unique(dp)), collapse = "-")},.by = c(anonyme, day_rel))
   # Définition d'un ordre de priorité décroissant
-priority_order <- c( "Radiothérapie", "Chirurgie", "Immunothérapie","Chimiothérapie","Séance de préparation à la RT", "Autre", "repos")
+priority_order <- c( "Chirurgie","Radiothérapie",  "Immunothérapie","Chimiothérapie","Séance de préparation à la RT", "Autre", "repos")
 
 
 daily_data <- prep_data |> 
@@ -405,7 +405,7 @@ daily_data <- prep_data |>
   max_weeks <- max_time %/% 7
   
   # Ordre de priorité des états au cours d'une même semaine
-  week_priority <- c("chirurgie", "Z5101", "Z511","Z5100","Autre")
+  week_priority <- c("Chirurgie", "Z5101", "Z511","Z5100","Autre")
   
   seq_wide <- daily_data |> 
     mutate(week_num = (day_rel %/% 7) + 1) |> 
@@ -532,7 +532,7 @@ run_sequence_analysis <- function(seq_data,
       geom_histogram(binwidth = 1) +
       labs(
         title = paste0("Patientes avec le même nombre de séances de RT et ", nb_cluster, " clusters"),
-        subtitle = paste0("distance", seq_distance,"). Seulement avec moins de 40 RT"),
+        subtitle = paste0("(distance ", seq_distance,"). Seulement avec moins de 40 RT"),
         x = "Nombre total de séances de RT (sein)",
         y = "Nombre de patientes",
         fill = "Typologie"

@@ -20,7 +20,7 @@
 #   ) %>%
 #   mutate(
 #     NB_RT_Ksein = sum(
-#       if_else(dp == "Z5101" & grepl('C50|C77|D05', dr), nbSeance, 0, missing = 0),
+#       if_else(dp == "Z5101" & grepl('C50|C77|D05', dr), nbseance, 0, missing = 0),
 #       na.rm = TRUE
 #     ),
 #     .by = anonyme
@@ -32,15 +32,15 @@
   #     levels = ordre_semestre
   #   )
   # ) %>%  mutate(
-#     dep =  substr(finessGeoDP, 1, 2),
-#     dep_patiente =  substr(codeGeo, 1, 2),
+#     dep =  substr(finessgeodp, 1, 2),
+#     dep_patiente =  substr(codegeo, 1, 2),
 #     region_patiente = ref_table$ind[match(dep_patiente,ref_table$values)],
 #     region = ref_table$ind[match(dep,ref_table$values)]
 #   )
 
 # Hippo <- Hippocampe %>%   filter(dp == "Z5101") %>%
-#   select(c(anonyme, finessGeoDP, finess,annee_incidence, NB_RT_Ksein,
-#            semestre_incidence, codeGeo, acte_1,ghm2,dp,dr, dep, dep_patiente, region, region_patiente)) %>%
+#   select(c(anonyme, finessgeodp, finess,annee_incidence, NB_RT_Ksein,
+#            semestre_incidence, codegeo, acte_1,ghm2,dp,dr, dep, dep_patiente, region, region_patiente)) %>%
 #   summarise(
 #     dep = first(dep),
 #     dep_patiente = first(dep_patiente),
@@ -49,8 +49,8 @@
 #     dp = first(dp),
 #     dr = first(dr),
 #     ghm2 = first(ghm2),
-#     codeGeo = first(codeGeo),
-#     finessGeoDP = first(finessGeoDP),
+#     codegeo = first(codegeo),
+#     finessgeodp = first(finessgeodp),
 #     finess = first(finess),
 #     annee_incidence = first(annee_incidence),
 #     NB_RT_Ksein = first(NB_RT_Ksein),
@@ -61,7 +61,7 @@
 # Extraction Hippo
 Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   filter_out(finess == "670020098" & annee_incidence < 2022) %>%
-  # filter_out(ghm2 %in% c("28Z10Z", "17K081", "17K082", "17K091", "17K092")) |>
+  filter_out(ghm2 %in% c("28Z10Z", "17K081", "17K082", "17K091", "17K092")) |>
   mutate(
     date_incidence = as.Date(date_incidence, format = "%Y-%m-%d")
   ) |>
@@ -73,8 +73,8 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
 ) %>%
     # On associe à chaque Hôpital et chaque patiente à sa région
   mutate(
-    dep = substr(finessGeoDP, 1, 2),
-    dep_patiente = substr(codeGeo, 1, 2),
+    dep = substr(finessgeodp, 1, 2),
+    dep_patiente = substr(codegeo, 1, 2),
     region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
     region = ref_table$ind[match(dep, ref_table$values)],
     region_ancienne = ref_table_ancienne$ind[match(dep, ref_table_ancienne$values)]
@@ -86,25 +86,7 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
   mutate(
     GROUPE_NB_RTsein = cut(
       NB_RT_Ksein,
-      breaks = c(
-        0,
-        4,
-        5,
-        14,
-        15,
-        17,
-        18,
-        22,
-        23,
-        24,
-        25,
-        27,
-        28,
-        32,
-        33,
-        34,
-        100
-      ),
+      breaks = c(0,4,5,14,15,17,18,22,3,24,25,27,28,32,33,34,100),
       include.lowest = TRUE, # Pour inclure le chiffre 1 dans le premier groupe
       labels = c(
         "trop court(0-4)",
@@ -158,7 +140,7 @@ Hippo <- read.csv("Data/Hippo.csv", sep = ";") %>%
     )
   )  %>%
   #  Calculer la file active annuelle par FINESS et assigner la taille
-  group_by(semestre_incidence, finessGeoDP) %>%
+  group_by(semestre_incidence, finessgeodp) %>%
   mutate(vol_semestre_centre = n()) %>%
   ungroup() %>%
   mutate(
@@ -245,7 +227,7 @@ proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
       levels = ordre_semestre
     ),
     dep = substr(finessGeoDP, 1, 2),
-    # dep_patiente = substr(codeGeo, 1, 2),
+    # dep_patiente = substr(codegeo, 1, 2),
     # region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
     region = ref_table$ind[match(dep, ref_table$values)],
     region_ancienne = ref_table_ancienne$ind[match(dep, ref_table_ancienne$values)]

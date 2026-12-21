@@ -437,7 +437,7 @@ ggsave(
 ### nb rt France ----
 
 nb_rt_France <- Hippo %>%
-  filter(NB_RT_Ksein < 40 & semestre_incidence %in% c("2018-S1", "2025-S1")) %>% #filter(finessGeoDP == "970408589") |>
+  filter(NB_RT_Ksein < 40 & semestre_incidence %in% c("2018-S1", "2025-S1")) %>% #filter(finessgeodp == "970408589") |>
   ggplot(aes(
     x = NB_RT_Ksein,
     group = GROUPE_NB_RTsein_moyen,
@@ -473,13 +473,13 @@ ggsave(
 
 # Evolution par part du type de RT en France
 # cc <- Hippo %>%
-#   select(finessGeoDP, dep, NB_RT_Ksein, annee_incidence) %>%
+#   select(finessgeodp, dep, NB_RT_Ksein, annee_incidence) %>%
 #   filter(NB_RT_Ksein < 4 & annee_incidence == 2024) %>%
-#   summarise(.by = finessGeoDP, count = sum(NB_RT_Ksein))
-# finessGeoDP sainte cath 840000350
-# finessGeoDP 880007059
-# finessGeoDP 400780193
-#finessGeoDP == "130001647"
+#   summarise(.by = finessgeodp, count = sum(NB_RT_Ksein))
+# finessgeodp sainte cath 840000350
+# finessgeodp 880007059
+# finessgeodp 400780193
+#finessgeodp == "130001647"
 type_rt_fr <- Hippo %>%
   group_by(semestre_incidence, GROUPE_NB_RTsein_moyen) %>%
   summarise(total_rt = sum(NB_RT_Ksein > 0, na.rm = TRUE), .groups = "drop") %>%
@@ -556,7 +556,7 @@ ggsave(
 # Hippo %>%
 #   filter(region == "PACA" & annee_incidence == 2024 & NB_RT_Ksein <= 5) %>%
 #   summarise(
-#     .by = c(finessGeoDP, NB_RT_Ksein),
+#     .by = c(finessgeodp, NB_RT_Ksein),
 #     nb_patiente = sum(anonyme != "cc")
 #   )
 
@@ -831,7 +831,7 @@ ggsave(
 tps_trajet_km = Hippo |>
   # filter(distance < 200) |>
   ggplot(aes(x = distance)) +
-  geom_histogram(binwidth = 1)
+  geom_histogram()
 
 ggsave(
   "rapport_evo_schema/graph/desc/tps_trajet_km.png",
