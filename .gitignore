@@ -2,7 +2,6 @@
 *.quarto/
 **/*.quarto_ipynb
 /mvad_results
-*.pdf
 *typst/
 /.quarto/
 .vscode

@@ -1,5 +1,5 @@
 # librairies
-#install.packages(c("tidyverse","TraMineR", "cluster", "beepr", "scales", "gt", "ggseqplot", "gtsummary", "car", "broom", "broom.mixed", "lme4","sjPlot","sjPlot"))
+#install.packages(c("tidyverse","TraMineR", "cluster", "beepr", "scales", "gt", "ggseqplot", "gtsummary", "car", "broom", "broom.mixed", "lme4","sjPlot"))
 library(tidyverse)
 library("TraMineR")
 #library(factoextra)
@@ -105,20 +105,7 @@ mes_actes_chir <- c(
 )
 
 regions_departements <- list(
-  "Auvergne_Rhone_Alpes" = c(
-    "01",
-    "03",
-    "07",
-    "15",
-    "26",
-    "38",
-    "42",
-    "43",
-    "63",
-    "69",
-    "73",
-    "74"
-  ),
+  "Auvergne_Rhone_Alpes" = c("01","03","07","15","26","38","42","43","63","69","73","74"),
   "Bourgogne_Franche_Comte" = c("21", "25", "39", "58", "70", "71", "89", "90"),
   "Bretagne" = c("22", "29", "35", "56"),
   "Centre_Val_Loire" = c("18", "28", "36", "37", "41", "45"),
@@ -127,35 +114,8 @@ regions_departements <- list(
   "Hauts_de_France" = c("02", "59", "60", "62", "80"),
   "Ile_de_France" = c("75", "77", "78", "91", "92", "93", "94", "95"),
   "Normandie" = c("14", "27", "50", "61", "76"),
-  "Nouvelle_Aquitaine" = c(
-    "16",
-    "17",
-    "19",
-    "23",
-    "24",
-    "33",
-    "40",
-    "47",
-    "64",
-    "79",
-    "86",
-    "87"
-  ),
-  "Occitanie" = c(
-    "09",
-    "11",
-    "12",
-    "30",
-    "31",
-    "32",
-    "34",
-    "46",
-    "48",
-    "65",
-    "66",
-    "81",
-    "82"
-  ),
+  "Nouvelle_Aquitaine" = c("16","17","19","23","24","33","40","47","64","79","86","87"),
+  "Occitanie" = c("09","11","12","30","31","32","34","46","48","65","66","81","82"),
   "Pays_Loire" = c("44", "49", "53", "72", "85"),
   "PACA" = c("04", "05", "06", "13", "83", "84"),
   "DROM_COM" = c("97", "98")

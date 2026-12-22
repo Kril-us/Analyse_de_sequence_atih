@@ -29,25 +29,12 @@ SAE_18_25 = bind_rows(SAE_2018,SAE_2019,SAE_2020,SAE_2021,SAE_2022,SAE_2023,SAE_
 
 rm(SAE_2018,SAE_2019,SAE_2020,SAE_2021,SAE_2022,SAE_2023,SAE_2024,SAE_2025)
 
-# write.csv(SAE_18_25, "Data_open/SAE_18_25.csv")
+write.csv(Finess, "Data_open/finess.csv",locale = locale(encoding = "utf-8"))
 
 
 
-Finess <- read.csv2(
-  "Data/finess.csv",
-  header = FALSE, # Indique qu'il n'y a pas le nom des colonnes
-  skip = 1, # Ignore la 1ère ligne de métadonnées
-  stringsAsFactors = FALSE
-) |>
-  #slice(1:102940) |>
-  select(V2, V14, V20, V21, V19) |>
-  rename(
-    finessgeo = V2,
-    dep = V14,
-    type_etab_long = V20,
-    categ_geo = V21,
-    categ_detail_geo = V19
-  ) |> filter(!is.na(categ_geo)) # remove duplicates without informations
+Finess <- read.csv("Data_open/finess.csv",sep = ",", encoding = "Latin-1") 
+Finess = Finess[,-1]
 
 # merge de la base SAE et des données établissement pour différencier public/privé
 SAE_finess <- SAE_18_25 |>

@@ -1,6 +1,6 @@
 ---
 title: "Évolution des schémas de radiothérapie adjuvante des établissements publics pour le cancer du sein en France (2018–2025)"
-
+bibliography: references.bib
 author:
   - name: "Cyril Houdaille avec la collaboration de Aldéric Fraslin, Julia Bonastre et Sofia Rivera"
 date: "2026-10-06"
@@ -21,6 +21,9 @@ format:
     fontsize: 11pt
     columns: 1
 ---
+```{=typst}
+#show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+```
 
 {{< pagebreak >}}
 
@@ -36,9 +39,15 @@ Les cellules du cancer du sein possèdent une sensibilité biologique particuli�
 
 Notamment 2 essais cliniques ont permis la transformation des pratiques de radiothérapie et normaliser l'hypofractionnement modéré et l'ultra hypofractionnement :
 
-1.  **La validation de l'hypofractionnement modéré et l'essai HypoG-01** : Initialement validé pour l'irradiation exclusive de la glande mammaire par les essais historiques nord-américains et britanniques (essais canadiens, START-A et START-B délivrant $40\text{ Gy}$ en 15 fractions sur 3 semaines), l'hypofractionnement modéré a longtemps buté en France sur l'irradiation des aires ganglionnaires régionales (axillaire, sus/sous-claviculaire, mammaire interne), par crainte d'une majoration du risque de lymphœdème du membre supérieur et de plexopathie brachiale. L'essai randomisé français de non-infériorité **HypoG-01 (Unicancer)**, regroupant de nombreux centres, est venu lever ce verrou majeur. Portant spécifiquement sur des patientes opérées d'un cancer du sein non métastatique à haut risque locorégional requérant une irradiation ganglionnaire loco-régionale (avec ou sans glande mammaire/paroi), HypoG-01 a comparé un fractionnement normo-fractionné conventionnel ($50\text{ Gy}$ en 25 fractions sur 5 semaines) à un hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions sur 3 semaines). Les résultats ont démontré l'absence de surcroît de lymphœdème et un contrôle locorégional ainsi qu'une survie globale parfaitement équivalents. Cette étude a permis d'étendre formellement l'hypofractionnement modéré aux formes avec atteinte ganglionnaire histologique ($N^+$), érigeant les schémas en 15 fractions au rang de nouveau standard généralisable à la quasi-totalité des indications adjuvantes.
+1.  **La validation de l'hypofractionnement modéré et l'essai HypoG-01 (résultats en 2026)**[^Hypo] : Initialement validé pour l'irradiation exclusive de la glande mammaire par les essais historiques nord-américains et britanniques (essais canadiens, START-A et START-B délivrant $40\text{ Gy}$ en 15 fractions sur 3 semaines), l'hypofractionnement modéré a longtemps buté en France sur l'irradiation des aires ganglionnaires régionales (axillaire, sus/sous-claviculaire, mammaire interne), par crainte d'une majoration du risque de lymphœdème du membre supérieur et de plexopathie brachiale. L'essai randomisé français de non-infériorité **HypoG-01 (Unicancer)**, regroupant de nombreux centres, est venu lever ce verrou majeur. Portant spécifiquement sur des patientes opérées d'un cancer du sein non métastatique à haut risque locorégional requérant une irradiation ganglionnaire loco-régionale (avec ou sans glande mammaire/paroi), HypoG-01 a comparé un fractionnement normo-fractionné conventionnel ($50\text{ Gy}$ en 25 fractions sur 5 semaines) à un hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions sur 3 semaines). Les résultats ont démontré l'absence de surcroît de lymphœdème et un contrôle locorégional ainsi qu'une survie globale parfaitement équivalents. Cette étude a permis d'étendre formellement l'hypofractionnement modéré aux formes avec atteinte ganglionnaire histologique ($N^+$), érigeant les schémas en 15 fractions au rang de nouveau standard généralisable à la quasi-totalité des indications adjuvantes.
 
-2.  **L'ultra-hypofractionnement en une semaine et l'essai FAST-Forward** : Une réduction encore plus nette du traitement radiothérapeutique a également été confirmé par l'essai britannique **FAST-Forward**. Cet essai de phase III de non-infériorité a randomisé 4 096 patientes entre le schéma modéré de référence ($40\text{ Gy}$ en 15 fractions sur 3 semaines) et deux régimes ultra-courts délivrés sur cinq jours consécutifs ($27\text{ Gy}$ et $26\text{ Gy}$ en 5 fractions de $5,2\text{ Gy}$ sur 1 semaine). Les résultats à 5 ans ont confirmé la non-infériorité carcinologique du bras $26\text{ Gy}$ en 5 fractions en termes de récidive locale, avec un profil de tolérance cutanée et sous-cutanée comparable.
+[^Hypo]:Rivera S, Ghodssighassemabadi R, Auzac G et al.
+5-year results of hypofractionated locoregional radiotherapy in early breast cancer HypoG-01 (UNICANCER): a French multicentre, randomised, non-inferiority, phase 3, open-label, controlled trial
+The Lancet, 407, 976-987
+
+2.  **L'ultra-hypofractionnement en une semaine et l'essai FAST-Forward (résultats en 2020)**[^Fast] : Une réduction encore plus nette du traitement radiothérapeutique a également été confirmé par l'essai britannique **FAST-Forward**. Cet essai de phase III de non-infériorité a randomisé 4 096 patientes entre le schéma modéré de référence ($40\text{ Gy}$ en 15 fractions sur 3 semaines) et deux régimes ultra-courts délivrés sur cinq jours consécutifs ($27\text{ Gy}$ et $26\text{ Gy}$ en 5 fractions de $5,2\text{ Gy}$ sur 1 semaine). Les résultats à 5 ans ont confirmé la non-infériorité carcinologique du bras $26\text{ Gy}$ en 5 fractions en termes de récidive locale, avec un profil de tolérance cutanée et sous-cutanée comparable.
+
+[^Fast]: 
 
 Les critères d'inclusion de ces essais ont directement impacté les recommandations actuelles des sociétés savantes (SFRO, ESTRO, ASTRO, NCCN, INCa) et circonscrit les populations cibles éligibles aux différents régimes :
 
@@ -84,7 +93,7 @@ L'étude repose sur l'exploitation des données du Programme de Médicalisation 
 
 ### Sélection de la population d'étude
 
-La population source a été constituée par le repérage de l'ensemble des patientes incidentes présentant un diagnostic de néoplasie mammaire maligne invasive ou in situ documenté entre le 1er janvier 2018 et le 30 juin 2025. L'identification reposait sur la présence d'au moins un séjour hospitalier comportant l'un des codes de la 10e révision de la Classification Internationale des Maladies (CIM-10) suivants, enregistrés en Diagnostic Principal (DP) ou en Diagnostic Relié (DR) : C50 (tumeur maligne du sein), D05 (carcinome in situ du sein) ou C773 (Tumeur maligne secondaire et non précisée des ganglions lymphatiques de l'aisselle et du membre supérieur). Afin d'attester de la prise en charge initiale du cancer du sein, la survenue d'une chirurgie d'exérèse carcinologique a été identifiée par la détection des actes opératoires correspondants de la Classification Commune des Actes Médicaux (CCAM) : chirurgie conservatrice (tumorectomies QEFA004, QEFA001 ; mastectomies partielles QEFA017, QEFA008), mastectomies totales (QEFA019, QEFA020, QEFA005, QEFA003, QEFA010, QEFA012, QEFA013, QEFA015) et exérèse du conduit lactifère (QEFA016). 
+La population source a été constituée par le repérage de l'ensemble des patientes incidentes présentant un diagnostic de néoplasie mammaire maligne invasive ou in situ documenté entre le 1er janvier 2018 et le 30 juin 2025. L'identification reposait sur la présence d'au moins un séjour hospitalier comportant l'un des codes de la 10e révision de la Classification Internationale des Maladies (CIM-10) suivants, enregistrés en Diagnostic Principal (DP) ou en Diagnostic Relié (DR) : C50 (tumeur maligne du sein) ou D05 (carcinome in situ du sein). Afin d'attester de la prise en charge initiale du cancer du sein, la survenue d'une chirurgie d'exérèse carcinologique a été identifiée par la détection des actes opératoires correspondants de la Classification Commune des Actes Médicaux (CCAM) : chirurgie conservatrice (tumorectomies QEFA004, QEFA001 ; mastectomies partielles QEFA017, QEFA008), mastectomies totales (QEFA019, QEFA020, QEFA005, QEFA003, QEFA010, QEFA012, QEFA013, QEFA015) et exérèse du conduit lactifère (QEFA016). 
 Les gestes d'évaluation ganglionnaire axillaire (biopsies du ganglion sentinelle ou curages axillaires FCFA021, FCFA029, FCFA018) sont considérés comme des actes de chirurgie fait en deuxième intention, ils ne seront donc pas pris en compte lors de la sélection de la population. 
 
 Le choix des codes CIM-10 et CCAM du cancer du sein s'est basé sur la classification d'Elise Dumas[^Edumas].
@@ -96,9 +105,9 @@ Pour être incluses dans la cohorte d'analyse, les patientes devaient satisfaire
 
 - Avoir un premier diagnostique de cancer du sein (code CIM-10 : C50_), ou avec un carcinome in situ du sein (D05). Environs 77 000 patientes par an correspondent à ce filtre. Ce qui semble être une surestimation de l'incidence réelle de 60 000 cancers du sein incidents par an d'après l'Inca
 
-- Avoir initié une première série de radiothérapie externe adjuvante entre le 1er janvier 2018 et le 30 juin 2025, matérialisée par au moins un séjour hospitalier comportant le code CIM-10 Z5101 sans les codes GHM d'une irradiation interne (GHM : 28Z10Z, 17K081, 17K082, 17K091, 17K092). On s'attend à ce que la majorité des patientes fassent de la radiothéraie mais seulement 27 000 patientes correspondent à ce filtre car le privé prend en charge la moitié de ces séances d'irradiation.
+- Avoir initié une première série de radiothérapie externe adjuvante entre le 1er janvier 2018 et le 30 juin 2025, matérialisée par au moins un séjour hospitalier comportant le code CIM-10 Z5101 sans les codes GHM d'une irradiation interne (GHM : 28Z10Z, 17K081, 17K082, 17K091, 17K092). On s'attend à ce que la majorité des patientes fassent de la radiothéraie mais seulement 26 000 patientes correspondent à ce filtre car le privé prend en charge la moitié de ces séances d'irradiation.
 
-- Avoir bénéficié de l'intervention chirurgicale carcinologique d'exérèse mammaire dans une fenêtre temporelle stricte de 18 mois précédant le premier diagnostique de cancer du sein. Environ 60 000 patientes par an reçoivent une chirurgie d'exérèse. Comme environ 90% <!-- à check mais pas trouvé directement sur internet --> des patientes atteintes du cancer du sein subissent une chirurgie d'exérèse c'est un bon moyen d'approximer l'incidence.
+- Avoir bénéficié de l'intervention chirurgicale carcinologique d'exérèse mammaire dans une fenêtre temporelle stricte de 18 mois précédant le premier diagnostique de cancer du sein. Environ 65 000 patientes par an reçoivent une chirurgie d'exérèse. Ls patientes atteintes du cancer du sein subissent quasi systématiquement une chirurgie d'exérèse, c'est un bon moyen d'approximer l'incidence.
 
 Afin de garantir l'homogénéité de la cohorte et d'isoler exclusivement les séquences adjuvantes pour tumeurs localisées ou localement avancées, plusieurs critères d'exclusion ont été appliqués :
 
@@ -112,7 +121,7 @@ Afin de garantir l'homogénéité de la cohorte et d'isoler exclusivement les s�
 
 {{< pagebreak >}}
 
-## Nettoyage des bases et gestion des artefacts médico-administratifs
+## Nettoyage des bases et gestion des artefacts médico-administratifs dans le secteur publique ou à but non lucratif
 
 L'exploitation secondaire des bases médico-administratives à des fins d'épidémiologie évaluative expose à des biais structurels liés aux pratiques de codage et aux règles de facturation hospitalière. Une étape de contrôle qualité et de retraitement des données a été mise en œuvre afin de detecter les exceptions et garantir la validité des trajectoires de soins.
 
@@ -120,12 +129,11 @@ En premier lieu, des incohérence des volumes d'irradiation dans la région Gran
 
 En second lieu, la prise en charge ambulatoire dans certains établissements de statut privé ou ESPIC (exemple de l'Institut Sainte-Catherine : FINESS 840000350) a révélé un décalage d'enregistrement. Dans ces structures, la saisie des séances n'obéit pas systématiquement à un découpage par séance, mais se compose d'une facturation groupée en fin de radiothérapie sans rapport journalier précis. Ce mode de saisi empêche la reconstitution directe de la séquence chronologique du traitement. Pour préserver la validité des modélisations, ces séjours ont été retraités : le volume total de séances a été recalculé à partir des variables quantitatives de cumul d'actes pour les analyses macroscopiques. Mais, pour que les patientes ne se retrouve pas avec 30 séance de radiothérapie le même jour, elles ont été exclues des algorithmes qui nécessite une granularité journalière.
 
-Dernièrement, une autre saisie de la radiothérapie a été identifiée. La saisie majoritaire en 2018 et (marginale en 2025) revient à rentrer une ligne pour chaque radiothérapie mais avec toutes les séances ont la même date d'execution. 
+Puis, une autre saisie de la radiothérapie a été identifiée. La saisie majoritaire en 2018 et (marginale en 2025) revient à rentrer une ligne pour chaque radiothérapie mais avec toutes les séances ont la même date d'execution. 
 Pour les analyses de trajectoires les séances ont été revues : si on détecte une saisie de ce genre on prend la première date de RT connue et on ajoute le nombre de séances de RT de la patiente à partir de cette date en sautant les fins de semaine (Samedi et Dimanche).
 
 *A noter* que les délais ne sont donc pas forcément respectés car cette RT pouvait ne pas être la première ou bien qu'un traitement est rarement fait tous les jours sans exceptions.
 
-<!--Enfin, la reconstitution des séries chronologiques individuelles a nécessité l'élimination des doublons de cotation le même jour et la modélisation explicite des jours non ouvrés (week-ends et jours fériés légaux). Ces derniers ont été distingués des interruptions thérapeutiques non programmées, afin de mesurer avec exactitude l'intervalle temps réel écoulé entre la chirurgie carcinologique, l'éventuelle séance de repérage dosimétrique/scanner de simulation (`Z5100`) et la délivrance de la première fraction d'irradiation. -->
 
 ## Définition opérationnelle des schémas de radiothérapie
 
@@ -148,6 +156,8 @@ L'attribution du schéma de fractionnement pour chaque patiente a été formalis
     - *Traitements trop courts (0 à 4 séances)* : Témoins potentiel d'arrêts précoces, d'erreur administrative ou de transferts inter-établissements non capturés.
     - *Traitements intermédiaires d'exception (6 à 13 séances)* : Protocoles non standardisés ou interruptions thérapeutiques définitives survenues en cours de traitement hypofractionné.
     - *Traitements trop longs (*$> 34$ séances) : Cas de sur-fractionnement complexe, de reprise de traitement après interruption majeure ou de cumul d'actes d'irradiation sur de multiples volumes cibles distincts.
+
+------------------------------------------------------------------------
 
 Dans certains cas, pour privilégier la lisibilité des graphiques nous considèrerons que 4 schémas de radiothérapie en considérant qu'avoir un boost ou non n'est pas pertinent pour le groupage : 
 
@@ -175,16 +185,16 @@ L'analyse de séquences (*Sequence Analysis*) a été utilisée afin d'identifie
 Afin de retracer la de prise en charge, l'origine temporelle ($t_0$) de chaque séquence a été calée sur la date de réalisation du premier traitement (chirurgie, radiothérapie ou chimiothérapie néoadjuvante), puisque c'est la première date claire identifiée dans les données. L'espace d'états $\mathcal{S}$ a été structuré autour de cinq modalités cliniques afin de mettre en avant la radiothérapie :
 
 - **Chirurgie** : Chirurgie d'exérèse du sein (tumorectomie, mastectomie et/ou geste ganglionnaire axillaire) repérée en amont avec les code CCAM de chirurgie d'exérèse[^ccam] .
-
-[^ccam]: Code CCAM de la chirurgie d'exérèse choisis : QEFA004, QEFA017, QEFA001, QEFA008, QEFA019, QEFA020, QEFA005,QEFA003, QEFA010, QEFA012, QEFA013, QEFA015, QEFA016 QEFA007, FCFA021, FCFA029, FCFA018
-
 - **Radiothérapie** : séance d'irradiation externe en hôpital public ou à intérêt collectif identifiée par le code CIM-10 `Z5101` en Diagnostic Principal (DP) et un cancer du sein en Diagnostique Relié (DR) avec les code CIM-10 C50, C77 ou D05.
 - **Séance de préparation à la RT** : étape préalable de repérage, de simulation ou de dosimétrie (code CIM-10 `Z5100` en DP).
 - **Chimiothérapie** : code CIM-10 `Z511` en DP et les code CIM-10 C50, C77 ou D05 en DR.
 - **Repos / Absence de prise en charge hospitalière** : intervalle de temps sans qu'une séance en hôpital ne soit déclarée.
 
+*A noter* : Les séances codé avec un code CIM-10 Z511 normalement réservé à la chimiothérapie peut cacher une prise de Trastuzumab ou une immunothérapie. Dans cette construction le choix a été fait de les représenter commme des chimiothérapie pour se concentrer sur la radiothérapie. De ce fait, les séance codé en chimiothérapie après la première séance de radiothérapie ont été enlevées de l'analyse. Dans la quasi majorité des cas il s'agit d'immunothérapie ou de prise de Trastuzumab sans chimiothérapie à ce moment du traitement.
 
-
+Pendant l'intervalle temporel considéré plusieurs séances peuvent arriver le même jour. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Chimiothérapie > Séance de préparation à la RT > Autre > repos.
+Dans les modélisations à granularité par séance, l'état d'inactivité hospitalière (`repos`) est par définition neutralisé, la séquence se concentrant exclusivement sur la succession des actes réalisés.
+------------------------------------------------------------------------
 
 Cependant, afin de retracer la de prise en charge de manière plus fine nous avons pu utiliser un espace d'états $\mathcal{S}$ structuré autour de huit modalités cliniques :
 
@@ -203,7 +213,7 @@ Cependant, afin de retracer la de prise en charge de manière plus fine nous avo
 [^immuno]: Code ATC pour un traitement d'immunothérapie dans la liste en sus : L01XC, L01XC17, L01XC18, L01XC28, L01FF03
 [^trastu]: Code ATC pour du Trastuzumab dans la liste en sus : L01XC03, L01XC14, L01XY02
 
-Pendant l'intervalle temporel considéré et peut importe le nombre d'états pris en compte, plusieurs séances peuvent arriver. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Immunothérapie > Trastuzumab > Chimiothérapie > Séance de préparation à la RT > Autre > repos.
+Pendant l'intervalle temporel considéré plusieurs séances peuvent arriver le même jour. Le choix a été fait de n'afficher qu'un seul état dans l'ordre de priorité suivant : Radiothérapie > Chirurgie > Immunothérapie > Trastuzumab > Chimiothérapie > Séance de préparation à la RT > Autre > repos.
 Dans les modélisations à granularité par séance, l'état d'inactivité hospitalière (`repos`) est par définition neutralisé, la séquence se concentrant exclusivement sur la succession des actes réalisés.
 
 
@@ -297,20 +307,22 @@ $$u_j \sim \mathcal{N}(0, \sigma_u^2)$$
 
 ```{r}
 #| echo: false
-##| label: tbl-desc_general_par_an
+#| tbl-cap: "Tableau descriptif de population par année"
+#| label: tbl-pop_an
+
 library(gt)
-readRDS("tableau/desc_general_par_an.rds")
+readRDS("tableau/desc_general_par_an.rds") 
 ```
 
 {{< pagebreak >}}
 
 ```{r}
 #| echo: false
-#| label: tbl-desc_general_
-#| tbl-cap: "Tableau descriptif de population par shéma de radiothérapie"
+#| tbl-cap: "Tableau descriptif de population par schéma de radiothérapie"
+#| label: tbl-pop_schema
 library(gt)
 
-readRDS("tableau/desc_general.rds")
+readRDS("tableau/desc_general.rds") 
 ```
 
 {{< pagebreak >}}
@@ -386,18 +398,18 @@ L'analyse de séquence permet de regrouper les patientes avec une trajectoire de
 Les deux graphiques suivants représentent respectivement les 8 trajectoires de soins les plus fréquentes en 2018 et 2025 selon la métrique de Hamming.
 Chaque ligne vertical représente la proportion de patiente du groupe dans un des 6 états du traitement ou en absence de traitement.
 
-![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_18_seqd.png){width="780"}
+![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_18_court_seqd.png){width="780"}
 
-![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_25_seqd.png){width="780"}
+![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_25_court_seqd.png){width="780"}
 
 {{< pagebreak >}}
 
 Les deux graphiques suivants représentent respectivement les 8 trajectoires de soins les plus fréquentes en 2018 et 2025 selon la métrique OMstran.
 Chaque ligne vertical représente la proportion de patiente du groupe dans un des 6 états du traitement.
 
-![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
+![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/seq/seance/stran_18_court_seqi.png){width="780"}
 
-![Trajectoires individuelles par cluster - Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="780"}
+![Trajectoires individuelles par cluster - Séance OMstran 2025-S1](graph/seq/seance/stran_25_court_seqi.png){width="780"}
 
 {{< pagebreak >}}
 
@@ -574,6 +586,14 @@ ggplot(map_data) +
 
 {{< pagebreak >}}
 
+## Suite à la désescalade du traitement radiothérapeutique et le raccourcissement des schémas les délais de traitment après la chirurgie n'ont pas baissé significativement
+
+![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/delais/delais_boxplot.png){width="780"}
+
+![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/delais/delais_France.png){width="780"}
+
+
+
 ## Typologie des trajectoires de soins issues du clustering
 
 L'analyse de séquences permet de confronter les prises en charge entre le premier semestre 2018 (2018-S1) et le premier semestre 2025 (2025-S1). Deux représentations graphiques complémentaires sont utilisés pour restituer les résultats et mieux comprendre les résultats du clustering : 
@@ -608,9 +628,9 @@ L'histogramme de comptage RT associé démontre une classification presque parfa
 
 {{< pagebreak >}}
 
-![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/seq/seance/18_seqii.png){width="780"}
+![Trajectoires individuelles par cluster - Séance OMstran 2018-S1](graph/seq/seance/stran_18_court_seqi.png){width="780"}
 
-![Comptage RT par cluster - Séance OMstran 2018-S1](graph/seq/seance/18_rt_count.png){width="400"}
+![Comptage RT par cluster - Séance OMstran 2018-S1](graph/seq/seance/stran_18_court_rt_count.png){width="400"}
 
 {{< pagebreak >}}
 
@@ -628,9 +648,9 @@ Au premier semestre de 2025, les clusters montre le basculement vers les traitem
 
 {{< pagebreak >}}
 
-![Trajectoires individuelles par cluster - Séance OMstran 2025-S1](graph/seq/seance/25_seqii.png){width="780"}
+![Trajectoires individuelles par cluster - Séance OMstran 2025-S1](graph/seq/seance/stran_25_court_seqi.png){width="780"}
 
-![Comptage RT par cluster - Séance OMstran 2025-S1](graph/seq/seance/25_rt_count.png){width="400"}
+![Comptage RT par cluster - Séance OMstran 2025-S1](graph/seq/seance/stran_25_court_rt_count.png){width="400"}
 
 {{< pagebreak >}}
 
@@ -662,15 +682,15 @@ Au premier semestre de 2025, les clusters montre le basculement vers les traitem
 **Le modèle journalier semble généralement surinterpréter les données et on préfèrera l'analyse hebdomadaire**.
 {{< pagebreak >}}
 
-![Trajectoires individuelles par cluster - Jour HAM 2018-S1](graph/seq/jour/ham_18_seqii.png){width="780"}
+![Trajectoires individuelles par cluster - Jour HAM 2018-S1](graph/seq/jour/ham_18_court_seqi.png){width="780"}
 
-![Comptage RT par cluster - Jour HAM 2018-S1](graph/seq/jour/ham_18_rt_count.png){width="400"}
+![Comptage RT par cluster - Jour HAM 2018-S1](graph/seq/jour/ham_18_court_rt_count.png){width="400"}
 
 {{< pagebreak >}}
 
-![Fréquence d'état par cluster - Jour HAM 2025-S1](graph/seq/jour/ham_25_seqd.png){width="780"}
+![Fréquence d'état par cluster - Jour HAM 2025-S1](graph/seq/jour/ham_25_court_seqd.png){width="780"}
 
-![Comptage RT par cluster - Jour HAM 2025-S1](graph/seq/jour/ham_25_rt_count.png){width="400"}
+![Comptage RT par cluster - Jour HAM 2025-S1](graph/seq/jour/ham_25_court_rt_count.png){width="400"}
 
 {{< pagebreak >}}
 
@@ -703,14 +723,14 @@ La granularité hebdomadaire (intervalle de 700 jours, soit 78 semaines au maxim
   On remarque que les traitements sont plus court grâce aux changement de schémas mais les traitements qui pouvaient s'étendre jusqu'à plus de 70 semaines après la chirurgie sont raccourcis à moins de 50 semaines.
 
 
-![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_18_seqii.png){width="780"}
+![Trajectoires individuelles par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_18_court_seqi.png){width="780"}
 
-![Comptage RT par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_18_rt_count.png){width="400"}
+![Comptage RT par cluster - Semaine HAM 2018-S1](graph/seq/week/ham_18_court_rt_count.png){width="400"}
 
 
-![Fréquence d'état par cluster - Semaine HAM 2025-S1](graph/seq/week/ham_25_seqd.png){width="780"}
+![Fréquence d'état par cluster - Semaine HAM 2025-S1](graph/seq/week/ham_25_court_seqd.png){width="780"}
 
-![Comptage RT par cluster - Semaine HAM 2025-S1](graph/seq/week/ham_25_rt_count.png){width="400"}
+![Comptage RT par cluster - Semaine HAM 2025-S1](graph/seq/week/ham_25_court_rt_count.png){width="400"}
 
 
 ### Confrontation méthodologique : OMstran par séance vs HAM par jour/semaine
@@ -730,8 +750,8 @@ Cette différence confirme l'intérêt de combiner les deux approches :
 
 ```{r}
 #| echo: false
-#| label: tbl-reg_hierarchique
 #| tbl-cap: "Regression hiérarchique"
+#| label: tbl-reg_hier
 library(gtsummary)
 library(gt)
 

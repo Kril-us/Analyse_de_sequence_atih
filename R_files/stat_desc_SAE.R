@@ -78,7 +78,7 @@ part_public_fr_long <- part_public_fr |>
   )
 
 # 2. Création du graphique
-SAE_part_publique_fr = ggplot(part_public_long, aes(x = annee, y = valeur, color = indicateur)) +
+SAE_part_publique_fr = ggplot(part_public_fr_long, aes(x = annee, y = valeur, color = indicateur)) +
   geom_line(linewidth = 1) +
   geom_point(size = 1.5) + 
   scale_y_continuous(labels = scales::percent_format(accuracy = 1)) + # Met l'axe y en pourcentage
