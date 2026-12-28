@@ -29,7 +29,7 @@ SAE_18_25 = bind_rows(SAE_2018,SAE_2019,SAE_2020,SAE_2021,SAE_2022,SAE_2023,SAE_
 
 rm(SAE_2018,SAE_2019,SAE_2020,SAE_2021,SAE_2022,SAE_2023,SAE_2024,SAE_2025)
 
-write.csv(Finess, "Data_open/finess.csv",locale = locale(encoding = "utf-8"))
+#write.csv(Finess, "Data_open/finess.csv",locale = locale(encoding = "utf-8"))
 
 
 

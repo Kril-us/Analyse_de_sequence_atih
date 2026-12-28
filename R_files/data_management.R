@@ -226,7 +226,7 @@ proxy_incidence <- read.csv("Data/chir_proxy_incidence.csv", sep = ";") %>%
       paste0(year(date_incidence), "-S", semester(date_incidence)),
       levels = ordre_semestre
     ),
-    dep = substr(finessGeoDP, 1, 2),
+    dep = substr(finessgeodp, 1, 2),
     # dep_patiente = substr(codegeo, 1, 2),
     # region_patiente = ref_table$ind[match(dep_patiente, ref_table$values)],
     region = ref_table$ind[match(dep, ref_table$values)],

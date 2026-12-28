@@ -101,7 +101,7 @@ tab1 <- Hippo_tab %>%
 tab1_gt <- tab1 %>%
   as_gt() %>%
   tab_header(
-    title = md("**Tableau 1.** Caractéristiques de la population selon le schéma de radiothérapie (2018–2025)")
+    title = md("Caractéristiques de la population selon le schéma de radiothérapie (2018–2025)")
   ) %>%
   opt_align_table_header(align = "left") %>%
   tab_options(
@@ -227,7 +227,7 @@ tab2 <- Hippo_tab %>%
 tab2_gt <- tab2 %>%
   as_gt() %>%
   tab_header(
-    title = md("**Tableau 1.** Caractéristiques de la population selon le schéma de radiothérapie (2018–2025)")
+    title = md("Caractéristiques de la population selon le schéma de radiothérapie (2018–2025)")
   ) %>%
   opt_align_table_header(align = "left") %>%
   tab_options(
@@ -400,7 +400,6 @@ tab_ggl <- Hippo_tab_ggl %>%
     schema_RT,
     annee_cat,
     age_cat,
-    type_cancer,
     chirurgie,
     curage_cat,
     tech_RT,
@@ -444,7 +443,7 @@ tab_ggl <- Hippo_tab_ggl %>%
 tab_ggl_gt <- tab_ggl %>%
   as_gt() %>%
   tab_header(
-    title = md("**Tableau 1.** Caractéristiques de la population ganglionnaire selon le schéma de radiothérapie (2018–2025)")
+    title = md("Caractéristiques de la population ganglionnaire selon le schéma de radiothérapie (2018–2025)")
   ) %>%
   opt_align_table_header(align = "left") %>%
   tab_options(

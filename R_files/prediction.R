@@ -69,7 +69,11 @@ cc <- Hippo %>%
     )
   ) |>
   filter((semestre_incidence == "2025-S1" | semestre_incidence == "2024-S2") &tech_RT != "Curiethérapie") |>
-  mutate(prt = if_else(NB_RT_Ksein < 25, 1, 0)) 
+  mutate(
+    prt = if_else(NB_RT_Ksein < 25, 1, 0),
+    prt_15 = if_else(NB_RT_Ksein < 16, 1, 0),
+    prt_ultra = if_else(NB_RT_Ksein == 5, 1, 0)
+) 
 # |>
 #   merge(donnees_carte[c("region_ancienne","densite_rt")], by.x = "region_ancienne", by.y = "region_ancienne") |> 
 #   mutate(
@@ -139,7 +143,9 @@ tableau <- tbl_regression(
     # tps_min ~ "Temps de trajet",
     type_cancer ~ "Type de cancer",
     type_chirurgie ~ "Chirurgie",
-    top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante"
+    top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante",
+    immuno ~ "Immunothérapie",
+    Trastu ~ "Trastuzumab"
   )
 ) |>
   bold_p(t = 0.05) |>          # Met en gras les p-values significatives
@@ -191,3 +197,213 @@ saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique.rds")
 
 
 
+modele_complet_ultra <- glmer(
+  prt_ultra ~ 
+    # densite_rt_label + # indice d'accès au soin
+    immuno +
+    Trastu +
+    #tps_min_2 +
+    # curage + -> trop de curage pour qu'il y ait 
+    tech_RT +
+    categ_pmsi +
+    age +
+    distance +
+    type_cancer +
+    type_chirurgie +
+    top_chimio_neo_adjuvante +
+    (1 | finessgeodp),
+  data = cc,
+  family = binomial(link = "logit"),
+  control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))
+)
+
+summary(modele_complet_ultra)
+
+
+
+
+## Mise en forme du resultat
+
+# 1. Calcul de l'ICC (part de la variabilité expliquée par l'effet centre)
+var_centre <- as.data.frame(VarCorr(modele_complet_ultra))$vcov[1]
+icc <- round(var_centre / (var_centre + (pi^2 / 3)) * 100, 1)
+
+# 2. Création du tableau complet
+tableau <- tbl_regression(
+  modele_complet_ultra,
+  exponentiate = TRUE, # Indispensable : passe des log-odds aux Odds Ratios
+  # Wald évite que R ne mette plusieurs minutes à calculer les IC sur 23 165 lignes
+  tidy_fun = \(x, ...) broom.mixed::tidy(x, effects = "fixed", conf.method = "Wald", ...),
+  label = list(
+    tech_RT ~ "Technique de RT",
+    categ_pmsi ~ "Statut de l'établissement",
+    age ~ "Age",
+    distance ~ "distance (km)",
+    # tps_min ~ "Temps de trajet",
+    type_cancer ~ "Type de cancer",
+    type_chirurgie ~ "Chirurgie",
+    top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante",
+    immuno ~ "Immunothérapie",
+    Trastu ~ "Trastuzumab"
+  )
+) |>
+  bold_p(t = 0.05) |>          # Met en gras les p-values significatives
+  bold_labels() |>             # Met en gras les noms de variables
+  modify_header(
+    label = "**Facteur explicatif**",
+    estimate = "**OR**",
+    ci = "**IC 95 %**",
+    p.value = "**p-value**"
+  ) |>
+  modify_caption("**Facteurs associés au recours au schéma ultra court (5 séances)**") |>
+  modify_source_note(
+    paste0(
+      "Modèle mixte logistique (N = ", format(nobs(modele_complet_ultra), big.mark = " "),
+      " patientes, 84 établissements). Variance inter-centres = ", round(var_centre, 2),
+      " (Effet centre / ICC = ", icc, " %)."
+    )
+  )
+
+
+saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique_ultra.rds")
+
+
+
+modele_complet_15 <- glmer(
+  prt_15 ~ 
+    # densite_rt_label + # indice d'accès au soin
+    immuno +
+    Trastu +
+    #tps_min_2 +
+    # curage + -> trop de curage pour qu'il y ait 
+    tech_RT +
+    categ_pmsi +
+    age +
+    distance +
+    type_cancer +
+    type_chirurgie +
+    top_chimio_neo_adjuvante +
+    (1 | finessgeodp),
+  data = cc,
+  family = binomial(link = "logit"),
+  control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))
+)
+
+summary(modele_complet_15)
+
+
+
+
+## Mise en forme du resultat
+
+# 1. Calcul de l'ICC (part de la variabilité expliquée par l'effet centre)
+var_centre <- as.data.frame(VarCorr(modele_complet_15))$vcov[1]
+icc <- round(var_centre / (var_centre + (pi^2 / 3)) * 100, 1)
+
+# 2. Création du tableau complet
+tableau <- tbl_regression(
+  modele_complet_15,
+  exponentiate = TRUE, # Indispensable : passe des log-odds aux Odds Ratios
+  # Wald évite que R ne mette plusieurs minutes à calculer les IC sur 23 165 lignes
+  tidy_fun = \(x, ...) broom.mixed::tidy(x, effects = "fixed", conf.method = "Wald", ...),
+  label = list(
+    tech_RT ~ "Technique de RT",
+    categ_pmsi ~ "Statut de l'établissement",
+    age ~ "Age",
+    distance ~ "distance (km)",
+    # tps_min ~ "Temps de trajet",
+    type_cancer ~ "Type de cancer",
+    type_chirurgie ~ "Chirurgie",
+    top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante",
+    immuno ~ "Immunothérapie",
+    Trastu ~ "Trastuzumab"
+  )
+) |>
+  bold_p(t = 0.05) |>          # Met en gras les p-values significatives
+  bold_labels() |>             # Met en gras les noms de variables
+  modify_header(
+    label = "**Facteur explicatif**",
+    estimate = "**OR**",
+    ci = "**IC 95 %**",
+    p.value = "**p-value**"
+  ) |>
+  modify_caption("**Facteurs associés au recours au schéma ultra court (5 séances)**") |>
+  modify_source_note(
+    paste0(
+      "Modèle mixte logistique (N = ", format(nobs(modele_complet_15), big.mark = " "),
+      " patientes, 84 établissements). Variance inter-centres = ", round(var_centre, 2),
+      " (Effet centre / ICC = ", icc, " %)."
+    )
+  )
+
+
+saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique_15.rds")
+
+
+
+
+
+# Tableau compraison ultra et hypo+ultra
+
+# 1. Calcul des variances et ICC pour les deux modèles
+var_court <- as.data.frame(VarCorr(modele_complet))$vcov[1]
+icc_court <- round(var_court / (var_court + (pi^2 / 3)) * 100, 1)
+
+var_ultra <- as.data.frame(VarCorr(modele_complet_ultra))$vcov[1]
+icc_ultra <- round(var_ultra / (var_ultra + (pi^2 / 3)) * 100, 1)
+
+# 2. Étiquettes communes aux deux modèles
+etiquettes <- list(
+  tech_RT ~ "Technique de RT",
+  categ_pmsi ~ "Statut de l'établissement",
+  age ~ "Âge",
+  distance ~ "Distance (km)",
+  type_cancer ~ "Type de cancer",
+  type_chirurgie ~ "Chirurgie",
+  top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante",
+  immuno ~ "Immunothérapie",
+  Trastu ~ "Trastuzumab"
+)
+
+# Petite fonction interne pour éviter de dupliquer les options
+creer_tbl <- function(modele) {
+  tbl_regression(
+    modele,
+    exponentiate = TRUE,
+    tidy_fun = \(x, ...) broom.mixed::tidy(x, effects = "fixed", conf.method = "Wald", ...),
+    label = etiquettes
+  ) |>
+    bold_p(t = 0.05) |>
+    bold_labels() |>
+    modify_header(
+      label = "**Facteur explicatif**",
+      estimate = "**OR**",
+      ci = "**IC 95 %**",
+      p.value = "**p-value**"
+    )
+}
+
+# 3. Création des deux tableaux individuels
+tbl_court <- creer_tbl(modele_complet)
+tbl_ultra <- creer_tbl(modele_complet_ultra)
+
+# 4. Fusion côte à côte
+tableau_comparatif <- tbl_merge(
+  tbls = list(tbl_court, tbl_ultra),
+  tab_spanner = c(
+    "**Schéma court (< 25 séances)**",
+    "**Schéma ultra-court (5 séances)**"
+  )
+) |>
+  modify_caption("**Facteurs associés au recours aux schémas hypofractionnés**") |>
+  modify_source_note(
+    paste0(
+      "Modèles mixtes logistiques (N = ", format(nobs(modele_complet), big.mark = " "),
+      " patientes, ", ngrps(modele_complet)[[1]], " établissements). ",
+      "Effet centre (ICC) : ", icc_court, " % (Var = ", round(var_court, 2), ") pour le schéma court ; ",
+      icc_ultra, " % (Var = ", round(var_ultra, 2), ") pour le schéma ultra-court."
+    )
+  )
+
+# 5. Sauvegarde pour Quarto
+saveRDS(tableau_comparatif, "rapport_evo_schema/tableau/reg_hierarchique_comparatif.rds")
