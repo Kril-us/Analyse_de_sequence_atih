@@ -10,6 +10,7 @@ format:
     transition: slide
     chalkboard: true
     incremental: true
+    embed-resources: true
 execute:
   echo: true
   warning: false

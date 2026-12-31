@@ -45,7 +45,7 @@ cc <- Hippo %>%
       TRUE ~ "<40 minutes"
     ),
     distance = case_when(
-      distance < 20 ~ "<8km",
+      distance < 20 ~ "<20km",
       distance >= 20 & distance < 40 ~ "20-40km",
       distance >= 40 ~ ">40km",
       TRUE ~ "20-40km"
@@ -72,7 +72,8 @@ cc <- Hippo %>%
   mutate(
     prt = if_else(NB_RT_Ksein < 25, 1, 0),
     prt_15 = if_else(NB_RT_Ksein < 16, 1, 0),
-    prt_ultra = if_else(NB_RT_Ksein == 5, 1, 0)
+    prt_ultra = if_else(NB_RT_Ksein == 5, 1, 0),
+    prt_hypo = if_else(NB_RT_Ksein < 25 & NB_RT_Ksein > 13, 1, 0)
 ) 
 # |>
 #   merge(donnees_carte[c("region_ancienne","densite_rt")], by.x = "region_ancienne", by.y = "region_ancienne") |> 
@@ -194,6 +195,76 @@ saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique.rds")
 #  2020-S1: 0         normo (25-27)           : 0         Max.nchar: 9   Max.nchar: 5                                  Occitanie              :3   3rd Qu.: 3.0   3rd Qu.:0.029121
 #  2020-S2: 0         normo + boost (28-34)   : 0                                                                      Pays_Loire             :3   Max.   :11.0   Max.   :0.100000
 #  (Other): 0                                                                                                          (Other)                :8
+
+
+modele_complet_hypo <- glmer(
+  prt_hypo ~ 
+    # densite_rt_label + # indice d'accès au soin
+    immuno +
+    Trastu +
+    #tps_min_2 +
+    # curage + -> trop de curage pour qu'il y ait 
+    tech_RT +
+    categ_pmsi +
+    age +
+    distance +
+    type_cancer +
+    type_chirurgie +
+    top_chimio_neo_adjuvante +
+    (1 | finessgeodp),
+  data = cc,
+  family = binomial(link = "logit"),
+  control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e5))
+)
+
+summary(modele_complet_hypo)
+
+
+
+## Mise en forme du resultat
+
+# 1. Calcul de l'ICC (part de la variabilité expliquée par l'effet centre)
+var_centre <- as.data.frame(VarCorr(modele_complet_hypo))$vcov[1]
+icc <- round(var_centre / (var_centre + (pi^2 / 3)) * 100, 1)
+
+# 2. Création du tableau complet
+tableau <- tbl_regression(
+  modele_complet_hypo,
+  exponentiate = TRUE, # Indispensable : passe des log-odds aux Odds Ratios
+  # Wald évite que R ne mette plusieurs minutes à calculer les IC sur 23 165 lignes
+  tidy_fun = \(x, ...) broom.mixed::tidy(x, effects = "fixed", conf.method = "Wald", ...),
+  label = list(
+    tech_RT ~ "Technique de RT",
+    categ_pmsi ~ "Statut de l'établissement",
+    age ~ "Age",
+    distance ~ "distance (km)",
+    # tps_min ~ "Temps de trajet",
+    type_cancer ~ "Type de cancer",
+    type_chirurgie ~ "Chirurgie",
+    top_chimio_neo_adjuvante ~ "Chimio néo-adjuvante",
+    immuno ~ "Immunothérapie",
+    Trastu ~ "Trastuzumab"
+  )
+) |>
+  bold_p(t = 0.05) |>          # Met en gras les p-values significatives
+  bold_labels() |>             # Met en gras les noms de variables
+  modify_header(
+    label = "**Facteur explicatif**",
+    estimate = "**OR**",
+    ci = "**IC 95 %**",
+    p.value = "**p-value**"
+  ) |>
+  modify_caption("**Facteurs associés au recours au schéma ultra court (5 séances)**") |>
+  modify_source_note(
+    paste0(
+      "Modèle mixte logistique (N = ", format(nobs(modele_complet_hypo), big.mark = " "),
+      " patientes, 84 établissements). Variance inter-centres = ", round(var_centre, 2),
+      " (Effet centre / ICC = ", icc, " %)."
+    )
+  )
+
+
+saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique_hypo.rds")
 
 
 

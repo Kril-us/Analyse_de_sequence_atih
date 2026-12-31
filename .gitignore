@@ -6,3 +6,94 @@
 /.quarto/
 .vscode
 /cluster
+
+
+==========================================
+
+R & RStudio
+
+==========================================
+
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.RData
+#*.rds
+*.rda
+
+Variables d'environnement locales 
+
+.Renviron
+
+Gestionnaire de dépendances renv
+
+(On versionne renv.lock et renv/activate.R, pas la bibliothèque locale)
+
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/staging/
+
+==========================================
+
+Quarto & RMarkdown (artefacts compilés)
+
+==========================================
+
+/.quarto/
+/_site/
+/_freeze/
+*_files/
+*_cache/
+*.html
+#*.pdf
+*.docx
+*.pptx
+
+==========================================
+
+SAS
+
+==========================================
+
+*.log
+*.lst
+*.sas7bdat
+*.sas7bcat
+*.sas7bndx
+*.sas7bvew
+*_save.sas
+
+==========================================
+
+Données & Sorties générées
+
+==========================================
+
+
+#data/raw/.csv
+#data/raw/.parquet
+#data/processed/
+#Data_open/DS_ESTIMATION_POPULATION_data.csv
+#Data_open/finess.csv
+
+Exclure les graphiques générés automatiquement par les scripts
+
+#outputs/figures/
+#rapport_evo_schema/graph/
+
+==========================================
+
+Fichiers système (Windows / macOS / Linux)
+
+==========================================
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+*~

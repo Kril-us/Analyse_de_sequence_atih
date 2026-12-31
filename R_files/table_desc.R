@@ -422,7 +422,6 @@ tab_ggl <- Hippo_tab_ggl %>%
     label = list(
       schema_RT     ~ "Schéma de RT",
       age_cat       ~ "Âge",
-      type_cancer   ~ "Type de cancer",
       chirurgie     ~ "Chirurgie",
       curage_cat    ~ "Curage ganglionnaire",
       tech_RT       ~ "Technique de RT",

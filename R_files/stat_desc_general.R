@@ -312,14 +312,14 @@ rt_typ_etab <- Hippo %>%
   theme(
     strip.text = element_text(face = "bold"),
     axis.text.x = element_text(angle = 45, hjust = 1),
-    legend.position = "right"
+    legend.position = "bottom"
   )
 
 ggsave(
   "rapport_evo_schema/graph/desc/rt_typ_etab.png",
   plot = rt_typ_etab,
-  width = 10,
-  height = 7,
+  width = 6.5,
+  height = 7.5,
   dpi = 300
 )
 
@@ -357,13 +357,13 @@ part_rt_categ_pmsi <- Hippo %>%
   theme(
     strip.text = element_text(face = "bold"),
     axis.text.x = element_text(angle = 45, hjust = 1),
-    legend.position = "right"
+    legend.position = "bottom"
   )
 
 ggsave(
   "rapport_evo_schema/graph/desc/part_rt_type_etab.png",
   plot = part_rt_categ_pmsi,
-  width = 8,
+  width = 6.5,
   height = 8,
   dpi = 300
 )

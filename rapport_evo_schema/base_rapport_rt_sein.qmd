@@ -12,6 +12,7 @@ format:
     toc-depth: 3
     number-sections: true
     section-numbering: "1.1.1"
+    embed-resources: true
     papersize: "a4"
     margin:
       x: 2.2cm
