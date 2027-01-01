@@ -11,6 +11,7 @@ format:
     lot: true
     toc: true
     toc-depth: 3
+    link-citations: true
     number-sections: true
     section-numbering: "1.1.1"
     papersize: "a4"
@@ -23,11 +24,12 @@ format:
 ---
 ```{=typst}
 #show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+#show table.cell: set text(hyphenate: false, size: 8.5pt)
 ```
 
 {{< pagebreak >}}
 
-# Introduction
+# Introduction 
 
 ## Contexte clinique et transition dosimétrique
 
@@ -39,15 +41,12 @@ Les cellules du cancer du sein possèdent une sensibilité biologique particuli�
 
 Notamment 2 essais cliniques ont permis la transformation des pratiques de radiothérapie et normaliser l'hypofractionnement modéré et l'ultra hypofractionnement :
 
-1.  **La validation de l'hypofractionnement modéré et l'essai HypoG-01 (résultats en 2026)**[^Hypo] : Initialement validé pour l'irradiation exclusive de la glande mammaire par les essais historiques nord-américains et britanniques (essais canadiens, START-A et START-B délivrant $40\text{ Gy}$ en 15 fractions sur 3 semaines), l'hypofractionnement modéré a longtemps buté en France sur l'irradiation des aires ganglionnaires régionales (axillaire, sus/sous-claviculaire, mammaire interne), par crainte d'une majoration du risque de lymphœdème du membre supérieur et de plexopathie brachiale. L'essai randomisé français de non-infériorité **HypoG-01 (Unicancer)**, regroupant de nombreux centres, est venu lever ce verrou majeur. Portant spécifiquement sur des patientes opérées d'un cancer du sein non métastatique à haut risque locorégional requérant une irradiation ganglionnaire loco-régionale (avec ou sans glande mammaire/paroi), HypoG-01 a comparé un fractionnement normo-fractionné conventionnel ($50\text{ Gy}$ en 25 fractions sur 5 semaines) à un hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions sur 3 semaines). Les résultats ont démontré l'absence de surcroît de lymphœdème et un contrôle locorégional ainsi qu'une survie globale parfaitement équivalents. Cette étude a permis d'étendre formellement l'hypofractionnement modéré aux formes avec atteinte ganglionnaire histologique ($N^+$), érigeant les schémas en 15 fractions au rang de nouveau standard généralisable à la quasi-totalité des indications adjuvantes.
+1.  **La validation de l'hypofractionnement modéré et l'essai HypoG-01 (résultats en 2026)**[@Hypo] : Initialement validé pour l'irradiation exclusive de la glande mammaire par les essais historiques nord-américains et britanniques (essais canadiens, START-A et START-B délivrant $40\text{ Gy}$ en 15 fractions sur 3 semaines), l'hypofractionnement modéré a longtemps buté en France sur l'irradiation des aires ganglionnaires régionales (axillaire, sus/sous-claviculaire, mammaire interne), par crainte d'une majoration du risque de lymphœdème du membre supérieur et de plexopathie brachiale. L'essai randomisé français de non-infériorité **HypoG-01 (Unicancer)**, regroupant de nombreux centres, est venu lever ce verrou majeur. Portant spécifiquement sur des patientes opérées d'un cancer du sein non métastatique à haut risque locorégional requérant une irradiation ganglionnaire loco-régionale (avec ou sans glande mammaire/paroi), HypoG-01 a comparé un fractionnement normo-fractionné conventionnel ($50\text{ Gy}$ en 25 fractions sur 5 semaines) à un hypofractionnement modéré ($40\text{ Gy}$ en 15 fractions sur 3 semaines). Les résultats ont démontré l'absence de surcroît de lymphœdème et un contrôle locorégional ainsi qu'une survie globale parfaitement équivalents. Cette étude a permis d'étendre formellement l'hypofractionnement modéré aux formes avec atteinte ganglionnaire histologique ($N^+$), érigeant les schémas en 15 fractions au rang de nouveau standard généralisable à la quasi-totalité des indications adjuvantes.
 
-[^Hypo]:Rivera S, Ghodssighassemabadi R, Auzac G et al.
-5-year results of hypofractionated locoregional radiotherapy in early breast cancer HypoG-01 (UNICANCER): a French multicentre, randomised, non-inferiority, phase 3, open-label, controlled trial
-The Lancet, 407, 976-987
 
-2.  **L'ultra-hypofractionnement en une semaine et l'essai FAST-Forward (résultats en 2020)**[^Fast] : Une réduction encore plus nette du traitement radiothérapeutique a également été confirmé par l'essai britannique **FAST-Forward**. Cet essai de phase III de non-infériorité a randomisé 4 096 patientes entre le schéma modéré de référence ($40\text{ Gy}$ en 15 fractions sur 3 semaines) et deux régimes ultra-courts délivrés sur cinq jours consécutifs ($27\text{ Gy}$ et $26\text{ Gy}$ en 5 fractions de $5,2\text{ Gy}$ sur 1 semaine). Les résultats à 5 ans ont confirmé la non-infériorité carcinologique du bras $26\text{ Gy}$ en 5 fractions en termes de récidive locale, avec un profil de tolérance cutanée et sous-cutanée comparable.
 
-[^Fast]: 
+2.  **L'ultra-hypofractionnement en une semaine et l'essai FAST-Forward (résultats en 2020)**[@Fast_forward] : Une réduction encore plus nette du traitement radiothérapeutique a également été confirmé par l'essai britannique **FAST-Forward**. Cet essai de phase III de non-infériorité a randomisé 4 096 patientes entre le schéma modéré de référence ($40\text{ Gy}$ en 15 fractions sur 3 semaines) et deux régimes ultra-courts délivrés sur cinq jours consécutifs ($27\text{ Gy}$ et $26\text{ Gy}$ en 5 fractions de $5,2\text{ Gy}$ sur 1 semaine). Les résultats à 5 ans ont confirmé la non-infériorité carcinologique du bras $26\text{ Gy}$ en 5 fractions en termes de récidive locale, avec un profil de tolérance cutanée et sous-cutanée comparable.
+
 
 Les critères d'inclusion de ces essais ont directement impacté les recommandations actuelles des sociétés savantes (SFRO, ESTRO, ASTRO, NCCN, INCa) et circonscrit les populations cibles éligibles aux différents régimes :
 
@@ -59,9 +58,8 @@ Malgré un consensus scientifique et médico-économique unanime en faveur de ce
 
 ## Données de santé en vie réelle et inertie de diffusion dans les établissements publics
 
-Si les essais cliniques randomisés démontrent l'efficacité théorique d'un schéma au sein de populations sélectionnées, leur validité externe reste intrinsèquement limitée. Ils ne disent rien du mouvement réelle d'adoption des nouveaux standards par les équipes de soins. Comme l'ont théorisé Greenhalgh et al. (2004) [^1], l'assimilation d'une pratique clinique dépend moins du seul niveau de preuve que de la réceptivité des équipes, des routines préexistantes et des contraintes organisationnelles locales. En pratique courante, la diffusion d'une innovation thérapeutique après la publication d'un essai de phase III est donc progressive et hétérogène.
+Si les essais cliniques randomisés démontrent l'efficacité théorique d'un schéma au sein de populations sélectionnées, leur validité externe reste intrinsèquement limitée. Ils ne disent rien du mouvement réelle d'adoption des nouveaux standards par les équipes de soins. Comme l'ont théorisé Greenhalgh et al. (2004) [@diffusion], l'assimilation d'une pratique clinique dépend moins du seul niveau de preuve que de la réceptivité des équipes, des routines préexistantes et des contraintes organisationnelles locales. En pratique courante, la diffusion d'une innovation thérapeutique après la publication d'un essai de phase III est donc progressive et hétérogène.
 
-[^1]: Greenhalgh T, Robert G, Macfarlane F, Bate P, Kyriakidou O. Diffusion of Innovations in Service Organizations: Systematic Review and Recommendations. *The Milbank Quarterly*. 2004
 
 En radiothérapie pour le cancer du sein, avec l'abandon du schéma normo-fractionné conventionnel au profit de régimes hypofractionnés ou ultra-courts on peut se demander si cela ne soulève pas des enjeux d'équité territoriale et structurelle majeurs. D'une part, l'appropriation des nouveaux protocoles demande une réorganisation logistique, une refonte des plannings de physique médicale et de dosimétrie, ainsi qu'une maîtrise technique plus pointue des contrôles de qualité pour éviter des effets indésirables, notamment pour la délivrance de fortes doses par fraction en conditions stéréotaxiques ou hypofractionnées.
 
@@ -96,10 +94,8 @@ L'étude repose sur l'exploitation des données du Programme de Médicalisation 
 La population source a été constituée par le repérage de l'ensemble des patientes incidentes présentant un diagnostic de néoplasie mammaire maligne invasive ou in situ documenté entre le 1er janvier 2018 et le 30 juin 2025. L'identification reposait sur la présence d'au moins un séjour hospitalier comportant l'un des codes de la 10e révision de la Classification Internationale des Maladies (CIM-10) suivants, enregistrés en Diagnostic Principal (DP) ou en Diagnostic Relié (DR) : C50 (tumeur maligne du sein) ou D05 (carcinome in situ du sein). Afin d'attester de la prise en charge initiale du cancer du sein, la survenue d'une chirurgie d'exérèse carcinologique a été identifiée par la détection des actes opératoires correspondants de la Classification Commune des Actes Médicaux (CCAM) : chirurgie conservatrice (tumorectomies QEFA004, QEFA001 ; mastectomies partielles QEFA017, QEFA008), mastectomies totales (QEFA019, QEFA020, QEFA005, QEFA003, QEFA010, QEFA012, QEFA013, QEFA015) et exérèse du conduit lactifère (QEFA016). 
 Les gestes d'évaluation ganglionnaire axillaire (biopsies du ganglion sentinelle ou curages axillaires FCFA021, FCFA029, FCFA018) sont considérés comme des actes de chirurgie fait en deuxième intention, ils ne seront donc pas pris en compte lors de la sélection de la population. 
 
-Le choix des codes CIM-10 et CCAM du cancer du sein s'est basé sur la classification d'Elise Dumas[^Edumas].
+Le choix des codes CIM-10 et CCAM du cancer du sein s'est basé sur la classification d'Elise Dumas[@dumas].
 
-[^Edumas]: Elise Dumas. Analysis of the impact of comedications on breast cancer relapse free survival using SNDS data.
-Human health and pathology. Université Paris-Saclay, 2022. English. ⟨NNT : 2022UPASL083⟩. ⟨tel-04521109⟩
 
 Pour être incluses dans la cohorte d'analyse, les patientes devaient satisfaire les critères d'éligibilité suivants :
 
@@ -139,9 +135,8 @@ Pour les analyses de trajectoires les séances ont été revues : si on détecte
 
 ## Définition opérationnelle des schémas de radiothérapie
 
-L'attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie externe validées au cours de la séquence adjuvante. Conformément aux référentiels radiobiologiques, aux données de distribution empirique des actes en vie réelle et en se basant notamment sur la classification de Lee et al.[^2], les traitements ont été classés selon six catégories mutuellement exclusives :
+L'attribution du schéma de fractionnement pour chaque patiente a été formalisée à partir du décompte du nombre total de séances de radiothérapie externe validées au cours de la séquence adjuvante. Conformément aux référentiels radiobiologiques, aux données de distribution empirique des actes en vie réelle et en se basant notamment sur la classification de Lee et al.[@nb_rt_schema], les traitements ont été classés selon six catégories mutuellement exclusives :
 
-[^2]: Lee SF, Kennedy SKF, Caini S, et al. Randomised controlled trials on radiation dose fractionation in breast cancer: systematic review and meta-analysis with emphasis on side effects and cosmesis. BMJ 2024;386:e079089
 
 1.  **Ultra-hypofractionné / Ultra-court (5 séances)** : Ce protocole correspond rigoureusement au schéma validé par l'essai FAST-Forward ($26\text{ Gy}$ en 5 fractions quotidiennes sur une semaine). Dans le cadre des analyses descriptives temporelles globales, une tolérance élargie englobant 0 à 12 séances a été explorée pour appréhender les schémas courts au sens large face aux régimes conventionnels.
 
@@ -177,10 +172,8 @@ Dans certains cas, pour privilégier la lisibilité des graphiques nous considè
 
 ## Analyse de séquences et choix méthodologiques
 
-L'analyse de séquences (*Sequence Analysis*) a été utilisée afin d'identifier les différences de parcours de soins pour une patiente atteinte de cancer d sein avec une radiothérapie adjuvante. Contrairement à une classification reposant uniquement sur un comptage global de séance de radiothérapie en fin de suivi, cette approche identifie la trajectoire individuelle d'une patiente comme un processus stochastique ordonné d'états observés au cours du temps pour une analyse plus fine et faire ressortir des tendances particulières. L'analyse a été faite sur R avec le package TraMineR[^traminer].
+L'analyse de séquences (*Sequence Analysis*) a été utilisée afin d'identifier les différences de parcours de soins pour une patiente atteinte de cancer d sein avec une radiothérapie adjuvante. Contrairement à une classification reposant uniquement sur un comptage global de séance de radiothérapie en fin de suivi, cette approche identifie la trajectoire individuelle d'une patiente comme un processus stochastique ordonné d'états observés au cours du temps pour une analyse plus fine et faire ressortir des tendances particulières. L'analyse a été faite sur R avec le package TraMineR[@TraMineR].
 
-[^traminer]: Gabadinho, A., Ritschard, G., Müller, N. S., & Studer, M. (2011). Analyzing and Visualizing State Sequences in R with TraMineR. Journal of Statistical Software, 40(4),
-  1-37. DOI https://doi.org/10.18637/jss.v040.i04
 
 ### Espace d'états d'une patiente atteinte de cancer du sein
 
@@ -230,9 +223,9 @@ Trois granularité temporelle ont été étudiées sous R afin d'explorer la sen
 
 ### Justification des métriques de dissimilarité : HAM vs OMstran
 
-Le choix de la fonction de distance entre trajectoires conditionne ce que l'on veut mesurer dans les séquence étudiées. Conformément à la typologie comparative de référence établie par Matthias Studer et Gilbert Ritschard (2016)[^Studer], les métriques de distance se différencient par leur sensibilité respective à trois propriétés fondamentales des séquences : le *timing* calendaire absolu, la durée passée dans chaque état (*spell duration*) et l'ordonnancement structurel des états (*sequencing*).
+Le choix de la fonction de distance entre trajectoires conditionne ce que l'on veut mesurer dans les séquence étudiées. Conformément à la typologie comparative de référence établie par Matthias Studer et Gilbert Ritschard (2016)[@studerdissimilarity], les métriques de distance se différencient par leur sensibilité respective à trois propriétés fondamentales des séquences : le *timing* calendaire absolu, la durée passée dans chaque état (*spell duration*) et l'ordonnancement structurel des états (*sequencing*).
 
-[^Studer]: Studer M, Ritschard G. What matters in differences between life trajectories: a comparative review of sequence dissimilarity measures. *Sociological Methodology*. 2016;46(1):48-110.
+
 
 - **Pour les granularités temporelles calendaires (jour et semaine) : la distance de Hamming (HAM)**. La métrique de Hamming mesure la somme des coûts de substitution terme à terme entre deux séquences $x$ et $y$ observées sur une grille de même longueur $T$, sans autoriser d'opérations d'insertion ou de délétion (*indel*) : $$d_{\text{HAM}}(x, y) = \sum_{t=1}^{T} c(x_t, y_t)$$ où le coût de substitution entre états distincts a été paramétré à une valeur constante $c=2$ (`cost_method = "CONSTANT"`, `cval = 2`). Comme le soulignent Studer et Ritschard (2016), HAM est la distance optimale lorsque le respect du synchronisme temporel l'emporte sur l'alignement élastique, car elle pénalise vigoureusement tout décalage temporel sans risque de déformer l'axe du temps post-opératoire. Cette distance sera utilisée pour étudier plus en détail les délais entre les différents traitements. De plus, elle offre un temps de calculs largement plus bas que *OMstran*.
 
@@ -243,9 +236,8 @@ Le choix de la fonction de distance entre trajectoires conditionne ce que l'on v
 
 Sur la matrice symétrique des distances entre individus $D = (d(i, j))_{1 \le i, j \le n}$, le regroupement non supervisé des trajectoires a été effectué par classification ascendante hiérarchique (CAH) selon le critère de Ward (minimisation du gain de variance intra-classe à chaque étape de fusion).
 
-La rigueur et la consistance asymptotique de ce couplage entre métrique d'alignement optimal et CAH de Ward ont été formellement établies par Ottavio Khalifa (2023)[^khalifa]. Khalifa démontre la consistance théorique de l'estimateur de partitionnement lorsque les trajectoires individuelles sont générées par des mélanges sous-jacents de chaînes de Markov : à mesure que la taille d'échantillon $n$ et la longueur des séquences $T$ tendent vers l'infini ($n, T \to \infty$), les partitions issues de la CAH sur matrice de dissimilarités d'alignement convergent en probabilité vers la véritable partition sous-jacente des classes génératrices. Dans le cadre du PMSI, où les parcours oncologiques peuvent être modélisés comme des réalisations de chaînes semi-markoviennes régissant les transitions de soins, les conclusions de Khalifa confirment la solidité statistique de notre démarche de classification.
+La rigueur et la consistance asymptotique de ce couplage entre métrique d'alignement optimal et CAH de Ward ont été formellement établies par Ottavio Khalifa (2023)[@khalifa]. Khalifa démontre la consistance théorique de l'estimateur de partitionnement lorsque les trajectoires individuelles sont générées par des mélanges sous-jacents de chaînes de Markov : à mesure que la taille d'échantillon $n$ et la longueur des séquences $T$ tendent vers l'infini ($n, T \to \infty$), les partitions issues de la CAH sur matrice de dissimilarités d'alignement convergent en probabilité vers la véritable partition sous-jacente des classes génératrices. Dans le cadre du PMSI, où les parcours oncologiques peuvent être modélisés comme des réalisations de chaînes semi-markoviennes régissant les transitions de soins, les conclusions de Khalifa confirment la solidité statistique de notre démarche de classification.
 
-[^khalifa]: Khalifa O. Consistency of Optimal Matching-based Clustering for Mixtures of Markov Chains. *Annals of Statistics / arXiv:2303.11188*. 2023.
 
 ### Utilité clinique de l'approche par clustering de trajectoires
 
@@ -317,6 +309,7 @@ library(gt)
 readRDS("tableau/desc_general_par_an.rds") 
 ```
 
+{{< pagebreak >}}
 
 ```{r}
 #| echo: false
@@ -351,7 +344,7 @@ Le ciblage sur la chirurgie d'exérèse mammaire (codes CCAM[^ccam]) a permis de
 
 L'application des critères d'exclusion a ensuite écarté en amont les patientes présentant des métastases au cours d'une séance de radiothérapie ou de chimiothérape ($n = 40 619$ patientes, soit environ 5 300 patientes par an écartées pour codes autre que ceux du cancer du sein[^cancer_sein] voulu en DR et DAS).
 
-[^cancer_sein]: `C773`,`D05` ou `C50`
+[^cancer_sein]: code CIM-10 `C773`,`D05` ou `C50`
 
 
 La cohorte finale analysée comprend ainsi **186 909 patientes incidentes** traitées par chirurgie d'exérèse suivie de radiothérapie adjuvante, totalisant 5,8 millions de séjours hospitaliers, soit un flux moyen pérenne d'environ 25 000 patientes traitées par an dans les établissement publics ou privés à but non lucratif.
@@ -389,7 +382,7 @@ En premier lieu, le volume semestriel d'actes de radiothérapie délivrés pour 
 
 En second lieu, la répartition relative des schémas de fractionnement met en évidence une bascule en trois phases successives :
 
-- 1\. **Utilisation croissante des boosts intégrés simultanés au schéma (2018-2025)** : Alors que 70% des schémas en 2018 étaient appliqués avec un boost séquentiel ou semi-intégré, ils semblent représenter que 20% en 2025 avec . Le fait est que les boosts n'ont pas disparu mais sont maintenant complètement intégrés pour la majorité. Plusieurs essais randomisés de phase III ont démontré la faisabilité et la non-infériorité du boost intégré simultané (Simultaneous Integrated Boost, SIB) par rapport au boost séquentiel classique, confirmant l'adoption croissante de cette approche pour raccourcir la durée globale de la radiothérapie du cancer du sein sans compromettre le contrôle local ni la tolérance (Hörner-Rieber et al., 2021[^Hörner] ; Vicini et al., 2022[^Vicini] ; Coles et al., 2023[^Coles]).
+- 1\. **Utilisation croissante des boosts intégrés simultanés au schéma (2018-2025)** : Alors que 70% des schémas en 2018 étaient appliqués avec un boost séquentiel ou semi-intégré, ils semblent représenter que 20% en 2025 avec . Le fait est que les boosts n'ont pas disparu mais sont maintenant complètement intégrés pour la majorité. Plusieurs essais randomisés de phase III ont démontré la faisabilité et la non-infériorité du boost intégré simultané (Simultaneous Integrated Boost, SIB) par rapport au boost séquentiel classique, confirmant l'adoption croissante de cette approche pour raccourcir la durée globale de la radiothérapie du cancer du sein sans compromettre le contrôle local ni la tolérance (Hörner-Rieber et al., 2021[@horner-rieber_boost] ; Vicini et al., 2022[@vicini_boost] ; Coles et al., 2023[@coles_boost]).
 
 - 2\. **La transition du normofractionné vers l'hypofractionnement modéré (2018–2021)** : En 2018-S1, les schémas normo-fractionnés longs (25–27 séances et 28–34 séances avec boost) constituaient la pratique hégémonique, représentant plus de 71 % des patientes traitées (dont 47 % pour le seul schéma long avec boost). Dès le second semestre 2020, une inversion de tendance majeure s'opère : l'hypofractionnement modéré (14–16 et 17–24 séances) franchit la barre des 50 % de parts relatives. Au premier semestre 2022, l'hypofractionnement modéré sans boost devient le premier schéma national (plus de 45 % des patientes).
 
@@ -398,10 +391,6 @@ En second lieu, la répartition relative des schémas de fractionnement met en �
 - 3\. **L'essor de l'ultra-hypofractionnement (2022–2025)** : Quasi inexistant avant 2021 ($< 1\,\%$), le protocole ultra-court en 5 fractions enregistre une diffusion en nette hausse à partir du second semestre 2022. Dès 2024, le schéma en 5 fractions représente plus de 10 % de la file active nationale, pour atteindre environ 18 % au premier semestre 2025. Concomitamment, la part des protocoles conventionnels normo-fractionnés (28–34 séances) est résiduelle en 2025-S1 ($< 5\,\%$), signant l'obsolescence quasi complète des schémas longs en France.
 
 
-
-[^Coles]: Coles CE, Haviland JS, Kirby AM, et al. Dose-escalated simultaneous integrated boost radiotherapy in early breast cancer (IMPORT HIGH): a multicentre, phase 3, non-inferiority, open-label, randomised controlled trial. The Lancet. 2023;401(10394):2124-2137. doi:10.1016/S0140-6736(23)00619-0
-[^Vicini]: Vicini FA, Winter K, Freedman GM, et al. NRG RTOG 1005: A Phase III Trial of Hypo Fractionated Whole Breast Irradiation with Concurrent Boost vs. Conventional Whole Breast Irradiation Plus Sequential Boost Following Lumpectomy for High Risk Early-Stage Breast Cancer. Int J Radiat Oncol Biol Phys. 2022;114(3):S1.    doi:10.1016/j.ijrobp.2022.07.2320
-[^Hörner]: Hörner-Rieber J, Forster T, Hommertgen A, et al. Intensity modulated radiation therapy (IMRT) with simultaneously integrated boost shortens treatment time and is noninferior to conventional radiation therapy followed by sequential boost in adjuvant breast cancer treatment: results of a large randomized phase III trial (IMRT-MC2 trial). Int J Radiat Oncol Biol Phys. 2021;109(5):1311-1324.    doi:10.1016/j.ijrobp.2020.12.005
 
 
 ## Aperçu des traitements des patientes avec un cancer du sein grâce à l'analyse de séquence
@@ -453,10 +442,10 @@ L'analyse selon la nature de l'établissement (Centres de Lutte Contre le Cancer
 
 - Dans les **CLCC**, la transition vers l'hypofractionnement modéré a été le plus précoce, ce schéma devenant majoritaire dès 2019-S2. Dès le second semestre 2022, les CLCC engagent une adoption massive du schéma ultra-hypofractionné en 5 séances, qui dépasse 20 % des prescriptions dès 2024 et atteint plus de 25 % en 2025-S1.
 
-- Dans les autres catégories(PSPH/EBNL, CH et CHR/U), la substitution du normofractionné a accusé un décalage d'au moins 18 mois, l'hypofractionnement modéré n'y devenant dominant qu'au cours de l'année 2021. La diffusion de l'ultra-court y est également plus tardive et contenue (\~10 % en 2025-S1) sauf dans les établissements privés qui s'alignent étroitement avec les CLCC, avec une transition accélérée vers l'ultra-court à partir de 2023.
+- Dans les autres catégories(Privé, CH et CHR/U), la substitution du normofractionné a accusé un décalage d'au moins 18 mois, l'hypofractionnement modéré n'y devenant dominant qu'au cours de l'année 2021. La diffusion de l'ultra-court y est également plus tardive et contenue (\~10 % en 2025-S1) sauf dans les établissements privés qui s'alignent étroitement avec les CLCC, avec une transition accélérée vers l'ultra-court à partir de 2023.
 
-![Analyse de la part des schémas par type d'établissement (2018 - juin 2025)](graph/desc/part_rt_type_etab.png){width="450"}
-![Analyse du nombre de patientes par schémas et par type d'établissement (2018 - juin 2025)](graph/desc/rt_typ_etab.png){width="450"}
+![Analyse de la part des schémas par type d'établissement (2018 - juin 2025)](graph/desc/part_rt_type_etab.png){width="300"}
+![Analyse du nombre de patientes par schémas et par type d'établissement (2018 - juin 2025)](graph/desc/rt_typ_etab.png){width="300"}
 
 
 ```{r}
@@ -524,7 +513,7 @@ L'une avec seulement les données PMSI et l'autre avec les données de l'enquêt
 
 
 Avec les Données PMSI on ne peut pas accéder aux séances de radiothérapie dans le privé à but lucratif car la séance n'est pas considérée comme une hospitalisation dans le privé.
-Ainsi pour approximmer les nombre de traitements par radiothérapie adjuvante nous nous réfèrreront au nombre de patientes avec une exérèse du sein dans le cadre d'un cancer du sein. On sait que dans environ 85% <!-- source ? --> des cas une radiothérapie est prescrite lors d'un cancer du sein [^Edumas] et donc après ce type de chirurgie. 
+Ainsi pour approximmer les nombre de traitements par radiothérapie adjuvante nous nous réfèrreront au nombre de patientes avec une exérèse du sein dans le cadre d'un cancer du sein. On sait que dans environ 85% <!-- source ? --> des cas une radiothérapie est prescrite lors d'un cancer du sein [@dumas] et donc après ce type de chirurgie. 
 
 <!--![flowchart proxy RT sein national]()-->
 ![Flowchart d'extraction PMSI des chirurgie d'exérèse du sein](image/flowchart_chir.png){width="1106"}
@@ -542,6 +531,7 @@ Pour bien comprendre ce graphique il faut savoir que au niveau national, l'offre
 
 ![Comparaison entre les chirurgies d'exérèse et les patientes avec une RT adjuvante pour un cancer du sein](graph/desc/adju_vs_chir.png){width="750"}
 
+{{< pagebreak >}}
 
 Dans un deuxième temps, les données fournies par la SAE nous donne une vue d'ensemble de la radiothérapie en France mais pas spécialisée dans le cancer du sein.
 Le cancer du sein en France prenant une grande part de la radiothérapie en France on considère dans la suite que le fait d'avoir un traitement de radiothérapie revient à approximer les traitement de radiothérapie de cancer du sein.
@@ -557,7 +547,9 @@ Cela peut s'expliquer de plusieur manière. Premièrement, dans les établisseme
 ![Part du publique en France](graph/desc/SAE_part_publique_fr.png){width="450"}
 
 
-#### Couverture de l'offre hospitalière en radiothérapie (en nombre de radiothérapeutes par femmes)
+#### Couverture de l'offre en radiothérapie (en nombre de radiothérapeutes pour 100 000 femmes)
+
+Le carte ci-dessous a été faite à l'aide des données de la SAE de 2025 pour établir le nombre de radiothérapeutes par régions (anciennes régions françaises) et des données de population en 2025 de l'INSEE [@pop_insee].
 
 ```{r}
 #| echo: false
@@ -627,6 +619,122 @@ Il faut prendre en compte que même si le cancer du sein prend une part importan
 ![Boxplot - Délais entre la chirurgie et la radiothérapie](graph/delais/delais_boxplot.png){width="780"}
 
 ![Délais entre la chirurgie et la radiothérapie](graph/delais/delais_France.png){width="780"}
+
+{{< pagebreak >}}
+
+## Résultat de la modélisation hiérarchique
+
+```{r}
+#| echo: false
+#| tbl-cap: "Regression hiérarchique"
+#| label: tbl-reg_hier
+library(gtsummary)
+library(gt)
+
+readRDS("tableau/reg_hierarchique_comparatif.rds") |>
+  as_gt() |>
+  tab_options(
+    # table.font.size = px(14),       # Police adaptée à une slide
+    # data_row.padding = px(2),       # Réduit l'espace vertical entre les lignes
+    # table.width = pct(95),          # Occupe toute la largeur proprement
+    table.background.color = "transparent" # S'intègre au fond de ton thème
+  )
+```
+
+
+Les deux modèles logistiques mixtes ont été estimés sur une population de 26 023 patientes incidente entre juillet 2024 et juin 2025 (1 an), prises en charge pour un cancer du sein dans 86 établissements de radiothérapie. La séparation des schémas a été faite en deux cibles distinctes : l'hypofractionnement modéré (14 à 24 séances, correspondant au cadre de l'essai HypoG-01) et l'ultra-hypofractionnement (5 séances exactement, correspondant au cadre de l'essai FAST-Forward). Cela permet d'analyser indépendamment leurs déterminants respectifs et de dévoiler une segmentation des pratiques cliniques.
+
+
+
+1. Hétérogénéité inter-établissements et rôle du statut juridique
+
+
+
+La comparaison des effets aléatoires révèle une différence majeure dans l'homogénéité territoriale des pratiques :
+
+- Pour le schéma hypofractionné modéré (14–24 séances), la variance inter-établissements est modérée (variance = 0,82 ; écart-type = 0,91), correspondant à un coefficient de corrélation intraclasse (ICC) de 20,0 %. L'hypofractionnement modéré apparaît désormais comme un standard largement diffusé sur le territoire, moins dépendant de l'établissement de prise en charge. Les Centres de Lutte Contre le Cancer (CLCC) conservent néanmoins une avance significative par rapport à la catégorie de référence (OR = 2,40 ; IC95% [1,44–4,00] ; p < 0,001), tandis que les CHR/U (OR = 1,07 ; p = 0,789) et les établissements privés (OR = 1,30 ; p = 0,487) ne se distinguent pas significativement.
+
+- Pour le schéma ultra-court (5 séances), l'effet centre demeure massif, avec une variance inter-établissements plus de quatre fois supérieure (variance = 3,62 ; écart-type = 1,90), soit un ICC de 52,4 %. À profil clinique identique, plus de la moitié de la variabilité du recours au schéma en 5 fractions s'explique par l'établissement. Contrairement à l'hypofractionnement, aucun statut juridique ne se démarque significativement, y compris les CLCC (OR = 1,98 ; p = 0,220) et les CHR/U (OR = 2,20 ; p = 0,147). L'adoption de FAST-Forward relève donc davantage d'initiatives d'équipes locales que d'une politique liée au statut de l'établissement.
+
+
+
+2. Déterminants cliniques : effet de bascule entre HypoG-01 et FAST-Forward
+
+
+
+L'analyse croisée des effets fixes illustre la manière dont les cliniciens classent les patientes entre les différents fractionnements selon leur profil de risque :
+
+
+
+- **Âge** : Un effet de bascule net est observé entre les deux modèles. Par rapport aux patientes de moins de 51 ans, les patientes âgées de 50 à 70 ans ont une probabilité significativement plus élevée de recevoir un schéma hypofractionné (OR = 1,68 ; IC95% [1,55–1,82] ; p < 0,001). En revanche, chez les patientes de plus de 69 ans, la probabilité de recevoir un schéma de 14 à 24 séances ne diffère plus de celle des jeunes patientes (OR = 0,99 ; p = 0,802). Ce résultat s'explique directement par le second modèle : les patientes de plus de 69 ans sont massivement orientées vers le schéma ultra-court en 5 séances (OR = 94,25 ; IC95% [61,9–143,5] ; p < 0,001), et dans une moindre mesure celles de 50 à 70 ans (OR = 12,91 ; IC95% [8,50–19,62] ; p < 0,001). En pratique courante, le schéma FAST-Forward est ainsi utilisé de manière préférentielle dans une logique gériatrique, ce qui réduit mécaniquement la part du schéma modéré dans cette tranche d'âge.
+
+
+
+- **Extension ganglionnaire** : Dans le modèle hypofractionné (14–24 séances), l'atteinte ganglionnaire n'apparaît pas comme un frein significatif (OR = 0,96 ; p = 0,350), traduisant une intégration progressive des résultats de l'essai HypoG-01 qui a validé l'hypofractionnement modéré dans les irradiations ganglionnaires. À l'inverse, dans le modèle ultra-court (5 séances), l'atteinte ganglionnaire constitue un verrou clinique quasi absolu (OR = 0,14 ; IC95% [0,11–0,17] ; p < 0,001), en conformité avec les critères d'exclusion de l'essai FAST-Forward.
+
+
+
+- **Type de chirurgie et chimiothérapie néo-adjuvante** : Par rapport à la tumorectomie, la mastectomie (OR = 0,78 ; p < 0,001), la réalisation des deux gestes (OR = 0,73 ; p = 0,001) et le recours à une chimiothérapie néo-adjuvante (OR = 0,80 ; p < 0,001) réduisent modérément le recours au schéma de 14 à 24 séances. Pour le schéma en 5 séances, ces mêmes facteurs exercent un effet dissuasif beaucoup plus prononcé : mastectomie (OR = 0,35 ; p < 0,001), association des deux chirurgies (OR = 0,26 ; p < 0,001) et chimiothérapie néo-adjuvante (OR = 0,34 ; p < 0,001). Ce qui confirme le cantonnement de l'ultra-hypofractionnement aux tumeurs localisées à faible risque après chirurgie conservatrice.
+
+
+
+- **Traitements systémiques ciblés** : L'immunothérapie n'influence significativement aucun des deux schémas (p = 0,994 et p = 0,100). Le traitement par trastuzumab (statut HER2+) est neutre vis-à-vis de l'hypofractionnement modéré (OR = 1,10 ; p = 0,117), mais réduit significativement le recours au schéma en 5 séances (OR = 0,68 ; IC95% [0,51–0,91] ; p = 0,010), reflétant une prudence persistante face aux fortes doses par fraction chez ces patientes.
+
+
+
+3. Facteurs techniques et accessibilité géographique
+
+
+
+La technique d'irradiation met en évidence un effet miroir directement lié à la structure des pratiques. Comparée à l'IMRT/RCMI, la radiothérapie conformationnelle 3D (RT 3D) est associée à une probabilité accrue de recevoir un schéma hypofractionné modéré (OR = 1,21 ; p < 0,001) comme un schéma ultra-court (OR = 1,50 ; p < 0,001). Les « techniques spéciales » présentent en revanche une dissociation extrême : quasi absentes du schéma de 14 à 24 séances (OR = 0,008 ; p < 0,001), elles sont massivement associées au schéma en 5 séances (OR = 158,3 ; p < 0,001). Ce résultat était attendu après l'analyse descriptive des techniques de radiothérapies.
+
+
+
+Enfin, contrairement à l'hypothèse d'une adaptation logistique, la distance domicile-établissement (> 40 km ou 20–40 km par rapport à la référence) n'est associée significativement ni au schéma de 14 à 24 séances (p = 0,209 et p = 0,396), ni au schéma en 5 séances (p = 0,650 et p = 0,368).
+
+
+
+**Synthèse** 
+
+
+
+La lecture conjointe de ces deux modèles met en évidence une hiérarchisation claire des pratiques françaises : l'hypofractionnement (14–24 séances) tend à devenir la norme de référence dans tous les centres et une ouverture aux indications ganglionnaires cohérente avec HypoG-01, même si la mastectomie et la chimiothérapie néo-adjuvante restent des freins résiduels comparé à la tumorectomie. À l'opposé, le schéma ultra-court en 5 séances (FAST-Forward) demeure une pratique hautement sélective, marquée par une forte hétérogénéité territoriale (ICC = 52 %) indépendante du statut des établissements, et strictement réservée aux patientes âgées présentant un profil tumoral à faible risque. 
+
+*Note méthodologique* : dans le modèle de l'hypofractionnement (14–24 séances), la catégorie de référence (patientes avec un autre schéma) regroupe à la fois les schémas normofractionnés (>= 25 séances) et les schémas ultra-courts (5 séances), ce qui explique les effets de bascule observés sur l'âge avancé (> 69 ans) et les techniques spéciales.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--Les deux modèles logistiques mixtes ont été estimés sur une cohorte de 26 023 patientes prises en charge pour un cancer du sein dans 86 établissements de radiothérapie. L'analyse conjointe du recours à un schéma hypofractionné ($< 25$ séances) et à un schéma ultra-hypofractionné (5 séances) met en évidence des déterminants communs, mais également des divergences marquées reflétant le degré de maturité clinique et d'appropriation des recommandations issues des essais HypoG-01 et FAST-Forward.
+
+Hétérogénéité inter-établissements et rôle du statut juridique
+La composante aléatoire confirme l'existence d'un effet centre majeur dans les deux modèles. Pour le schéma court ($< 25$ séances), la variance inter-établissements est estimée à $\sigma_u^2 = 5{,}36$ (écart-type $= 2{,}32$), correspondant à un coefficient de corrélation intraclasse (ICC) de 62,0 %. Pour le schéma ultra-court (5 séances), cette variance reste élevée ($\sigma_u^2 = 3{,}62$ ; écart-type $= 1{,}90$), soit un ICC de 52,4 %. À caractéristiques cliniques et sociodémographiques identiques, plus de la moitié de la variabilité observée dans le choix du fractionnement dépend donc de l'établissement de prise en charge.L'analyse des effets fixes de niveau établissement révèle toutefois une dissociation nette selon le schéma considéré :
+- Pour le schéma court ($< 25$ séances) : Les Centres de Lutte Contre le Cancer (CLCC) présentent une probabilité significativement plus élevée de prescrire un schéma hypofractionné par rapport à la catégorie de référence ($\text{OR} = 10{,}36$ ; $\text{IC}_{95\%}\ [2{,}79\text{--}38{,}55]$ ; $p < 0{,}001$). Les écarts observés pour les CHR/U ($\text{OR} = 2{,}90$ ; $p = 0{,}102$) et les établissements privés ($\text{OR} = 2{,}50$ ; $p = 0{,}341$) n'atteignent pas le seuil de significativité statistique.
+- Pour le schéma ultra-court (5 séances) : Aucun statut juridique d'établissement ne se distingue significativement, y compris les CLCC ($\text{OR} = 1{,}98$ ; $p = 0{,}220$) et les CHR/U ($\text{OR} = 2{,}20$ ; $p = 0{,}147$). L'adoption du schéma en 5 fractions apparaît ainsi portée par des dynamiques d'équipes locales plutôt que par le statut institutionnel des centres.Déterminants cliniques et thérapeutiques
+
+À établissement comparable, le profil clinique de la patiente constitue un filtre déterminant, dont la sévérité s'accentue nettement lors du passage au schéma ultra-court.
+- Âge : Il s'agit du prédicteur individuel le plus puissant dans les deux modèles. Par rapport aux patientes de moins de 51 ans, le recours au schéma court augmente fortement chez les patientes de 50 à 70 ans ($\text{OR} = 3{,}83$ ; $\text{IC}_{95\%}\ [3{,}43\text{--}4{,}27]$ ; $p < 0{,}001$) et plus encore au-delà de 69 ans ($\text{OR} = 9{,}58$ ; $\text{IC}_{95\%}\ [8{,}38\text{--}10{,}94]$ ; $p < 0{,}001$). Ce gradient est considérablement amplifié pour le schéma en 5 séances, avec un $\text{OR}$ de $12{,}91$ ($\text{IC}_{95\%}\ [8{,}50\text{--}19{,}62]$) entre 50 et 70 ans et de $94{,}25$ ($\text{IC}_{95\%}\ [61{,}9\text{--}143{,}5]$ ; $p < 0{,}001$) chez les plus de 69 ans, traduisant un usage encore largement ciblé sur les populations âgées.
+- Extension ganglionnaire, chirurgie et chimiothérapie néo-adjuvante : Ces trois marqueurs de complexité tumorale ou thérapeutique réduisent significativement la probabilité de recevoir un schéma raccourci. Pour le schéma $< 25$ séances, l'atteinte ganglionnaire ($\text{OR} = 0{,}35$ ; $p < 0{,}001$), la mastectomie comparée à la tumorectomie ($\text{OR} = 0{,}48$ ; $p < 0{,}001$), l'association des deux gestes ($\text{OR} = 0{,}40$ ; $p < 0{,}001$) et le recours à une chimiothérapie néo-adjuvante ($\text{OR} = 0{,}72$ ; $p < 0{,}001$) demeurent des freins marqués. Bien que l'essai HypoG-01 ait validé l'hypofractionnement modéré dans les indications ganglionnaires et post-mastectomie, ces résultats témoignent d'un délai de diffusion en pratique courante. Dans le modèle ultra-court, ces mêmes critères agissent comme des facteurs d'exclusion quasi systématiques — atteinte ganglionnaire ($\text{OR} = 0{,}14$ ; $p < 0{,}001$), mastectomie ($\text{OR} = 0{,}35$ ; $p < 0{,}001$) et chimiothérapie néo-adjuvante ($\text{OR} = 0{,}34$ ; $p < 0{,}001$) — en cohérence stricte avec les critères d'inclusion de l'essai FAST-Forward (tumeurs localisées à faible risque après chirurgie conservatrice).
+- Traitements systémiques ciblés : L'immunothérapie n'exerce d'effet significatif dans aucun des deux modèles ($p = 0{,}157$ et $p = 0{,}100$). En revanche, une inversion d'effet est observée pour les patientes traitées par trastuzumab (statut HER2+) : elles reçoivent plus fréquemment un schéma court global ($\text{OR} = 1{,}70$ ; $\text{IC}_{95\%}\ [1{,}42\text{--}2{,}03]$ ; $p < 0{,}001$), mais significativement moins souvent un schéma ultra-court en 5 séances ($\text{OR} = 0{,}68$ ; $\text{IC}_{95\%}\ [0{,}51\text{--}0{,}91]$ ; $p = 0{,}010$). Cela suggère une intégration acquise de l'hypofractionnement modéré en concomitance des thérapies anti-HER2, associée à une prudence maintenue vis-à-vis des fortes doses par fraction.
+
+Facteurs techniques et accessibilité géographique
+La technique d'irradiation est fortement associée au fractionnement. Comparée à la modalité de référence (IMRT/RCMI), la radiothérapie conformationnelle 3D (RT 3D) est associée à une probabilité accrue de schéma court ($\text{OR} = 2{,}66$ ; $p < 0{,}001$) et de schéma en 5 séances ($\text{OR} = 1{,}50$ ; $p < 0{,}001$), reflétant le recours préférentiel à l'IMRT pour les volumes cibles complexes ou ganglionnaires. L'association très élevée observée pour les « techniques spéciales » dans le modèle ultra-court ($\text{OR} = 158{,}3$ ; $p < 0{,}001$) doit être interprétée avec précaution : cette catégorie PMSI regroupe des modalités intrinsèquement délivrées en 5 séances (irradiation partielle accélérée du sein ou conditions stéréotaxiques), créant un effet de colinéarité structurelle avec la variable cible.
+
+Enfin, l'éloignement géographique domicile-établissement exerce un effet différencié. Une distance supérieure à 40 km augmente significativement la probabilité de recevoir un schéma court ($\text{OR} = 1{,}21$ ; $\text{IC}_{95\%}\ [1{,}08\text{--}1{,}35]$ ; $p = 0{,}001$), mais n'influence pas le recours au schéma en 5 séances ($\text{OR} = 1{,}03$ ; $p = 0{,}650$). La contrainte de trajet semble ainsi motiver le passage d'un schéma normofractionné vers un hypofractionnement modéré, sans pour autant suffire à déclencher une prescription en 5 séances en dehors des critères cliniques retenus par les équipes.
+
+Pris ensemble, ces deux modèles illustrent une transition à deux vitesses des pratiques françaises de radiothérapie mammaire : l'hypofractionnement modéré ($< 25$ séances) s'est imposé sous l'impulsion des CLCC et s'adapte aux contraintes d'accessibilité géographique tout en intégrant encore progressivement les indications élargies d'HypoG-01, tandis que l'ultra-hypofractionnement en 5 séances reste strictement cantonné aux patientes âgées à faible risque conformes au cadre de FAST-Forward, avec une forte hétérogénéité inter-centres indépendante du statut des établissements.-->
+
+------------------------------------------------------------------------
 
 {{< pagebreak >}}
 
@@ -751,6 +859,7 @@ Ces trois clusters cumulent plus de 9 000 patientes soit $3/4$ des patientes du 
 
  On remarque que les clusters définissent le délai de façon moins nette qu'en 2018. Cela peut venir de la modification des dates de RT de l'année 2018 ou une diversifications des délais de RT. Cela peut s'expliquer par le fait que les clusters semblent bien se regrouper en fonction de la place du weekend dans la séquence. Il se peut donc que des séquences qui se ressemblent ne se regroupe pas si l'opération chirurgicale a eu lieu un début ou une fin de semaine. Par exemple les clusters 1 et 3 de 2025.
 **Le modèle journalier semble généralement surinterpréter les données et on préfèrera l'analyse hebdomadaire**.
+
 {{< pagebreak >}}
 
 ![Trajectoires individuelles par cluster - Jour HAM 2018-S1](graph/seq/jour/ham_18_court_seqi.png){width="780"}
@@ -779,28 +888,6 @@ Cette différence confirme l'intérêt de combiner les deux approches :
 
 {{< pagebreak >}}
 
-## Résultat de la modélisation hiérarchique
-
-```{r}
-#| echo: false
-#| tbl-cap: "Regression hiérarchique"
-#| label: tbl-reg_hier
-library(gtsummary)
-library(gt)
-
-readRDS("tableau/reg_hierarchique_comparatif.rds") |>
-  as_gt() |>
-  tab_options(
-    # table.font.size = px(14),       # Police adaptée à une slide
-    # data_row.padding = px(2),       # Réduit l'espace vertical entre les lignes
-    # table.width = pct(95),          # Occupe toute la largeur proprement
-    table.background.color = "transparent" # S'intègre au fond de ton thème
-  )
-```
-
-------------------------------------------------------------------------
-
-{{< pagebreak >}}
 
 # Discussion
 

@@ -414,10 +414,10 @@ saveRDS(tableau, "rapport_evo_schema/tableau/reg_hierarchique_15.rds")
 
 
 
-# Tableau compraison ultra et hypo+ultra
+# Tableau compraison ultra et hypo
 
 # 1. Calcul des variances et ICC pour les deux modèles
-var_court <- as.data.frame(VarCorr(modele_complet))$vcov[1]
+var_court <- as.data.frame(VarCorr(modele_complet_hypo))$vcov[1]
 icc_court <- round(var_court / (var_court + (pi^2 / 3)) * 100, 1)
 
 var_ultra <- as.data.frame(VarCorr(modele_complet_ultra))$vcov[1]
@@ -455,14 +455,14 @@ creer_tbl <- function(modele) {
 }
 
 # 3. Création des deux tableaux individuels
-tbl_court <- creer_tbl(modele_complet)
+tbl_court <- creer_tbl(modele_complet_hypo)
 tbl_ultra <- creer_tbl(modele_complet_ultra)
 
 # 4. Fusion côte à côte
 tableau_comparatif <- tbl_merge(
   tbls = list(tbl_court, tbl_ultra),
   tab_spanner = c(
-    "**Schéma court (< 25 séances)**",
+    "**Schéma hypo-fractionné (14 à 24 séances)**",
     "**Schéma ultra-court (5 séances)**"
   )
 ) |>
@@ -471,7 +471,7 @@ tableau_comparatif <- tbl_merge(
     paste0(
       "Modèles mixtes logistiques (N = ", format(nobs(modele_complet), big.mark = " "),
       " patientes, ", ngrps(modele_complet)[[1]], " établissements). ",
-      "Effet centre (ICC) : ", icc_court, " % (Var = ", round(var_court, 2), ") pour le schéma court ; ",
+      "Effet centre (ICC) : ", icc_court, " % (Var = ", round(var_court, 2), ") pour le schéma hypo-fractionné ; ",
       icc_ultra, " % (Var = ", round(var_ultra, 2), ") pour le schéma ultra-court."
     )
   )
